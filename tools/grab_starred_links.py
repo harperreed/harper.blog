@@ -1,3 +1,5 @@
+import argparse
+import glob
 import hashlib
 import html
 import logging
@@ -33,7 +35,7 @@ SCRAPE_TIMEOUT = 60  # seconds for one Exa request
 
 class Tags(BaseModel):
     tags: list[str]
-    summary: str | None
+    summary: str | None = None
 
 # Reads EXA_API_KEY from the environment and raises without it.
 exa = Exa()
@@ -281,6 +283,106 @@ def main():
         logging.error(f"Unexpected error in main: {e}")
         return 1
 
+def backfill_post(path):
+    """Add tags and a summary to one link post that has neither.
+
+    Returns "updated", "skipped" (already has tags or a summary, or has no
+    source URL), or "error". Writes the file only when there is something
+    to add.
+    """
+    post = frontmatter.load(path)
+    url = post.get('original_url')
+    if not url or post.get('tags') or post.get('summary'):
+        return "skipped"
+
+    content = scrape_url(url)
+    if not content:
+        logging.error(f"Backfill: no page text for {path} ({url})")
+        return "error"
+
+    tags = get_tags_summary(post.get('title'), content)
+    if not tags.tags and not tags.summary:
+        logging.error(f"Backfill: no tags or summary for {path}")
+        return "error"
+
+    if tags.tags:
+        post.metadata['tags'] = tags.tags
+    if tags.summary:
+        post.metadata['summary'] = tags.summary
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(frontmatter.dumps(post))
+    logging.info(f"Backfill: updated {path}")
+    return "updated"
+
+def backfill(since, limit=None, dry_run=False):
+    """Fill in link posts dated on or after `since` (YYYYMMDD) that lack tags and a summary.
+
+    Use it after an outage of the scrape or tagging step. Post filenames
+    start with their date, so `since` is compared with that prefix.
+    `limit` caps how many posts are attempted. `dry_run` only lists them.
+    Returns 0 on success, 1 when every attempted post failed.
+    """
+    if not HUGO_CONTENT_DIR:
+        logging.error("HUGO_CONTENT_DIR not set in .env file")
+        return 1
+
+    candidates = []
+    for path in sorted(glob.glob(os.path.join(HUGO_CONTENT_DIR, "*.md"))):
+        name = os.path.basename(path)
+        if not name[:8].isdigit() or name[:8] < since:
+            continue
+        post = frontmatter.load(path)
+        if post.get('original_url') and not post.get('tags') and not post.get('summary'):
+            candidates.append(path)
+
+    logging.info(f"Backfill: {len(candidates)} posts since {since} lack tags and a summary")
+    if limit is not None:
+        candidates = candidates[:limit]
+    if dry_run:
+        for path in candidates:
+            logging.info(f"Backfill (dry run): would update {path}")
+        return 0
+
+    updated_count = 0
+    error_count = 0
+    for path in candidates:
+        try:
+            result = backfill_post(path)
+        except Exception as e:
+            logging.error(f"Backfill: unexpected error for {path}: {e}")
+            result = "error"
+        if result == "updated":
+            updated_count += 1
+        elif result == "error":
+            error_count += 1
+
+    logging.info(f"Backfill: updated {updated_count} posts, failed {error_count}")
+    if error_count and not updated_count:
+        return 1
+    return 0
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Create link posts from the starred feed, or backfill tags and summaries."
+    )
+    parser.add_argument(
+        "--backfill-since", metavar="YYYYMMDD",
+        help="Instead of reading the feed, add tags and a summary to link posts "
+             "dated on or after this day that have neither.",
+    )
+    parser.add_argument("--limit", type=int, help="With --backfill-since: attempt at most this many posts.")
+    parser.add_argument("--dry-run", action="store_true", help="With --backfill-since: list the posts, change nothing.")
+    args = parser.parse_args(argv)
+    since = args.backfill_since
+    if since is not None and not (len(since) == 8 and since.isdigit()):
+        parser.error("--backfill-since must be a date written as YYYYMMDD, such as 20260801")
+    if since is None and (args.limit is not None or args.dry_run):
+        parser.error("--limit and --dry-run only apply with --backfill-since")
+    return args
+
 if __name__ == "__main__":
     import sys
+    args = parse_args()
+    if args.backfill_since:
+        sys.exit(backfill(args.backfill_since, limit=args.limit, dry_run=args.dry_run))
     sys.exit(main())

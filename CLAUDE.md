@@ -15,6 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Always use `uv run` instead of `python` for running Python scripts
 - Run book fetcher: `uv run tools/grab_read_books.py`
 - Run link fetcher: `uv run tools/grab_starred_links.py`
+  - Backfill tags and summaries for link posts that lack both: `uv run tools/grab_starred_links.py --backfill-since 20260801 --dry-run` (remove `--dry-run` to write; `--limit N` caps the batch). It needs `EXA_API_KEY` and `OPENAI_API_KEY`, so run it in CI: `gh workflow run links.yaml -f backfill_since=20260801`
 - Run micro posts: `uv run tools/grab_micro_posts_fixed.py`
   - Check archive for missing posts: `uv run tools/grab_micro_posts_fixed.py --check-archive`
   - Enable verbose logging: `uv run tools/grab_micro_posts_fixed.py --verbose`

@@ -4,6 +4,19 @@ on:
     schedule:
         - cron: "*/30 * * * *" # Runs every 30 minutes
     workflow_dispatch: # Allows manual triggering
+        inputs:
+            backfill_since:
+                description: "Backfill instead of reading the feed: add tags and a summary to link posts dated on or after this day (YYYYMMDD) that have neither."
+                required: false
+                default: ""
+            backfill_limit:
+                description: "With backfill_since: attempt at most this many posts."
+                required: false
+                default: ""
+            backfill_dry_run:
+                description: "With backfill_since: list the posts, change nothing."
+                type: boolean
+                default: false
 
 # A running publish is never killed mid-write; the pending slot holds the
 # latest queued tick. The timeout-minutes is the hang backstop.
@@ -46,16 +59,33 @@ jobs:
                   restore-keys: openai-cache-
 
             - name: Run links script
+              if: ${{ !inputs.backfill_since }}
               working-directory: ./tools
               run: uv run grab_starred_links.py
 
+            # Inputs reach the shell through env, never by text substitution.
+            - name: Backfill tags and summaries
+              if: ${{ inputs.backfill_since }}
+              working-directory: ./tools
+              env:
+                  BACKFILL_SINCE: ${{ inputs.backfill_since }}
+                  BACKFILL_LIMIT: ${{ inputs.backfill_limit }}
+                  BACKFILL_DRY_RUN: ${{ inputs.backfill_dry_run }}
+              run: |
+                  set -- --backfill-since "$BACKFILL_SINCE"
+                  if [ -n "$BACKFILL_LIMIT" ]; then set -- "$@" --limit "$BACKFILL_LIMIT"; fi
+                  if [ "$BACKFILL_DRY_RUN" = "true" ]; then set -- "$@" --dry-run; fi
+                  uv run grab_starred_links.py "$@"
+
             - name: Commit and push if changes
+              env:
+                  COMMIT_MESSAGE: ${{ inputs.backfill_since && 'Backfill tags and summaries for starred links' || 'Auto update starred links' }}
               run: |
                   git config --global user.name 'GitHub Action'
                   git config --global user.email 'action@github.com'
                   git add content/links
                   git diff --quiet && git diff --staged --quiet && exit 0
-                  git commit -m "Auto update starred links"
+                  git commit -m "$COMMIT_MESSAGE"
                   for attempt in 1 2 3; do
                       git pull --rebase origin main && git push && exit 0
                       echo "push attempt ${attempt} failed; retrying"
