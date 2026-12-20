@@ -12,10 +12,9 @@ import slugify
 from bs4 import BeautifulSoup
 from diskcache import Cache
 from dotenv import load_dotenv
-from firecrawl import FirecrawlApp
+from exa_py import Exa
 from openai import APIError, OpenAI, RateLimitError
 from pydantic import BaseModel
-from readabilipy import simple_json_from_html_string
 
 # Load environment variables
 load_dotenv()
@@ -30,12 +29,14 @@ RSS_URL = os.getenv('LINKS_RSS_URL')
 HUGO_CONTENT_DIR = os.getenv('LINKS_HUGO_CONTENT_DIR')
 OPENAI_MODEL = os.getenv('OPENAI_MODEL')
 UNTITLED_TITLE_WORDS = 8
+SCRAPE_TIMEOUT = 60  # seconds for one Exa request
 
 class Tags(BaseModel):
     tags: list[str]
     summary: str | None
 
-firecrawler = FirecrawlApp(api_key=os.getenv('FIRECRAWL_API_KEY'))
+# Reads EXA_API_KEY from the environment and raises without it.
+exa = Exa()
 
 # Initialize disk cache
 cache = Cache(CACHE_DIRECTORY)
@@ -218,35 +219,29 @@ def get_tags_summary(title, content):
         return Tags(tags=[])
 
 def scrape_url(url):
+    """Return the page's text from Exa, or "" when Exa cannot provide it.
+
+    Only non-empty text is cached, so a failed page is tried again next run.
+    """
     logging.info(f"Attempting to scrape URL: {url}")
     try:
-        # Initialize disk cache for URL scraping
-
-        # Create cache key from URL
         cache_key = hashlib.sha256(url.encode()).hexdigest()
+        text = cache.get(cache_key)
+        if text is None:
+            response = exa.get_contents(url, text=True, timeout=SCRAPE_TIMEOUT)
+            text = response.results[0].text if response.results else ""
+            if text:
+                cache.set(cache_key, text, expire=CACHE_TIMEOUT)
 
-        # Try to get cached response
-        scrape = cache.get(cache_key)
-        if scrape is None:
-            scrape = firecrawler.scrape_url(url, params={'formats': ['html']})
-            # Cache the response for 24 hours
-            cache.set(cache_key, scrape, expire=CACHE_TIMEOUT)
-        
-        if not scrape:
+        if not text:
             logging.warning(f"Empty scrape result for {url}")
             return ""
 
-        logging.debug(f"Successfully scraped {url} - Content length: {len(str(scrape))}")        
-        article = simple_json_from_html_string(scrape['html'], use_readability=True)
-        raw = ""
-        for p in article['plain_text']:
-            raw = raw + p['text'] + "\n"
-        
-        return raw
+        logging.debug(f"Successfully scraped {url} - Content length: {len(text)}")
+        return text
 
     except Exception as e:
         logging.error(f"Failed to scrape {url}: {e!s}")
-        # Return empty string rather than None for safer handling
         return ""
 
 def main():
