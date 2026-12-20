@@ -73,15 +73,18 @@ def generate_unique_slug(title, date_str, url):
 def create_hugo_post(entry):
     """Create a Hugo markdown file for a feed entry.
 
-    Returns "created", "skipped" (already exists), or "error".
+    Returns "created", "skipped" (already exists, or lacks a title or
+    link), or "error".
     """
     try:
         title = entry.title
         date = entry.get('published', entry.get('updated', datetime.now().isoformat()))
         url = entry.link
         if not title or not date or not url:
+            # The entry stays in the feed and stays unusable, so a retry
+            # cannot help. Counting it as an error fails every run.
             logging.warning(f"Skipping invalid entry: {title}, {url}")
-            return "error"
+            return "skipped"
 
         slug = generate_unique_slug(title, date, url)
         file_path = os.path.join(HUGO_CONTENT_DIR, f"{slug}.md")
