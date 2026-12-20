@@ -56,3 +56,47 @@ def test_run_fails_when_every_attempted_write_fails(links, monkeypatch, tmp_path
     feed = feedparser.FeedParserDict(entries=[TITLED])
     monkeypatch.setattr(links, "fetch_rss_feed", lambda url: feed)
     assert links.main() == 1
+
+
+def parsed_item(title_xml, description_html):
+    """Parse one RSS item with feedparser, as the cron does with the real feed."""
+    rss = f"""<?xml version="1.0"?>
+<rss version="2.0"><channel><title>Starred</title>
+<item>{title_xml}
+<link>https://www.manton.org/2026/12/11/you-could-cobble-together-separate.html</link>
+<pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
+<description><![CDATA[{description_html}]]></description>
+</item></channel></rss>"""
+    return feedparser.parse(rss).entries[0]
+
+
+BODY = (
+    "<p>You could cobble together separate apps &amp; services for this, "
+    'but <a href="https://example.com/x">one tool</a> is simpler.</p>'
+)
+
+
+def test_untitled_entry_takes_its_title_from_the_body_text(links, tmp_path):
+    assert links.create_hugo_post(parsed_item("", BODY)) == "created"
+    (path,) = (tmp_path / "links").glob("*.md")
+    post = links.frontmatter.load(path)
+    assert post["title"] == "You could cobble together separate apps & services…"
+    assert "you-could-cobble-together-separate-apps-services" in path.name
+
+
+def test_short_body_becomes_the_whole_title_without_ellipsis(links, tmp_path):
+    assert links.create_hugo_post(parsed_item("<title></title>", "<p>Good  morning.</p>")) == "created"
+    (path,) = (tmp_path / "links").glob("*.md")
+    assert links.frontmatter.load(path)["title"] == "Good morning."
+
+
+def test_feed_title_wins_over_body_text(links, tmp_path):
+    assert links.create_hugo_post(parsed_item("<title>Real Title</title>", BODY)) == "created"
+    (path,) = (tmp_path / "links").glob("*.md")
+    assert links.frontmatter.load(path)["title"] == "Real Title"
+
+
+def test_untitled_entry_with_markup_but_no_text_is_skipped(links, tmp_path):
+    item = parsed_item("", '<p><img src="https://example.com/a.jpg"></p>')
+    assert links.create_hugo_post(item) == "skipped"
+    assert not list((tmp_path / "links").glob("*.md"))

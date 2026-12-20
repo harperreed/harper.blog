@@ -9,6 +9,7 @@ from email.utils import parsedate_to_datetime
 import feedparser
 import frontmatter
 import slugify
+from bs4 import BeautifulSoup
 from diskcache import Cache
 from dotenv import load_dotenv
 from firecrawl import FirecrawlApp
@@ -28,6 +29,7 @@ CACHE_TIMEOUT = 86400  # 24 hours
 RSS_URL = os.getenv('LINKS_RSS_URL')
 HUGO_CONTENT_DIR = os.getenv('LINKS_HUGO_CONTENT_DIR')
 OPENAI_MODEL = os.getenv('OPENAI_MODEL')
+UNTITLED_TITLE_WORDS = 8
 
 class Tags(BaseModel):
     tags: list[str]
@@ -70,17 +72,34 @@ def generate_unique_slug(title, date_str, url):
     date_str = date.strftime("%Y%m%d")
     return f"{date_str}-{base_slug}-{url_hash}"
 
+def entry_title(entry):
+    """Return the entry's title, or one made from its body text.
+
+    Micro posts have no title. Their title becomes the first
+    UNTITLED_TITLE_WORDS words of the body, the way micro.blog names
+    their URLs. Returns "" when the entry has no title and no text.
+    """
+    title = (entry.get('title') or "").strip()
+    if title:
+        return title
+    text = BeautifulSoup(entry.get('summary') or "", "html.parser").get_text(" ")
+    words = text.split()
+    title = " ".join(words[:UNTITLED_TITLE_WORDS])
+    if len(words) > UNTITLED_TITLE_WORDS:
+        title += "…"
+    return title
+
 def create_hugo_post(entry):
     """Create a Hugo markdown file for a feed entry.
 
-    Returns "created", "skipped" (already exists, or lacks a title or
-    link), or "error".
+    Returns "created", "skipped" (already exists, or lacks a link or any
+    text to title it with), or "error".
     """
+    title = entry_title(entry)
+    url = entry.get('link')
     try:
-        title = entry.title
-        date = entry.get('published', entry.get('updated', datetime.now().isoformat()))
-        url = entry.link
-        if not title or not date or not url:
+        date = entry.get('published') or entry.get('updated') or datetime.now().isoformat()
+        if not title or not url:
             # The entry stays in the feed and stays unusable, so a retry
             # cannot help. Counting it as an error fails every run.
             logging.warning(f"Skipping invalid entry: {title}, {url}")
