@@ -43,3 +43,10 @@ def test_link_post_is_still_created_when_the_scrape_fails(links, exa_stand_in, t
     assert links.create_hugo_post(entry) == "created"
     (path,) = (tmp_path / "links").glob("*.md")
     assert "summary" not in links.frontmatter.load(path).metadata
+
+
+def test_exa_reason_is_logged_when_a_page_has_no_text(links, exa_stand_in, caplog):
+    exa_stand_in.unreachable(URL)
+    with caplog.at_level("WARNING"):
+        links.scrape_url(URL)
+    assert "CRAWL_NOT_FOUND" in caplog.text

@@ -229,14 +229,17 @@ def scrape_url(url):
     try:
         cache_key = hashlib.sha256(url.encode()).hexdigest()
         text = cache.get(cache_key)
+        statuses = None
         if text is None:
             response = exa.get_contents(url, text=True, timeout=SCRAPE_TIMEOUT)
+            statuses = response.statuses
             text = response.results[0].text if response.results else ""
             if text:
                 cache.set(cache_key, text, expire=CACHE_TIMEOUT)
 
         if not text:
-            logging.warning(f"Empty scrape result for {url}")
+            # Exa reports a page it could not fetch in `statuses`, not as an error.
+            logging.warning(f"Empty scrape result for {url}: {statuses}")
             return ""
 
         logging.debug(f"Successfully scraped {url} - Content length: {len(text)}")
