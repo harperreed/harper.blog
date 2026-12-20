@@ -1,29 +1,15 @@
 # ABOUTME: Behavior tests for how grab_starred_links classifies feed entries.
 # ABOUTME: An entry that can never become a post must not fail the cron run.
-import importlib
-import sys
-
 import feedparser
 import pytest
 
 
 @pytest.fixture
-def links(tmp_path, monkeypatch):
-    """Import grab_starred_links with placeholder credentials in a temp dir."""
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("OPENAI_API_KEY", "placeholder")
-    monkeypatch.setenv("FIRECRAWL_API_KEY", "placeholder")
-    monkeypatch.setenv("OPENAI_MODEL", "placeholder-model")
-    monkeypatch.setenv("LINKS_RSS_URL", "https://feed.invalid/starred.xml")
-    monkeypatch.setenv("LINKS_HUGO_CONTENT_DIR", str(tmp_path / "links"))
-    (tmp_path / "links").mkdir()
-    sys.modules.pop("grab_starred_links", None)
-    module = importlib.import_module("grab_starred_links")
-    # No network: the scrape returns nothing, so no tagging call is made.
-    monkeypatch.setattr(module, "scrape_url", lambda url: "")
-    yield module
-    module.cache.close()
-    sys.modules.pop("grab_starred_links", None)
+def links(links, monkeypatch):
+    """The shared module fixture, with the page scrape turned off."""
+    # The scrape returns nothing, so no tagging call is made.
+    monkeypatch.setattr(links, "scrape_url", lambda url: "")
+    return links
 
 
 def entry(title, link):

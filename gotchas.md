@@ -61,7 +61,7 @@ Hard-won facts about working on harper.blog. Add yours; keep entries short.
 
 ## Python tools
 
-- `grab_starred_links.py` initializes `FirecrawlApp` and `OpenAI` at module level — importing it in tests without live credentials crashes. Test against source directly, not via import.
+- `grab_starred_links.py` initializes `Exa` and `OpenAI` at module level — importing it without `EXA_API_KEY` and `OPENAI_API_KEY` set crashes. In tests, use the `links` fixture in `tools/tests/conftest.py`: it imports the module with placeholder keys and points Exa at a local stand-in server.
 - Registry writes in `grab_micro_posts_fixed.py` are atomic (temp + `os.replace`). `save_url_registry` and `save_content_registry` leave temp files prefixed with the registry filename if interrupted; safe to delete.
 - CI workflow caches `./tools/.script_cache` (dot-prefixed). Code must use `CACHE_DIRECTORY = ".script_cache"` — no dot was the old mismatch that meant every OpenAI call was a cache miss.
 - Note registries live only in `data/notes/` (`processed_urls.json`, `processed_content_hashes.json`; the split copies were merged in PR #180). A registry that fails to parse ABORTS the run (`RegistryCorruptError`) by design — restore the file from git, never regenerate: a fresh registry forgets every published URL and re-posts the whole feed.

@@ -137,7 +137,7 @@ def test_micro_posts_main_returns_nonzero_on_missing_env(monkeypatch):
 def test_starred_links_main_returns_nonzero_on_missing_env():
     """grab_starred_links.main() must return nonzero when RSS_URL/HUGO_CONTENT_DIR are unset.
 
-    grab_starred_links has module-level FirecrawlApp and OpenAI client init, so we can't
+    grab_starred_links has module-level Exa and OpenAI client init, so we can't
     import it in a test environment without credentials.  We test the behavior by calling
     the implementation logic directly via its module globals.
     """
@@ -326,7 +326,7 @@ def test_save_content_registry_is_atomic(tmp_path):
 def test_starred_links_cache_directory_matches_workflow():
     """CACHE_DIRECTORY in grab_starred_links must match what the CI workflow caches.
 
-    grab_starred_links can't be imported without live API keys (FirecrawlApp + OpenAI
+    grab_starred_links can't be imported without live API keys (Exa + OpenAI
     initialise at module level), so we check the source directly.
     """
     source_path = os.path.join(os.path.dirname(__file__), "..", "grab_starred_links.py")

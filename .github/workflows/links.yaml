@@ -23,7 +23,7 @@ jobs:
             LINKS_RSS_URL: ${{ secrets.LINKS_RSS_URL }}
             LINKS_HUGO_CONTENT_DIR: ../content/links
             OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-            FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+            EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
             OPENAI_MODEL: "gpt-4o-mini"
 
         steps:
