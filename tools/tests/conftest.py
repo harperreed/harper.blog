@@ -95,5 +95,4 @@ def links(tmp_path, monkeypatch, exa_stand_in):
     sys.modules.pop("grab_starred_links", None)
     module = importlib.import_module("grab_starred_links")
     yield module
-    module.cache.close()
     sys.modules.pop("grab_starred_links", None)

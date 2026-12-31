@@ -1,4 +1,6 @@
 
+# ABOUTME: Backfill Hugo book posts and cover images from Goodreads history.
+# ABOUTME: Cache review pages and book metadata for one week between runs.
 import argparse
 import datetime
 import json
@@ -12,12 +14,12 @@ import frontmatter
 import requests
 import xmltodict
 import yaml
-from diskcache import Cache
 from dotenv import load_dotenv
 from goodreads import review
 from slugify import slugify
 
 from book_files import write_frontmatter_file
+from import_cache import JsonCache
 
 load_dotenv()
 
@@ -35,7 +37,8 @@ logging.getLogger("requests_oauthlib").setLevel(logging.WARNING)
 logging.getLogger("oauthlib.oauth1.rfc5849").setLevel(logging.WARNING)
 
 # Initialize disk cache
-cache = Cache("./book_cache")
+cache = JsonCache("./book_cache")
+CACHE_TIMEOUT = 7 * 24 * 60 * 60
 
 def to_dict(input_ordered_dict):
     """
@@ -73,7 +76,6 @@ def fix_date(date_string: str) -> str:
         logging.warning(f"Failed to parse date string '{date_string}': {e!s}")
         return date_string  # Return original on error
 
-@cache.memoize(expire=604800)  # Cache for one week
 def get_goodreads_book(id: str) -> dict:
     """
     Fetches a single book's metadata from the Goodreads API with caching.
@@ -90,7 +92,10 @@ def get_goodreads_book(id: str) -> dict:
         KeyError: If expected data is missing from API response
         xmltodict.expat.ExpatError: If XML parsing fails
     """
-    logging.debug(f"Fetching book with ID: {id} from Goodreads API or cache")
+    cache_key = f"goodreads_book_{id}"
+    cached = cache.get(cache_key)
+    if cached is not None:
+        return cached
 
     consumer_key = os.getenv("GOODREADS_KEY")
     if not consumer_key:
@@ -125,6 +130,7 @@ def get_goodreads_book(id: str) -> dict:
             raise KeyError("Missing book data in API response")
 
         book = to_dict(res["GoodreadsResponse"]["book"])
+        cache.set(cache_key, book, expire=CACHE_TIMEOUT)
         logging.info(f"Successfully fetched book: {book.get('title', 'Unknown Title')}")
         return book
 
@@ -206,7 +212,7 @@ def get_goodreads_reviews_page(page: int, limit: int = 200) -> list[dict]:
         reviews = [process_review(review.GoodreadsReview(r)) for r in reviews_data]
         
         # Store in cache for one week
-        cache.set(cache_key, reviews, expire=604800)
+        cache.set(cache_key, reviews, expire=CACHE_TIMEOUT)
         
         # Get total number of reviews and pages if available
         total = int(res["reviews"].get("@total", "0"))
@@ -456,7 +462,6 @@ def main():
     # Ensure directories exist
     os.makedirs(hugo_data_dir, exist_ok=True)
     os.makedirs(hugo_book_dir, exist_ok=True)
-    os.makedirs("./book_cache", exist_ok=True)
 
     logging.info("Fetching books from Goodreads API")
     try:
