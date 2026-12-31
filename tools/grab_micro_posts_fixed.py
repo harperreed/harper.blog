@@ -1,9 +1,12 @@
+# ABOUTME: Import JSON feed entries as Hugo note bundles.
+# ABOUTME: Publish complete bundles before recording their source URLs.
 import hashlib
 import json
 import logging
 import os
 import re
 import tempfile
+from pathlib import Path
 from datetime import UTC, datetime
 from functools import lru_cache
 from urllib.parse import urljoin, urlparse
@@ -15,7 +18,8 @@ from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 from slugify import slugify
 
-from note_utils import generate_content_hash, normalize_content
+from book_files import write_frontmatter_file
+from note_utils import generate_content_hash, normalize_url, get_note_id_from_title
 
 # Load environment variables from .env file if it exists
 load_dotenv()
@@ -72,27 +76,8 @@ class RegistryCorruptError(RuntimeError):
     """
 
 
-def normalize_url(url):
-    """
-    Normalize URLs to prevent duplicates from minor variations.
-    
-    Args:
-        url (str): The URL to normalize
-        
-    Returns:
-        str: Normalized URL
-    """
-    if not url:
-        return ""
-        
-    parsed = urlparse(url)
-    # Remove trailing slashes, normalize to lowercase
-    normalized = f"{parsed.scheme}://{parsed.netloc}{parsed.path}".rstrip('/').lower()
-    # Add parameters if present, sorted to ensure consistent order
-    if parsed.query:
-        params = sorted(parsed.query.split('&'))
-        normalized += f"?{'&'.join(params)}"
-    return normalized
+class RegistryWriteError(RuntimeError):
+    """Stop the batch until both registries can record completed bundles."""
 
 
 def strip_html(html_string):
@@ -105,6 +90,8 @@ def strip_html(html_string):
     Returns:
         str: Plain text without HTML tags
     """
+    if "<" not in html_string:
+        return html_string
     return BeautifulSoup(html_string, "html.parser").get_text()
 
 
@@ -294,7 +281,7 @@ def save_url_registry(registry, data_dir):
             os.unlink(tmp_path)
             raise
     except OSError as e:
-        logging.error(f"Error saving URL registry: {e}")
+        raise RegistryWriteError(f"Error saving URL registry: {e}") from e
 
 
 def load_content_registry(data_dir):
@@ -339,67 +326,24 @@ def save_content_registry(registry, data_dir):
             os.unlink(tmp_path)
             raise
     except OSError as e:
-        logging.error(f"Error saving content registry: {e}")
+        raise RegistryWriteError(f"Error saving content registry: {e}") from e
 
 
 def is_duplicate_content(content, hugo_content_dir, content_registry=None):
-    """
-    Check if identical or very similar content already exists.
-    
-    Args:
-        content (str): Content to check
-        hugo_content_dir (str): Directory to check against
-        content_registry (dict, optional): Registry of content hashes
-        
-    Returns:
-        tuple: (is_duplicate, existing_path) - Boolean indicating if duplicate, and path if found
-    """
-    # Generate a hash of the full normalized content
+    """Look up an exact content match without treating empty bodies as copies."""
     content_hash = generate_content_hash(content)
-    
-    # First check the registry if provided
     if content_registry and content_hash in content_registry:
-        path = content_registry[content_hash].get('path')
-        logging.info(f"Found duplicate in registry: {path}")
-        return True, path
-    
-    # Check disk for dupes - now using normalized content hashing
-    normalized_content = normalize_content(content)
-    # Also check for fuzzy matches by computing similarity
-    for root, dirs, files in os.walk(hugo_content_dir):
-        for file in files:
-            if file == "index.md":
-                try:
-                    file_path = os.path.join(root, file)
-                    with open(file_path, 'r', encoding='utf-8') as f:
-                        post = frontmatter.load(f)
-                        
-                        # Try exact hash match first
-                        post_hash = generate_content_hash(post.content)
-                        if post_hash == content_hash:
-                            return True, file_path
-                        
-                        # Try content similarity check using normalized content
-                        post_normalized = normalize_content(post.content)
-                        # Calculate rough similarity
-                        if len(normalized_content) > 0 and len(post_normalized) > 0:
-                            # Simple similarity check - if one is completely contained in the other
-                            # But only if the content is long enough to be meaningful (avoid false positives)
-                            min_content_length = min(len(normalized_content), len(post_normalized))
-                            max_content_length = max(len(normalized_content), len(post_normalized))
-                            
-                            # Only consider substring matches if:
-                            # 1. The shorter content is at least 50 characters
-                            # 2. The shorter content is at least 80% of the longer content
-                            if (min_content_length >= 50 and
-                                min_content_length / max_content_length >= 0.8 and
-                                (normalized_content in post_normalized or post_normalized in normalized_content)):
-                                return True, file_path
-
-                except Exception as e:
-                    logging.warning(f"Error checking duplicate content in {os.path.join(root, file)}: {e}")
-                    continue
-                    
+        path = content_registry[content_hash].get("path")
+        if path and Path(path).is_file():
+            return True, path
+    for file_path in Path(hugo_content_dir).glob("*/index.md"):
+        try:
+            post = frontmatter.load(file_path)
+        except (OSError, ValueError) as error:
+            logging.warning("Cannot read %s: %s", file_path, error)
+            continue
+        if post.content and generate_content_hash(post.content) == content_hash:
+            return True, str(file_path)
     return False, None
 
 
@@ -423,65 +367,7 @@ def get_archival_feed():
         return None
 
 
-def find_post_info(url, content, hugo_content_dir=None):
-    """
-    Find the original post ID and title by checking existing notes and archive.
-
-    Args:
-        url (str): Post URL
-        content (str): Post content
-        hugo_content_dir (str, optional): Content directory to scan for existing notes
-
-    Returns:
-        tuple: (post_id, title) or (None, None) if not found
-    """
-    normalized_url = normalize_url(url)
-    post_id = None
-    title = None
-
-    # First, check existing notes on disk by matching original_url
-    if hugo_content_dir:
-        for root, dirs, files in os.walk(hugo_content_dir):
-            for file in files:
-                if file == "index.md":
-                    try:
-                        file_path = os.path.join(root, file)
-                        with open(file_path, 'r', encoding='utf-8') as f:
-                            post = frontmatter.load(f)
-                            existing_url = normalize_url(post.get('original_url', ''))
-                            if existing_url == normalized_url:
-                                # Found matching note - extract ID from title
-                                existing_title = post.get('title', '')
-                                if existing_title.startswith('Note #'):
-                                    try:
-                                        post_id = int(existing_title.split('#')[1])
-                                        title = existing_title
-                                        logging.debug(f"Found existing note with ID {post_id} for URL: {url}")
-                                    except (IndexError, ValueError):
-                                        pass
-                                break
-                    except Exception as e:
-                        logging.warning(f"Error reading {os.path.join(root, file)}: {e}")
-                        continue
-            if post_id:
-                break
-
-    # Then check archive feed for title (prefer archive title over generated)
-    feed = get_archival_feed()
-    if feed:
-        for item in feed.get('items', []):
-            item_url = normalize_url(item.get('url', ''))
-            if item_url == normalized_url or item.get('content_text') == content:
-                archive_title = item.get('title')
-                if archive_title:
-                    title = archive_title
-                    logging.debug(f"Found title in archive: {archive_title}")
-                break
-
-    return post_id, title
-
-
-def scan_existing_notes(hugo_content_dir):
+def scan_existing_notes(hugo_content_dir, *, sources=None):
     """
     Scan the content directory for existing notes and build indexes.
     
@@ -494,38 +380,27 @@ def scan_existing_notes(hugo_content_dir):
             - note_id_map: Dictionary mapping note IDs to file paths
             - existing_note_ids: Set of all note IDs found
     """
-    highest_note_id = 0
     note_id_map = {}
     existing_note_ids = set()
-    
-    for root, dirs, files in os.walk(hugo_content_dir):
-        for file in files:
-            if file == "index.md":
-                try:
-                    file_path = os.path.join(root, file)
-                    with open(file_path, 'r', encoding='utf-8') as f:
-                        post = frontmatter.load(f)
-                        title = post.get('title', '')
-                        if title.startswith('Note #'):
-                            try:
-                                current_id = int(title.split('#')[1])
-                                highest_note_id = max(highest_note_id, current_id)
-                                note_id_map[current_id] = file_path
-                                existing_note_ids.add(current_id)
-                                
-                                # Also check for translationKey which might have the note ID
-                                translation_key = post.get('translationKey', '')
-                                if translation_key and translation_key.startswith('note-'):
-                                    try:
-                                        trans_id = int(translation_key.split('-')[1])
-                                        existing_note_ids.add(trans_id)
-                                    except (IndexError, ValueError):
-                                        pass
-                            except (IndexError, ValueError):
-                                continue
-                except Exception as e:
-                    logging.error(f"Error reading file {os.path.join(root, file)}: {e!s}")
-    
+
+    # Only direct children are note bundles. Nested staging files are unpublished.
+    for file_path in Path(hugo_content_dir).glob("*/index.md"):
+        try:
+            post = frontmatter.load(file_path)
+        except Exception as error:
+            logging.error("Error reading file %s: %s", file_path, error)
+            continue
+        if sources is not None and post.get("original_url"):
+            sources[normalize_url(post["original_url"])] = file_path
+        note_id = get_note_id_from_title(post.get("title"))
+        if note_id is not None:
+            note_id_map[note_id] = str(file_path)
+            existing_note_ids.add(note_id)
+        translation_key = post.get("translationKey") or ""
+        if translation_key.startswith("note-") and translation_key[5:].isdigit():
+            existing_note_ids.add(int(translation_key[5:]))
+
+    highest_note_id = max(existing_note_ids, default=0)
     return highest_note_id, note_id_map, existing_note_ids
 
 
@@ -564,7 +439,15 @@ def create_description(content, max_length=160):
     return clean_content
 
 
-def create_hugo_content(entry, output_dir, url_registry, content_registry, data_dir, next_note_id):
+def validate_note_body(content, bundle):
+    images = list(bundle.glob("image_*"))
+    if not content.strip() and not images:
+        raise ValueError(f"incomplete note: empty body in {bundle}")
+    if any(not image.is_file() or not image.stat().st_size for image in images):
+        raise ValueError(f"incomplete note: empty image in {bundle}")
+
+
+def create_hugo_content(entry, output_dir, url_registry, content_registry, data_dir, next_note_id, *, sources=None):
     """
     Create a Hugo content post from a feed entry.
     
@@ -582,28 +465,12 @@ def create_hugo_content(entry, output_dir, url_registry, content_registry, data_
     """
     sub_title = entry.get('title', "Untitled")
     content = entry.get('content_text') or entry.get('content_html', '')
-    date_str = entry.get('date_published', datetime.now().isoformat())
     post_url = entry.get('url', '')
-    post_id = None
-    
-    if not post_url:
-        logging.warning("Entry has no URL, skipping")
-        return False
-    
-    # Normalize URL
     normalized_url = normalize_url(post_url)
-    
-    # Check URL registry
-    if normalized_url in url_registry:
-        logging.info(f"URL already processed, skipping: {post_url}")
+    if not normalized_url or normalized_url in url_registry:
         return False
-    
-    try:
-        date = datetime.fromisoformat(date_str)
-    except ValueError:
-        date = datetime.now()
-        logging.warning(f"Failed to parse date '{date_str}', using current date")
-    
+
+    date = parse_feed_date(entry.get('date_published'))
     # Generate a robust content hash for duplicate detection
     pure_content_hash = generate_content_hash(content)
     
@@ -617,123 +484,61 @@ def create_hugo_content(entry, output_dir, url_registry, content_registry, data_
     base_filename = f"{date.strftime('%Y-%m-%d')}_{file_hash}_{slug[:30]}"
     post_dir = os.path.join(output_dir, base_filename)
     
-    # Check if directory already exists (exact same file)
-    if os.path.exists(post_dir):
-        logging.info(f"Post directory already exists: {post_dir}")
-        # Read existing note to get note_id
-        existing_note_id = None
-        file_path = os.path.join(post_dir, "index.md")
-        if os.path.exists(file_path):
-            try:
-                with open(file_path, 'r', encoding='utf-8') as f:
-                    existing_post = frontmatter.load(f)
-                    existing_title = existing_post.get('title', '')
-                    if existing_title.startswith('Note #'):
-                        existing_note_id = int(existing_title.split('#')[1])
-            except Exception as e:
-                logging.warning(f"Error reading existing note: {e}")
-
-        # Add to registries if not already there
-        if normalized_url not in url_registry:
-            url_registry[normalized_url] = datetime.now().isoformat()
-            save_url_registry(url_registry, data_dir)
-        if pure_content_hash not in content_registry:
-            registry_entry = {
-                'path': file_path,
-                'url': post_url,
-                'date': date.isoformat()
-            }
-            if existing_note_id:
-                registry_entry['note_id'] = existing_note_id
-            content_registry[pure_content_hash] = registry_entry
-            save_content_registry(content_registry, data_dir)
-        return False
-    
-    # Check for duplicate content using improved algorithm
-    is_duplicate, existing_path = is_duplicate_content(content, output_dir, content_registry)
-    if is_duplicate:
-        logging.info(f"Duplicate content detected for {post_url}, matches: {existing_path}")
-        # Add to registries to avoid processing again
-        url_registry[normalized_url] = datetime.now().isoformat()
-        save_url_registry(url_registry, data_dir)
-        
-        if pure_content_hash not in content_registry:
-            content_registry[pure_content_hash] = {
-                'path': existing_path,
-                'url': post_url,
-                'date': date.isoformat()
-            }
-            save_content_registry(content_registry, data_dir)
-        return False
-        
-    # If we got this far, we need to check for existing post ID
-    # Try to find post info from existing notes and archive
-    post_id, archive_title = find_post_info(post_url, content, hugo_content_dir=output_dir)
-
-    # Create the directory
-    try:
-        os.makedirs(post_dir)
-    except OSError as e:
-        logging.error(f"Failed to create directory {post_dir}: {e}")
-        return False
-
-    # Process content
-    if '<' in content and '>' in content:  # Simple check for HTML
-        content = html_to_markdown(content)
-    content = process_images(content, post_dir, base_url=post_url)
-
-    file_path = os.path.join(post_dir, "index.md")
-
-    # Assign note ID before building the post
-    if post_id is None:
-        post_id = next_note_id
-        title = f"Note #{post_id}"
+    if sources is None:
+        sources = {}
+        scan_existing_notes(output_dir, sources=sources)
+    existing = sources.get(normalized_url)
+    file_path = existing or Path(post_dir) / "index.md"
+    if existing:
+        post = frontmatter.load(file_path)
+        if not post.get("date") or not post.get("title"):
+            raise ValueError(f"incomplete note: {file_path}")
+        validate_note_body(post.content, file_path.parent)
+        post_id = get_note_id_from_title(post["title"])
     else:
-        title = archive_title if archive_title else f"Note #{post_id}"
+        # Publish in one rename. An empty directory left by an interrupted import
+        # can be replaced, but a non-empty bundle must never be overwritten.
+        if file_path.parent.is_dir() and any(file_path.parent.iterdir()):
+            raise ValueError(f"incomplete or conflicting note: {file_path.parent}")
+        post_id = next_note_id
+        # Keep unfinished downloads outside the directory staged by the workflow.
+        with tempfile.TemporaryDirectory(dir=Path(output_dir).parent, prefix=".note-") as stage:
+            bundle = Path(stage) / "bundle"
+            bundle.mkdir()
+            if '<' in content and '>' in content:
+                content = html_to_markdown(content)
+            content = process_images(content, bundle, base_url=post_url)
+            validate_note_body(content, bundle)
+            # Feed bodies must never be parsed as front matter.
+            post = frontmatter.Post(
+                content,
+                title=f"Note #{post_id}",
+                sub_title=sub_title,
+                description=create_description(content),
+                date=date,
+                draft=False,
+                original_url=post_url,
+                translationKey=f"note-{post_id}",
+                content_hash=pure_content_hash,
+            )
+            write_frontmatter_file(post, bundle / "index.md")
+            bundle.rename(file_path.parent)
+        logging.info("Created new post: %s with Note ID: %s", file_path, post_id)
 
-    # Always construct via frontmatter.Post — never parse feed bodies as frontmatter.
-    # A hostile feed item starting with --- would otherwise inject arbitrary metadata.
-    post = frontmatter.Post(
-        content,
-        title=title,
-        sub_title=sub_title,
-        description=create_description(content),
-        date=date,
-        draft=False,
-        original_url=post_url,
-        translationKey=f"note-{post_id}",
-        content_hash=pure_content_hash,
-    )
-
-    # Write the post
-    try:
-        with open(file_path, 'w', encoding='utf-8') as f:
-            f.write(frontmatter.dumps(post))
-        logging.info(f"Created new post: {file_path} with Note ID: {post_id}")
-        
-        # Add to registries after successful creation
-        url_registry[normalized_url] = datetime.now().isoformat()
-        save_url_registry(url_registry, data_dir)
-        
-        content_registry[pure_content_hash] = {
-            'path': file_path,
-            'url': post_url,
-            'date': date.isoformat(),
-            'note_id': post_id
-        }
-        save_content_registry(content_registry, data_dir)
-        
-        return True
-    except Exception as e:
-        logging.error(f"Error creating post: {e}")
-        # Clean up directory if post creation fails
-        try:
-            import shutil
-            shutil.rmtree(post_dir)
-            logging.info(f"Cleaned up directory after failed post creation: {post_dir}")
-        except Exception as cleanup_error:
-            logging.error(f"Failed to clean up directory: {cleanup_error}")
-        return False
+    # The URL registry is the commit marker. A retry can recover a complete
+    # bundle from its source URL even when its filename or feed date changed.
+    # Keep the first representative when several sources share a body.
+    published_hash = post.get("content_hash") or generate_content_hash(post.content)
+    content_registry.setdefault(published_hash, {
+        'path': str(file_path),
+        'url': post['original_url'],
+        'date': post["date"].isoformat() if isinstance(post["date"], datetime) else str(post["date"]),
+        'note_id': post_id,
+    })
+    save_content_registry(content_registry, data_dir)
+    url_registry[normalized_url] = datetime.now(UTC).isoformat()
+    save_url_registry(url_registry, data_dir)
+    return existing is None
 
 
 def main():
@@ -777,14 +582,15 @@ def main():
     logging.info(f"Loaded {len(content_registry)} entries from content registry")
     
     # Scan existing notes to build indexes
-    highest_note_id, note_id_map, existing_note_ids = scan_existing_notes(hugo_content_dir)
+    sources = {}
+    highest_note_id, _, existing_note_ids = scan_existing_notes(hugo_content_dir, sources=sources)
     logging.info(f"Found {len(existing_note_ids)} existing notes with IDs, highest ID: {highest_note_id}")
 
     try:
         # Download feed
         feed_data = download_json_feed(json_feed_url)
-        if not feed_data or not feed_data.get('items'):
-            logging.error("Feed contains no items or invalid format")
+        if not isinstance(feed_data, dict) or not isinstance(feed_data.get("items"), list):
+            logging.error("Expected a JSON feed with an items list")
             return 1
         
         # If --check-archive flag is used, also fetch the archival feed
@@ -792,7 +598,7 @@ def main():
         if args.check_archive:
             logging.info("Checking archive for missing posts...")
             archive_feed = get_archival_feed()
-            if archive_feed and archive_feed.get('items'):
+            if isinstance(archive_feed, dict) and isinstance(archive_feed.get("items"), list):
                 archival_items = archive_feed.get('items', [])
                 logging.info(f"Found {len(archival_items)} posts in the archive")
                 
@@ -810,7 +616,8 @@ def main():
                 else:
                     logging.info("No missing posts by ID detected")
             else:
-                logging.error("Failed to fetch archive or archive contains no items")
+                logging.error("Expected an archive feed with an items list")
+                return 1
         
         # Combine items if necessary
         all_items = list(feed_data.get('items', []))
@@ -839,82 +646,39 @@ def main():
             logging.info(f"Added {archive_additions} missing posts from the archive")
             feed_data['items'] = all_items
             
-        # First pass: index content by URL and by content hash to identify duplicates within the feed
-        normalized_url_map = {}
-        content_hash_map = {}
-        duplicates_within_feed = set()
-        
-        for entry in feed_data.get('items', []):
-            url = entry.get('url', '')
-            content = entry.get('content_text') or entry.get('content_html', '')
-            
-            if not url:
-                continue
-                
-            # Normalize URL and generate content hash
-            normalized_url = normalize_url(url)
-            content_hash = generate_content_hash(content)
-            
-            # Check for duplicate URLs in the feed
-            if normalized_url in normalized_url_map:
-                duplicates_within_feed.add(normalized_url)
-            normalized_url_map[normalized_url] = entry
-            
-            # Check for duplicate content in the feed
-            if content_hash in content_hash_map and normalized_url != normalize_url(content_hash_map[content_hash].get('url', '')):
-                # Different URL but same content - note it for debugging
-                logging.debug(f"Found content duplicate with different URLs: {url} and {content_hash_map[content_hash].get('url', '')}")
-            content_hash_map[content_hash] = entry
-            
-        # For duplicate URLs, keep the newest one
-        for dupe_url in duplicates_within_feed:
-            logging.debug(f"Found duplicate URL in feed: {dupe_url}")
-            
-        # Create a deduplicated list of entries for processing
+        # Normalize dates once, including the fallback for missing or null dates.
         unique_entries = {}
-        for entry in feed_data.get('items', []):
-            url = entry.get('url', '')
-            if not url:
+        failures = 0
+        for entry in feed_data["items"]:
+            source = entry.get("url") if isinstance(entry, dict) else None
+            if not isinstance(source, str) or not source.strip():
+                logging.error("Skipping note without a source URL")
+                failures += 1
                 continue
-                
-            normalized_url = normalize_url(url)
-            content = entry.get('content_text') or entry.get('content_html', '')
-            content_hash = generate_content_hash(content)
-
-            # Skip if URL is already in registry
-            if normalized_url in url_registry:
+            url = normalize_url(source)
+            if url in url_registry:
                 continue
-                
-            # Skip if content hash is already in registry (exact duplicate)
-            if content_hash in content_registry:
-                # But add the URL to the URL registry to prevent future processing
-                url_registry[normalized_url] = datetime.now().isoformat()
-                save_url_registry(url_registry, hugo_data_dir)
-                continue
-                
-            # If we get here, it's a new entry to process
-            # For duplicate URLs in the feed, keep the latest one
-            if normalized_url in unique_entries:
-                existing_date = parse_feed_date(unique_entries[normalized_url].get('date_published'))
-                if parse_feed_date(entry.get('date_published')) > existing_date:
-                    unique_entries[normalized_url] = entry
-            else:
-                unique_entries[normalized_url] = entry
-                
-        # Sort entries chronologically
-        sorted_entries = sorted(
-            unique_entries.values(),
-            key=lambda x: parse_feed_date(x.get('date_published')),
-            reverse=False  # Oldest first
-        )
+            date = parse_feed_date(entry.get("date_published"))
+            if url not in unique_entries or date > unique_entries[url][0]:
+                unique_entries[url] = (date, dict(entry, date_published=date.isoformat()))
 
-        logging.info(f"Found {len(feed_data.get('items', []))} entries, {len(sorted_entries)} unique after deduplication")
-
-        # Process entries
+        sorted_entries = sorted(unique_entries.values(), key=lambda pair: pair[0])
         new_posts_created = 0
         next_note_id = highest_note_id + 1
-        for entry in sorted_entries:
-            if create_hugo_content(entry, hugo_content_dir, url_registry, content_registry, hugo_data_dir, next_note_id):
+        for _, entry in sorted_entries:
+            try:
+                created = create_hugo_content(
+                    entry, hugo_content_dir, url_registry, content_registry, hugo_data_dir, next_note_id,
+                    sources=sources,
+                )
+            except RegistryWriteError as error:
+                logging.error("%s", error)
+                return 1
+            except (OSError, ValueError) as error:
+                logging.error("Failed to import note: %s", error)
+                failures += 1
+                continue
+            if created:
                 new_posts_created += 1
                 next_note_id += 1
 
@@ -922,7 +686,7 @@ def main():
         logging.info(f"Created {new_posts_created} new posts.")
         logging.info(f"URL registry now contains {len(url_registry)} entries.")
         logging.info(f"Content registry now contains {len(content_registry)} entries.")
-        return 0
+        return int(failures > 0 and new_posts_created == 0)
 
     except Exception as e:
         logging.error(f"Unexpected error: {e}")

@@ -3,12 +3,25 @@
 
 import hashlib
 import re
+from urllib.parse import urlparse
+
+from bs4 import BeautifulSoup
+
+
+def normalize_url(url):
+    """Match source URLs using the same spelling as the processed URL registry."""
+    if not url:
+        return ""
+    parsed = urlparse(url)
+    normalized = f"{parsed.scheme}://{parsed.netloc}{parsed.path}".rstrip('/').lower()
+    if parsed.query:
+        normalized += "?" + "&".join(sorted(parsed.query.split('&')))
+    return normalized
 
 
 def normalize_content(content):
     """
-    Normalize content for comparison by stripping HTML, removing URLs, and
-    normalizing whitespace.
+    Normalize whitespace and HTML while keeping image and link destinations.
 
     Used for duplicate detection across grab_micro_posts_fixed.py and
     deduplicate_notes.py. Changes here affect both scripts.
@@ -19,16 +32,12 @@ def normalize_content(content):
     Returns:
         str: Normalized content
     """
-    # Strip all HTML tags first
-    normalized = re.sub(r'<[^>]+>', ' ', content)
-    # Remove image markdown syntax ![alt](url)
-    normalized = re.sub(r'!\[[^\]]*\]\([^)]+\)', '', normalized)
-    # Remove URLs (both absolute and common relative patterns like uploads/)
-    normalized = re.sub(r'https?://\S+', '', normalized)
-    normalized = re.sub(r'uploads/\S+', '', normalized)
-    # Normalize whitespace
-    normalized = re.sub(r'\s+', ' ', normalized.strip())
-    return normalized
+    if "<" in content and ">" in content:
+        soup = BeautifulSoup(content, "html.parser")
+        for tag in soup.select("img[src], a[href]"):
+            tag.insert_before(tag.get("src") or tag.get("href") or "")
+        content = soup.get_text(" ")
+    return " ".join(content.split())
 
 
 def generate_content_hash(content, truncate=True):

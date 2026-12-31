@@ -14,4 +14,4 @@ wordpress_id: 2
 wordpress_url: http://new.nata2.org/?p=2
 ---
 
-Hey yall, you have got to check <a href="/base.swf">this</a> out(also <a href="http://www.movezig.com/media/base.swf">here</a>).<br/>ALL OF YOUR BASE ARE BELONG TO US
+Hey yall, you have got to check this out(also <a href="http://www.movezig.com/media/base.swf">here</a>).<br/>ALL OF YOUR BASE ARE BELONG TO US

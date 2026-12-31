@@ -22,7 +22,7 @@
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{ end }}
     <image>
-      <url>{{ .Site.BaseURL }}images/favicon.png</url>
+      <url>{{ .Site.BaseURL }}apple-touch-icon.png</url>
       <title>Snapshots taken by Harper - harper.blog</title>
       <link>{{ .Site.BaseURL }}photos/</link>
     </image>

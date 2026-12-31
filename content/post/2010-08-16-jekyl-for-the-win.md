@@ -46,4 +46,4 @@ I migrated at least 22 of the 25 hosted blogs to [wordpress.com](http://wordpres
 
 If i were to use wordpress again, I would either use [wordpress.com](http://wordpress.com) or [vaultpress](http://vaultpress.com/). Both of those products seem to solve my problems. Right now, however, jekyll has pretty thoroughly solved them. 
 
-I can’t wait to start updating this blog a bit more often. I don’t know if i will write like i did in [2003](/2003/)/[2004](/2004/) - but i plan to update it a bit more than i did in [2009](/2009/). We shall see ;)
+I can’t wait to start updating this blog a bit more often. I don’t know if i will write like i did in [2003](/posts/#year-2003)/[2004](/posts/#year-2004) - but i plan to update it a bit more than i did in [2009](/posts/#year-2009). We shall see ;)

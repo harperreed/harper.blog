@@ -1,0 +1,6 @@
+{{- /* ABOUTME: Select the entries to emit in section feeds. */ -}}
+{{- /* ABOUTME: Apply the RSS limit independently of HTML pagination. */ -}}
+{{- $pages := partial "section-pages.html" . -}}
+{{- $limit := .Site.Config.Services.RSS.Limit -}}
+{{- if gt $limit 0 -}}{{- $pages = first $limit $pages -}}{{- end -}}
+{{- return $pages -}}

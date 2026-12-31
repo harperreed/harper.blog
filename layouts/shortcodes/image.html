@@ -67,8 +67,8 @@
     {{- if le . $origW -}}
       {{- $wv := $img.Resize (printf "%dx webp" .) -}}
       {{- $ov := $img.Resize (printf "%dx"      .) -}}
-      {{- $webpSet = $webpSet | append (printf "%s %dw" $wv.RelPermalink .) -}}
-      {{- $origSet = $origSet | append (printf "%s %dw" $ov.RelPermalink .) -}}
+      {{- $webpSet = $webpSet | append (printf "%s %dw" $wv.Permalink .) -}}
+      {{- $origSet = $origSet | append (printf "%s %dw" $ov.Permalink .) -}}
       {{- if le . 768 -}}{{- $default = $ov -}}{{- end -}}
     {{- end -}}
   {{- end -}}

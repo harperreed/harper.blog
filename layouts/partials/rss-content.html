@@ -1,0 +1,4 @@
+{{- /* ABOUTME: Resolve root-relative media sources in HTML embedded in feeds. */ -}}
+{{- /* ABOUTME: Hugo only canonicalizes HTML output. Leave absolute and protocol-relative URLs alone. */ -}}
+{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+{{- return (replaceRE `(<(?:img|source)\b[^>]*?\ssrc=")/([^/])` (printf "${1}%s/${2}" $base) .) -}}

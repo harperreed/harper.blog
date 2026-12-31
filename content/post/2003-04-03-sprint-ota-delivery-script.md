@@ -16,7 +16,7 @@ This is my attempt at putting all of the knowledge i used in the creation of the
 
 This project is basically a php script that you can drop into ANY directory and have any of the appropriate content served to your phone. Any php hosting site with access to the mail function can do this.  The best part is that you do not have to modify any setting with your web server. This script handles all content types.. no tricky apache config modifications or IIS nonsense..
 
-<a href="/demon/">original page</a> is still here!
+original page is still here!
 
 <!--more-->
 
@@ -40,10 +40,10 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 To read the license please visit <a href="http://www.gnu.org/copyleft/gpl.html">http://www.gnu.org/copyleft/gpl.html</a>
 <h4>DEMO</h4>
-	<li><a href="/demon/example/example.php">Example Implementation</a>
+	<li>Example Implementation
 <h4>DOWNLOAD</h4>
 </li>
-	<li><a href="/demon/demon.php.txt">Source Code</a> - initial version(<a href="/demon/demon.phps">pretty source version</a>)
+	<li>Source Code - initial version(pretty source version)
 <h4>INSTALLATION</h4>
 <ol>
 	<li>drop the php file into the directory with your jpg & mid files.</li>

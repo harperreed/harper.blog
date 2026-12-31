@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# ABOUTME: Identify duplicate notes without conflating different sources or images.
+# ABOUTME: Keep the newest copy and support a read-only dry run.
+import hashlib
 import json
 import logging
 import os
@@ -8,10 +11,7 @@ from pathlib import Path
 
 import frontmatter
 
-from note_utils import generate_content_hash, get_note_id_from_title, normalize_content
-
-# ABOUTME: This script finds and removes duplicate notes, keeping the most recent version.
-# ABOUTME: It detects duplicates based on content similarity and handles Note ID preservation.
+from note_utils import get_note_id_from_title, normalize_content, normalize_url
 
 # Centralized logging configuration
 logging.basicConfig(
@@ -68,7 +68,15 @@ def find_and_analyze_notes(notes_dir):
             
             # Normalize and hash content for comparison
             clean_content = normalize_content(post.content)
-            content_hash = generate_content_hash(post.content)
+            # The importer moves images out of the body. Compare the bundle too.
+            source = normalize_url(post.get("original_url"))
+            assets = []
+            for file in sorted(post_dir.iterdir()):
+                if file.is_file() and file != index_file:
+                    with file.open("rb") as stream:
+                        assets.append(hashlib.file_digest(stream, "sha256").hexdigest())
+            identity = json.dumps([source, clean_content, assets])
+            content_hash = hashlib.sha256(identity.encode()).hexdigest()
             
             # Extract note ID
             note_id = get_note_id_from_title(post.get('title'))
@@ -88,9 +96,8 @@ def find_and_analyze_notes(notes_dir):
             all_notes[str(index_file)] = metadata
             
             # Map content hash to file paths
-            if content_hash not in content_hash_map:
-                content_hash_map[content_hash] = []
-            content_hash_map[content_hash].append(str(index_file))
+            if clean_content or assets:
+                content_hash_map.setdefault(content_hash, []).append(str(index_file))
             
             # Map note ID to file paths if available
             if note_id:
@@ -205,6 +212,9 @@ def main():
     
     # Delete duplicates and log actions
     action_log = delete_duplicates(duplicate_sets, all_notes, dry_run)
+    if dry_run:
+        logging.info(f"Would have deleted {len(action_log)} duplicate notes.")
+        return
     
     # Save log
     log_path = get_log_path(notes_dir)
@@ -218,10 +228,7 @@ def main():
         }, f, indent=2)
     
     logging.info(f"Deduplication complete. Log saved to {log_path}")
-    if not dry_run:
-        logging.info(f"Deleted {len(action_log)} duplicate notes.")
-    else:
-        logging.info(f"Would have deleted {len(action_log)} duplicate notes.")
+    logging.info(f"Deleted {len(action_log)} duplicate notes.")
 
 if __name__ == "__main__":
     main()

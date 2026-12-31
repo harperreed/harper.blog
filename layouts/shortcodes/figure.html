@@ -44,11 +44,11 @@ ABOUTME: Supports page bundle images (relative paths) and static images (absolut
     {{- range $sizes -}}
       {{- if le . $origWidth -}}
         {{- $resized := $img.Resize (printf "%dx webp" .) -}}
-        {{- $webpSrcset = $webpSrcset | append (printf "%s %dw" $resized.RelPermalink .) -}}
+        {{- $webpSrcset = $webpSrcset | append (printf "%s %dw" $resized.Permalink .) -}}
 
         {{/* Also create fallback in original format */}}
         {{- $resizedOrig := $img.Resize (printf "%dx" .) -}}
-        {{- $fallbackSrcset = $fallbackSrcset | append (printf "%s %dw" $resizedOrig.RelPermalink .) -}}
+        {{- $fallbackSrcset = $fallbackSrcset | append (printf "%s %dw" $resizedOrig.Permalink .) -}}
 
         {{/* Use 768w as default if available */}}
         {{- if eq . 768 -}}

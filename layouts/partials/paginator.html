@@ -1,35 +1,14 @@
-{{- /* ABOUTME: Single source of truth for list pagination — returns the page's paginator, or "" for pages that don't paginate. */ -}}
-{{- /* ABOUTME: Called by BOTH head/seo-canonical.html (self-canonical on pager pages) and each list template; Hugo returns the same paginator for repeat calls, so the collection/size must live only here. */ -}}
+{{- /* ABOUTME: Give canonical links and section lists the same paginator. */ -}}
+{{- /* ABOUTME: Apply the HTML page size to the collection shared with RSS. */ -}}
 {{- $pager := "" -}}
-{{- if eq .Kind "section" -}}
+{{- if and .IsSection (in (slice "media" "books" "links" "music" "notes") .Section) -}}
   {{- $size := 20 -}}
-  {{- $coll := slice -}}
-  {{- $paginates := false -}}
-  {{- if eq .Section "media" -}}
-    {{- /* Media content lives on the default (en) site only; translated pages must reach across */ -}}
-    {{- $media := where hugo.Sites.Default.RegularPages "Section" "in" (slice "books" "music" "links") -}}
-    {{- $coll = (where $media "Params.nofeed" "ne" true).ByDate.Reverse -}}
-    {{- $paginates = true -}}
-  {{- else if in (slice "books" "links" "music") .Section -}}
-    {{- /* These sections live on the default (en) site only; .Pages would be empty on translated sites */ -}}
-    {{- $pages := where hugo.Sites.Default.RegularPages "Section" .Section -}}
-    {{- $coll = where $pages "Params.nofeed" "ne" true -}}
-    {{- if eq .Section "links" -}}
-      {{- $size = .Param "links_pagination" | default 20 -}}
-    {{- end -}}
-    {{- $paginates = true -}}
+  {{- if eq .Section "links" -}}
+    {{- $size = .Param "links_pagination" | default 20 -}}
   {{- else if eq .Section "notes" -}}
-    {{- $pages := .Pages -}}
-    {{- if not $pages -}}
-      {{- $pages = where hugo.Sites.Default.RegularPages "Section" "notes" -}}
-    {{- end -}}
-    {{- $coll = $pages -}}
     {{- $size = .Param "notes_pagination" | default 10 -}}
-    {{- $paginates = true -}}
   {{- end -}}
-  {{- if $paginates -}}
-    {{- /* Paginate even when the collection is empty — an empty paginator keeps $paginator.Pages valid in list templates ("with" would skip an empty slice and return "") */ -}}
-    {{- $pager = $.Paginate $coll $size -}}
-  {{- end -}}
+  {{- /* Paginate empty collections too so list templates can read $paginator.Pages. */ -}}
+  {{- $pager = .Paginate (partial "section-pages.html" .) $size -}}
 {{- end -}}
 {{- return $pager -}}

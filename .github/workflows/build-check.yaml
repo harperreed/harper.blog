@@ -1,11 +1,14 @@
 name: Build check
 
 # Full build gate: hugo build, feed/redirect/inline-style checks, contrast sweep.
-# Runs on PRs and main-branch pushes that touch layout, config, or asset paths.
+# Runs on PRs and main-branch pushes that change the site or its build inputs.
 on:
     pull_request:
         paths:
             - "layouts/**"
+            - "content/**"
+            - "data/**"
+            - "scripts/build_with_random_theme.sh"
             - "config/**"
             - "assets/**"
             - "static/**"
@@ -14,6 +17,7 @@ on:
             - "go.sum"
             - "netlify.toml"
             - "tools/check_feeds.py"
+            - "tools/check_internal_links.py"
             - "tools/check_redirects.py"
             - "tools/check_inline_styles.py"
             - ".github/workflows/build-check.yaml"
@@ -22,6 +26,9 @@ on:
             - main
         paths:
             - "layouts/**"
+            - "content/**"
+            - "data/**"
+            - "scripts/build_with_random_theme.sh"
             - "config/**"
             - "assets/**"
             - "static/**"
@@ -30,6 +37,7 @@ on:
             - "go.sum"
             - "netlify.toml"
             - "tools/check_feeds.py"
+            - "tools/check_internal_links.py"
             - "tools/check_redirects.py"
             - "tools/check_inline_styles.py"
             - ".github/workflows/build-check.yaml"
@@ -74,13 +82,16 @@ jobs:
                   tar -xzf "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" -C /usr/local/bin hugo
 
             - name: Build site
-              run: hugo --destination /tmp/hugo-check --quiet -e production --logLevel warn
+              run: ./scripts/build_with_random_theme.sh --destination /tmp/hugo-check --minify -e production --logLevel warn
 
             - name: Check feeds
               run: cd tools && uv run check_feeds.py /tmp/hugo-check
 
             - name: Check redirects
               run: cd tools && uv run check_redirects.py /tmp/hugo-check
+
+            - name: Check internal links and images
+              run: cd tools && uv run check_internal_links.py /tmp/hugo-check
 
             - name: Check inline styles
               run: cd tools && uv run check_inline_styles.py

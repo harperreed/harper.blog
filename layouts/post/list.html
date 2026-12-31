@@ -7,8 +7,10 @@
     <h3 class="blog-filter">{{ i18n "filtering-for" }} "{{ .Title }}"</h3>
   {{ end }}
   <ul class="blog-posts">
+    {{ $previousYear := 0 }}
     {{ range .Pages }}
-    <li>
+    <li{{ if ne .Date.Year $previousYear }} id="year-{{ .Date.Year }}"{{ end }}>
+      {{ $previousYear = .Date.Year }}
       <span>
         <i>
           <time datetime='{{ .Date.Format "2006-01-02" }}' aria-label="{{ i18n "date-aria" (.Date.Format (default "2006-01-02" .Site.Params.dateFormat)) }}">
