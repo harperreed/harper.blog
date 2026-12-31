@@ -1,0 +1,28 @@
+# ABOUTME: Run the approved read-only book inventory once on the inspection branch.
+# ABOUTME: Print aggregate counts and known field names only.
+name: Inspect book fields
+on:
+  push:
+    branches: [inspect/books-20261231]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.event.created && github.actor == 'harperreed' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: tools
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+        with:
+          enable-cache: false
+      - run: uv sync --locked
+        working-directory: tools
+      - run: .venv/bin/python inspect_book_fields.py
+        working-directory: tools
+        env:
+          MICROBLOG_TOKEN: ${{ secrets.MICROBLOG_TOKEN }}
+          GOODREADS_KEY: ${{ secrets.GOODREADS_KEY }}
