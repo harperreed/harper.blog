@@ -48,7 +48,11 @@ def isbn10_digit(digits):
 
 
 def edition(data):
-    return isbn13(data.get("isbn13")) or isbn13(data.get("isbn"))
+    return (
+        isbn13(data.get("isbn13"))
+        or isbn13(data.get("isbn"))
+        or isbn13(data.get("microblog_isbn"))
+    )
 
 
 @dataclass(frozen=True)

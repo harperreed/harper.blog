@@ -663,3 +663,24 @@ def test_reused_shelf_id_cannot_be_backdated(tmp_path):
     with pytest.raises(RuntimeError, match="existing ID"):
         sync_one(Duplicate(), reread, tmp_path / "ledger.json")
     assert calls == ["/books/bookshelves/1/assign"]
+
+
+def test_verified_alternate_binds_a_kindle_read_without_changing_its_source(tmp_path):
+    slug = "2026-11-12-d-heavy-water-bomb-light-2"
+    path = tmp_path / "content/books" / slug / "index.md"
+    path.parent.mkdir(parents=True)
+    post = frontmatter.load(ROOT / path.relative_to(tmp_path))
+    post.metadata.pop("microblog_id", None)
+    post.metadata.pop("isbn", None)
+    path.write_text(frontmatter.dumps(post))
+    source = tmp_path / "data/books" / f"{slug}.yaml"
+    source.parent.mkdir(parents=True)
+    data = yaml.safe_load((ROOT / source.relative_to(tmp_path)).read_bytes())
+    data["microblog_isbn"] = "9780062839756"
+    source.write_text(yaml.safe_dump(data))
+    original = source.read_bytes()
+    entry = Book("9780062839756", "D", "Neal Stephenson", date(2026, 11, 12), 83)
+    assert publish(tmp_path, [entry]) == 0
+    assert frontmatter.load(path)["microblog_id"] == 83
+    assert publish(tmp_path, [entry]) == 0
+    assert source.read_bytes() == original

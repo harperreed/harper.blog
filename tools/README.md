@@ -29,6 +29,8 @@ For a private review file, pass `--output` and a new path outside the repository
 Keep original posts and URLs. Review missing ISBNs, dates, shelf conflicts and ambiguous editions before migration.
 Create new blog pages only for finishes on or after the December 31, 2026 migration.
 Match earlier entries by ISBN and finish day. Hold unmatched history for review.
+If a Kindle record has no valid ISBN, use `microblog_isbn` only for a reviewed alternate edition.
+Keep the original Goodreads fields intact.
 Existing Micro.blog IDs still track corrections across the cutoff.
 Before any bulk migration, back up the shelves. Verify one real write and rerun the comparison.
 The backfill commands never write to Micro.blog.
