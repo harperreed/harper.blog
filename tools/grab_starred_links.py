@@ -1,3 +1,5 @@
+# ABOUTME: Import starred links from RSS and backfill missing metadata.
+# ABOUTME: Keep published posts intact when a fetch or write fails.
 import argparse
 import glob
 import hashlib
@@ -17,6 +19,8 @@ from dotenv import load_dotenv
 from exa_py import Exa
 from openai import APIError, OpenAI, RateLimitError
 from pydantic import BaseModel
+
+from book_files import write_frontmatter_file
 
 # Load environment variables
 load_dotenv()
@@ -53,7 +57,17 @@ socket.setdefaulttimeout(60)
 
 def fetch_rss_feed(url):
     try:
-        return feedparser.parse(url)
+        feed = feedparser.parse(url)
+        if feed.get("status", 0) >= 400:
+            raise ValueError(f"HTTP {feed.status}")
+        if not feed.get("version"):
+            raise ValueError("unrecognized feed format")
+        # A usable feed can have a mislabelled encoding or Content-Type.
+        if feed.bozo and not isinstance(feed.bozo_exception, (
+            feedparser.NonXMLContentType, feedparser.CharacterEncodingOverride
+        )):
+            raise ValueError(f"invalid XML ({type(feed.bozo_exception).__name__})")
+        return feed
     except Exception as e:
         logging.error(f"Error fetching RSS feed: {e}")
         return None
@@ -143,8 +157,7 @@ def create_hugo_post(entry):
         post.metadata['translationKey'] = url
         
         try:
-            with open(file_path, 'w', encoding='utf-8') as f:
-                f.write(frontmatter.dumps(post))
+            write_frontmatter_file(post, file_path)
             logging.info(f"Created post: {file_path}")
             return "created"
         except Exception as e:
@@ -312,8 +325,7 @@ def backfill_post(path):
         post.metadata['tags'] = tags.tags
     if tags.summary:
         post.metadata['summary'] = tags.summary
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(frontmatter.dumps(post))
+    write_frontmatter_file(post, path)
     logging.info(f"Backfill: updated {path}")
     return "updated"
 
