@@ -1,4 +1,4 @@
-# ABOUTME: Write Markdown posts for the book and link importers.
+# ABOUTME: Write Markdown posts for the book, link and note importers.
 # ABOUTME: Serializes before opening so a failed dump never truncates or leaves a zero-byte file.
 
 import os
