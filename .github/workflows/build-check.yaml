@@ -17,6 +17,7 @@ on:
             - "go.sum"
             - "netlify.toml"
             - "tools/check_feeds.py"
+            - "tools/check_internal_links.py"
             - "tools/check_redirects.py"
             - "tools/check_inline_styles.py"
             - ".github/workflows/build-check.yaml"
@@ -36,6 +37,7 @@ on:
             - "go.sum"
             - "netlify.toml"
             - "tools/check_feeds.py"
+            - "tools/check_internal_links.py"
             - "tools/check_redirects.py"
             - "tools/check_inline_styles.py"
             - ".github/workflows/build-check.yaml"
@@ -87,6 +89,9 @@ jobs:
 
             - name: Check redirects
               run: cd tools && uv run check_redirects.py /tmp/hugo-check
+
+            - name: Check internal links and images
+              run: cd tools && uv run check_internal_links.py /tmp/hugo-check
 
             - name: Check inline styles
               run: cd tools && uv run check_inline_styles.py

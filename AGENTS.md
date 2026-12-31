@@ -13,5 +13,7 @@ Use the `harper.blog` team collection. This solo task has no board.
   Use a temporary destination to protect any running preview.
 - Run `uv run --project tools tools/check_feeds.py <built-dir>` for RSS templates, section lists, feed discovery and embedded images.
   Run `uv run --project tools tools/check_redirects.py <built-dir>` for `static/_redirects`.
+  Run `uv run --project tools tools/check_internal_links.py <built-dir>` for HTML links, images and archive year anchors.
   Run `uv run --project tools tools/check_inline_styles.py` for inline styles in HTML layouts.
 - Run `actionlint` on changed files in `.github/workflows/`.
+- Run `uv run --project tools tools/deduplicate_notes.py --notes-dir content/notes --dry-run` to review duplicate bundles without writing files.
