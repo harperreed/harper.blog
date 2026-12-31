@@ -17,6 +17,9 @@
   {{- end }}
 {{- end }}
 
+{{- if and .IsSection (eq .Section "page") (not (partial "section-pages.html" .)) }}
+  {{- $pageFeed = "" }}
+{{- end }}
 {{- if and $pageFeed (ne $pageFeed $rootFeed) }}
 <link rel="alternate" type="application/rss+xml" href="{{ $pageFeed }}" title="{{ printf "%s - %s" $.Page.Title $.Site.Title }}" />
 {{- end }}

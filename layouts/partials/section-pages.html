@@ -1,0 +1,10 @@
+{{- /* ABOUTME: Select section entries before pagination or RSS limits. */ -}}
+{{- /* ABOUTME: Translated media and notes lists share the default site's entries. */ -}}
+{{- $pages := .RegularPages -}}
+{{- $media := slice "books" "links" "music" -}}
+{{- if eq .Section "media" -}}
+  {{- $pages = (where hugo.Sites.Default.RegularPages "Section" "in" $media).ByDate.Reverse -}}
+{{- else if or (in $media .Section) (and (eq .Section "notes") (not $pages)) -}}
+  {{- $pages = where hugo.Sites.Default.RegularPages "Section" .Section -}}
+{{- end -}}
+{{- return (where $pages "Params.nofeed" "ne" true) -}}
