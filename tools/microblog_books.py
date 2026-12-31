@@ -93,6 +93,8 @@ def shelf_books(feed, expected, *, occupied=None):
         if not isbn:
             if occupied is not None:
                 hold_unidentified(row, occupied)
+                if row.get("id"):
+                    occupied.add(f"id:{int(row['id'])}")
             continue
         title = (row.get("title") or "").strip()
         authors = [a["name"] for a in row.get("authors") or [] if a.get("name")]
@@ -412,6 +414,14 @@ def sync_one(client, book, ledger, checkpoint=None):
         if len(assigned) != 1:
             raise RuntimeError("Assignment outcome unknown")
         new = assigned[0]
+        if (
+            not new.book_id
+            or any(b.book_id == new.book_id for b in books)
+            or f"id:{new.book_id}" in occupied
+        ):
+            raise RuntimeError(
+                "Micro.blog returned an existing ID for a new assignment"
+            )
         if new.finished != book.finished:
             if new.finished != datetime.now(ZONE).date():
                 raise RuntimeError(

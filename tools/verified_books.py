@@ -23,26 +23,57 @@ from microblog_books import (
 
 ROOT = Path(__file__).resolve().parents[1]
 BRANCH = "refs/heads/migration/verified-books-20261231"
-APPROVED = "842d91b17f365f01fda8d6544ab08afdeea918e362c385d24b990363e327262c"
+APPROVED = "6287eec682dfb995c12ed20b40969b3abc342f1518e33bb3b6db7add479edeb3"
 LEDGER = Path("migration-state.json")
 
 
 def validate(books):
     keys = "".join(event_key(b) for b in books)
     if (
-        len({b.isbn for b in books}) != 24
+        len({b.isbn for b in books}) != 12
         or hashlib.sha256(keys.encode()).hexdigest() != APPROVED
     ):
         raise ValueError("Selection changed")
 
 
+# Reviewed Goodreads edition IDs, alternate ISBNs and approved personal finish dates.
+EDITIONS = {
+    "77566": ("9780307781888", "2026-12-24"),
+    "77565": ("9780307781895", "2026-12-26"),
+    "3977": ("9780307781918", "2026-12-28"),
+    "10294362": ("9780307781925", "2026-12-30"),
+    "8279737": ("9780316095839", "2026-03-02"),
+    "8123045": ("9780316040723", "2026-04-10"),
+    "16060768": ("9780316212380", "2026-04-25"),
+    "247031753": ("9798217190065", "2026-05-20"),
+    "10419011": ("9781429992312", "2026-06-29"),
+    "63198504": ("9798359296069", "2026-07-27"),
+    "241087366": ("9780316568661", "2026-08-31"),
+    "246555221": ("9780062839756", "2026-11-12"),
+}
+# Permit a title overlap only for the four original shelf editions.
+ORIGINALS = {
+    "9780307781888": "9780553283686",
+    "9780307781895": "9780553288209",
+    "9780307781918": "9780553572940",
+    "9780307781925": "9780553572988",
+}
+
+
 def selected():
+    archive = {}
+    for path in sorted((ROOT / "data/books").glob("*.yaml")):
+        data = yaml.load(
+            path.read_bytes(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+        )
+        key = str(data.get("id"))
+        if key in EDITIONS:
+            archive[key] = data
     books = []
-    for path in sorted((ROOT / "data/books").glob("2026-*.yaml")):
-        data = yaml.safe_load(path.read_bytes())
-        code = edition(data)
-        if not code or str(data.get("read_at") or "") < "2026-02-01":
-            continue
+    for key, (code, finish) in EDITIONS.items():
+        data = archive[key]
+        if code not in ORIGINALS and str(data["read_at"])[:10] != finish:
+            raise ValueError("Archive date changed")
         author = data["authors"]["author"]
         if isinstance(author, list):
             author = author[0]
@@ -51,7 +82,7 @@ def selected():
                 code,
                 data.get("title_without_series") or data["title"],
                 " ".join(author["name"].split()),
-                date.fromisoformat(str(data["read_at"])[:10]),
+                date.fromisoformat(finish),
                 asins=asin_holds(data.get("asin"), data.get("kindle_asin")),
             )
         )
@@ -73,6 +104,8 @@ def fingerprint(shelf_id, rows):
 
 
 def scan(shelf_id, rows, books, done, baseline):
+    if len({int(row["id"]) for row in rows}) != len(rows):
+        raise ValueError("Duplicate Micro.blog ID")
     targets = {b.isbn for b in books}
     original = [r for r in rows if edition(r["_microblog"]) not in targets]
     if fingerprint(shelf_id, original) != baseline or len(rows) != len(original) + done:
@@ -82,9 +115,14 @@ def scan(shelf_id, rows, books, done, baseline):
     actual = {(b.isbn, b.finished) for b in parsed if b.isbn in targets}
     if actual != {(b.isbn, b.finished) for b in books[:done]}:
         raise ValueError("Unexpected assignment or date")
-    titles = {title_hold(r.get("title") or "") for r in rows}
     for b in books[done:]:
-        if title_hold(b.title) in titles or b.asins & occupied:
+        overlaps = [
+            edition(r["_microblog"])
+            for r in rows
+            if title_hold(r.get("title") or "") == title_hold(b.title)
+        ]
+        expected = [ORIGINALS[b.isbn]] if b.isbn in ORIGINALS else []
+        if (overlaps and overlaps != expected) or b.asins & occupied:
             raise ValueError("Possible duplicate")
     return books[done:]
 
@@ -118,8 +156,8 @@ def run(client, phase, baseline):
     before = snapshot(client)
     sid = before["finished"]
     rows = before["contents"][sid]["items"]
-    start, stop = {"backup": (0, 0), "probe": (0, 1), "finish": (1, 24)}[phase]
-    if len(rows) != 843 + start:
+    start, stop = {"backup": (0, 0), "probe": (0, 1), "finish": (1, 12)}[phase]
+    if len(rows) != 867 + start:
         raise ValueError("Unexpected shelf size")
     if phase == "backup":
         baseline = fingerprint(sid, rows)
