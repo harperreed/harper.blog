@@ -34,11 +34,12 @@ def test_failed_serialization_creates_no_file(tmp_path):
 
 
 def test_write_frontmatter_file_is_atomic(tmp_path):
-    import inspect
-
-    import book_files
-    src = inspect.getsource(book_files.write_frontmatter_file)
-    assert "os.replace(" in src  # temp-file + rename, no in-place open("w")
+    path = tmp_path / "index.md"
+    path.write_text("Original")
+    with path.open() as reader:
+        write_frontmatter_file(fm.Post(content="Replacement"), path)
+        assert reader.read() == "Original"
+    assert fm.load(path).content == "Replacement"
 
 
 def test_write_frontmatter_file_roundtrips_and_leaves_no_tmp(tmp_path):

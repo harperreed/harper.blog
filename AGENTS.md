@@ -6,6 +6,8 @@ Use the `harper.blog` team collection. This solo task has no board.
 
 ## Publishing checks
 
+- Run `cd tools && uv run pytest tests/test_verified_books.py` for the one-time migration in `verified_books.py`.
+
 - Run `make check` for Python tools, translations and color contrast.
 - Run `cd tools && uv run pytest tests/test_import_cache.py` for `import_cache.py`, `grab_starred_links.py` and `grab_read_books_historical.py`.
 - After staging generated Markdown, run `uv run --project tools tools/check_generated.py` from the repository root.

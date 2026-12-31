@@ -1,16 +1,16 @@
-# ABOUTME: Run the approved read-only book inventory once on the inspection branch.
+# ABOUTME: Run one reviewed migration phase on a single push by the repository owner.
 # ABOUTME: Print aggregate counts and known field names only.
-name: Inspect book fields
+name: Backfill verified books
 on:
   push:
-    branches: [inspect/books-20261231]
+    branches: [migration/verified-books-20261231]
 permissions:
   contents: read
 jobs:
   inspect:
-    if: github.event.before == '02e49adadb8993ee3630011b1b3f0dfd06fb76e7' && github.actor == 'harperreed' && github.run_attempt == 1
+    if: github.event.before == '2041a174d60e9223db39e862741f028338aad478' && github.actor == 'harperreed' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -23,12 +23,12 @@ jobs:
           enable-cache: false
       - run: uv sync --locked
         working-directory: tools
-      - run: .venv/bin/python inspect_missing.py
+      - run: .venv/bin/python verified_books.py backup
         working-directory: tools
         env:
           MICROBLOG_TOKEN: ${{ secrets.MICROBLOG_TOKEN }}
-          GOODREADS_KEY: ${{ secrets.GOODREADS_KEY }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
         with:
           name: comparison
           path: tools/comparison.cms

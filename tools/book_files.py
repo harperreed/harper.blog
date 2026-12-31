@@ -1,4 +1,4 @@
-# ABOUTME: Write Markdown posts for the book, link and note importers.
+# ABOUTME: Write book archives and Markdown posts for the book, link and note importers.
 # ABOUTME: Serializes before opening so a failed dump never truncates or leaves a zero-byte file.
 
 import os
@@ -15,7 +15,11 @@ def write_frontmatter_file(post, path):
     concurrent reader always sees either the old file or the new one — never
     a partial write.
     """
-    text = frontmatter.dumps(post)
+    write_text_file(frontmatter.dumps(post), path)
+
+
+def write_text_file(text, path):
+    """Atomically replace a UTF-8 file after serialization succeeds."""
     dir_ = os.path.dirname(os.path.abspath(path))
     fd, tmp_path = tempfile.mkstemp(dir=dir_)
     try:
