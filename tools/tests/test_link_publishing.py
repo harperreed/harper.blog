@@ -18,6 +18,7 @@ EMPTY = b'<rss version="2.0"><channel><title>Starred</title></channel></rss>'
         (503, b"<html><body>Unavailable</body></html>", 1),
         (503, EMPTY, 1),
         (200, b"<rss><channel>", 1),
+        (200, b'<rss version="2.0"></rss>', 1),
         (200, b"<html></html>", 1),
         (200, EMPTY, 0),
     ],

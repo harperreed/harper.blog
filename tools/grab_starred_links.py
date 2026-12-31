@@ -60,7 +60,7 @@ def fetch_rss_feed(url):
         feed = feedparser.parse(url)
         if feed.get("status", 0) >= 400:
             raise ValueError(f"HTTP {feed.status}")
-        if not feed.get("version"):
+        if not feed.get("version") or not (feed.feed or feed.entries):
             raise ValueError("unrecognized feed format")
         # A usable feed can have a mislabelled encoding or Content-Type.
         if feed.bozo and not isinstance(feed.bozo_exception, (
