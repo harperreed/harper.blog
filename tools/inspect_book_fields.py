@@ -144,11 +144,13 @@ def distribution(rows, reviews):
         code = edition(row["_microblog"])
         titles.add(row["title"].strip().casefold())
         if code:
-            dates[code].add(local)
+            dates[code].add(published.date())
             matches["valid"] += 1
             if code in live:
                 matches["dated"] += 1
                 matches["raw"] += published.date() in live[code]
+                if published.date() in live[code] and published.time() == datetime.min.time():
+                    matches["midnight"] += 1
                 matches["local"] += local in live[code]
                 matches["adjacent"] += any(abs((local - d).days) == 1 for d in live[code])
                 matches["older"] += local < min(live[code])
@@ -157,6 +159,7 @@ def distribution(rows, reviews):
     print("Distinct shelf days, most on one day, most at one instant", len(days), max(days.values(), default=0), max(stamps.values(), default=0))
     print("Dated Goodreads matches, raw day, local day, adjacent day, earlier, later",
           *(matches[k] for k in ("dated", "raw", "local", "adjacent", "older", "later")))
+    print("Raw matches at midnight, distinct ISBN-day pairs", matches["midnight"], sum(map(len, dates.values())))
     candidates = {}
     for path in Path("../data/books").glob("*.yaml"):
         book = yaml.load(path.read_bytes(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
@@ -171,7 +174,7 @@ def distribution(rows, reviews):
             counts["title"] += 1
         else:
             counts["missing"] += 1
-    print("Archive candidate pairs, same day, different day, title only, neither",
+    print("Archive candidate pairs, original same day, different day, title only, neither",
           len(candidates), *(counts[k] for k in ("matched", "different", "title", "missing")))
 
 
