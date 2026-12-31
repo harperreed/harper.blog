@@ -637,3 +637,29 @@ def test_earlier_goodreads_row_does_not_hide_an_eligible_finish(tmp_path):
     for rows in ([old, new], [new, old]):
         found = next_book(rows, [], set(), tmp_path / "ledger.json", cutoff)
         assert found and found.finished == cutoff
+
+
+def test_reused_shelf_id_cannot_be_backdated(tmp_path):
+    from datetime import date
+    from dataclasses import replace
+    from microblog_books import Book, sync_one
+
+    original = Book("9780553283686", "Hyperion", "Dan Simmons", date(2006, 11, 5), 79)
+    reread = replace(
+        original, isbn="9780307781888", finished=date(2026, 12, 24), book_id=None
+    )
+    calls = []
+
+    class Duplicate:
+        def inventory(self):
+            return 1, [original], set()
+
+        def finished(self):
+            return [original, replace(reread, book_id=79)]
+
+        def request(self, method, path, data):
+            calls.append(path)
+
+    with pytest.raises(RuntimeError, match="existing ID"):
+        sync_one(Duplicate(), reread, tmp_path / "ledger.json")
+    assert calls == ["/books/bookshelves/1/assign"]
