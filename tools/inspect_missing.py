@@ -1,4 +1,4 @@
-# ABOUTME: Find alternate matches for public archive entries missing from Finished Reading.
+# ABOUTME: Compare the 2026 archive with all shelves, including records without an ISBN.
 # ABOUTME: Return encrypted match flags only. Never export a shelf record or a credential.
 import json
 import re
@@ -103,7 +103,9 @@ def goodreads_matches(book, reviews):
         other = review["book"]
         work = scalar((other.get("work") or {}).get("id"))
         if scalar(other["id"]) == str(book["id"]):
-            via = "id"
+            via = (
+                "id+isbn" if edition(book) and edition(other) == edition(book) else "id"
+            )
         elif work and work == scalar((book.get("work") or {}).get("id")):
             via = "work"
         elif edition(other) and edition(other) == edition(book):
@@ -138,7 +140,7 @@ def compare(finished, others, reviews):
             candidates.add(key)
             absent = key not in present
             missing += absent
-        if absent or "-hyperion-cantos-" in path.stem:
+        if str(book.get("read_at")).startswith("2026-"):
             results[path.stem] = {
                 "missing": absent,
                 "finished": list(
