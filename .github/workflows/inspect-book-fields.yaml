@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   inspect:
-    if: github.event.before == '51a0ad87ac48213b0840608d8e4ae737ae8bafe6' && github.actor == 'harperreed' && github.run_attempt == 1
+    if: github.event.before == '23e6f1cc301d940e4a7b5da30fc7f3e89754acd7' && github.actor == 'harperreed' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -23,7 +23,7 @@ jobs:
           enable-cache: false
       - run: uv sync --locked
         working-directory: tools
-      - run: .venv/bin/python verified_books.py probe
+      - run: .venv/bin/python verified_books.py finish
         working-directory: tools
         env:
           MICROBLOG_TOKEN: ${{ secrets.MICROBLOG_TOKEN }}
