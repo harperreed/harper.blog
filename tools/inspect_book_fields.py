@@ -16,13 +16,20 @@ def fields(data, allowed):
 
 
 def get_feed(path):
+    token = os.environ["MICROBLOG_TOKEN"].strip()
+    print("Missing tokens", int(not token), flush=True)
     response = requests.get(
         "https://micro.blog/books/bookshelves" + path,
         headers={"Authorization": "Bearer " + os.environ["MICROBLOG_TOKEN"]},
         timeout=30, allow_redirects=False,
     )
+    code = response.status_code
+    print("Unauthorized, forbidden, not found, redirects, busy, server errors, success",
+          int(code == 401), int(code == 403), int(code == 404), int(300 <= code < 400),
+          int(code == 429), int(code >= 500), int(code == 200), flush=True)
     response.raise_for_status()
     feed = response.json()
+    print("Feed fields", fields([feed], "items next_url error _microblog"))
     if feed.get("next_url"):
         raise ValueError()
     return feed["items"]
@@ -30,7 +37,7 @@ def get_feed(path):
 
 def shelf():
     shelves = get_feed("")
-    finished = [row for row in shelves if row["_microblog"].get("type") == "finished"]
+    finished = [row for row in shelves if (row.get("_microblog") or {}).get("type") == "finished"]
     print("Finished shelves", len(finished))
     result = []
     for item in finished:
@@ -79,8 +86,10 @@ def main():
     for fetch in (shelf, goodreads):
         try:
             results.append(fetch())
-        except Exception:
-            print(fetch.__name__, "unavailable")
+        except Exception as exc:
+            print(fetch.__name__, "timeouts, connection errors, format errors, missing fields",
+                  int(isinstance(exc, requests.Timeout)), int(isinstance(exc, requests.ConnectionError)),
+                  int(isinstance(exc, ValueError)), int(isinstance(exc, KeyError)))
     if len(results) != 2:
         return 1
     try:
