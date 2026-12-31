@@ -3,6 +3,7 @@
 import logging
 import os
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -20,7 +21,7 @@ def get_feed(path):
     print("Missing tokens", int(not token), flush=True)
     response = requests.get(
         "https://micro.blog/books/bookshelves" + path,
-        headers={"Authorization": "Bearer " + os.environ["MICROBLOG_TOKEN"]},
+        headers={"Authorization": "Bearer " + token},
         timeout=30, allow_redirects=False,
     )
     code = response.status_code
@@ -45,7 +46,13 @@ def shelf():
         print("Shelf count, received", int(item["_microblog"]["books_count"]), len(rows))
         print("Book fields", fields(rows, "id title authors date_published date_modified image url _microblog"))
         print("Metadata fields", fields([r["_microblog"] for r in rows], "isbn isbn13 author_id date_finished finished_at read_at"))
+        print("Shelf missing title, ID, date", sum(not r.get("title") for r in rows),
+              sum(not r.get("id") for r in rows), sum(not r.get("date_published") for r in rows))
+        if len(rows) != int(item["_microblog"]["books_count"]):
+            raise ValueError()
         result.extend(rows)
+    if len(finished) != 1:
+        raise ValueError()
     return result
 
 
@@ -74,9 +81,10 @@ def compare(rows, reviews):
                 if r.get("read_at"):
                     dated.add((isbn, datetime.strptime(r["read_at"], "%a %b %d %H:%M:%S %z %Y").date()))
     isbns = [scalar(r["_microblog"].get("isbn")) for r in rows]
+    print("Goodreads distinct dated ISBNs present on shelf", len({i for i, _ in dated} & set(isbns)))
     print("Shelf with ISBN, unique, overlap", sum(map(bool, isbns)), len(set(isbns) - {""}), sum(i in indexed for i in isbns))
     print("Shelf exact ISBN and calendar day matches", sum(
-        (isbn, datetime.fromisoformat(row["date_published"]).date()) in dated
+        (isbn, datetime.fromisoformat(row["date_published"]).astimezone(ZoneInfo("America/Chicago")).date()) in dated
         for isbn, row in zip(isbns, rows) if row.get("date_published")
     ))
 
