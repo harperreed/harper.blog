@@ -85,12 +85,20 @@ def api(path, *, method="GET", payload=None, paginate=False):
     return json.loads(output)
 
 
-def latest(file, event):
+def latest(file, event, status="completed"):
     # Filter before limiting so a pending run cannot hide a completed failure.
     runs = api(
-        f"actions/workflows/{file}/runs?branch=main&status=completed&event={event}&per_page=1"
+        f"actions/workflows/{file}/runs?branch=main&status={status}&event={event}&per_page=1"
     )["workflow_runs"]
     return runs[0] if runs else None
+
+
+def latest_manual_failure(file):
+    # A later manual retry must not hide a failure newer than the scheduled success.
+    failures = (
+        latest(file, "workflow_dispatch", status) for status in ("failure", "timed_out")
+    )
+    return max(filter(None, failures), key=lambda run: run["created_at"], default=None)
 
 
 def apply_change(title, method, path, payload):
@@ -128,7 +136,7 @@ def main():
             scheduled = latest(file, "schedule")
             reason = incident(
                 scheduled,
-                latest(file, "workflow_dispatch"),
+                latest_manual_failure(file),
                 limit,
                 datetime.now(UTC),
             )

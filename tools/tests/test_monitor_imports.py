@@ -2,6 +2,7 @@
 # ABOUTME: Cross-check the monitor against every publishing schedule in GitHub Actions.
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 import yaml
@@ -64,6 +65,41 @@ def test_manual_runs_cannot_mask_failures():
 def test_editing_run_metadata_cannot_recover_an_older_success():
     scheduled = dict(run(25), updated_at=run(1)["updated_at"])
     assert changes(TITLE, None, [ALERT], scheduled) == []
+
+
+@pytest.mark.parametrize(
+    "failure,retry", [("failure", "success"), ("timed_out", "cancelled")]
+)
+def test_old_alert_stays_open_through_a_new_manual_incident(
+    failure, retry, monkeypatch, capsys
+):
+    now = datetime.now(UTC)
+
+    def record(age, outcome):
+        return dict(
+            run(age, outcome), created_at=(now - timedelta(minutes=age)).isoformat()
+        )
+
+    alert = dict(ALERT, created_at=record(35, "failure")["created_at"])
+    scheduled = record(25, "success")
+    dispatches = [record(3, retry), record(10, failure)]
+
+    def lookup(path, **options):
+        if path.startswith("issues?"):
+            return [[alert]]
+        query = parse_qs(urlsplit(path).query)
+        rows = [scheduled] if query["event"] == ["schedule"] else dispatches
+        status = query["status"][0]
+        matches = [row for row in rows if status in ("completed", row["conclusion"])]
+        return {"workflow_runs": matches[: int(query["per_page"][0])]}
+
+    monkeypatch.setattr(monitor, "api", lookup)
+    monkeypatch.setattr(monitor.sys, "argv", ["monitor_imports.py"])
+    assert monitor.main() == 0
+    assert "PATCH" not in capsys.readouterr().out
+    scheduled = record(1, "success")
+    assert monitor.main() == 0
+    assert "PATCH issues/190" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("outcome", ["cancelled", "success"])
