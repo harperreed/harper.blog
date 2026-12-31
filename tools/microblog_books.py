@@ -4,6 +4,7 @@ import hashlib
 import json
 import logging
 import re
+from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
@@ -56,32 +57,76 @@ class Book:
     author: str
     finished: date
     book_id: int | None = None
+    asins: frozenset[str] = field(default_factory=frozenset, repr=False)
 
 
-def shelf_books(feed, expected):
+def title_hold(title):
+    """Hold ambiguous titles for review without merging editions on title alone."""
+    return "title:" + slugify(re.sub(r"\s*\([^()]*#\d+[^()]*\)$", "", title.strip()))
+
+
+def asin_holds(*values):
+    # An e-book identifier in an ISBN field can block a duplicate, never identify a finish.
+    codes = (str(value or "").strip().upper() for value in values)
+    return frozenset(
+        "asin:" + code for code in codes if re.fullmatch(r"B[A-Z0-9]{9}", code)
+    )
+
+
+def hold_unidentified(item, occupied):
+    title = title_hold(item.get("title") or "")
+    codes = asin_holds((item.get("_microblog") or {}).get("isbn"))
+    if title == "title:" and not codes:
+        raise ValueError("Cannot safely identify a shelved book")
+    if title != "title:":
+        occupied.add(title)
+    occupied.update(codes)
+
+
+def shelf_books(feed, expected, *, occupied=None):
     rows = feed.get("items")
     if not isinstance(rows, list) or len(rows) != expected or feed.get("next_url"):
         raise ValueError("Incomplete Micro.blog bookshelf")
     result = []
     for row in rows:
         isbn = isbn13((row.get("_microblog") or {}).get("isbn"))
+        if not isbn:
+            if occupied is not None:
+                hold_unidentified(row, occupied)
+            continue
         title = (row.get("title") or "").strip()
         authors = [a["name"] for a in row.get("authors") or [] if a.get("name")]
-        if not (isbn and title and row.get("id") and row.get("date_published")):
-            raise ValueError("Missing book ID, title, ISBN or finish date")
+        if not (title and row.get("id") and row.get("date_published")):
+            raise ValueError("Missing book ID, title or finish date")
         stamp = datetime.fromisoformat(row["date_published"])
         if stamp.tzinfo is None:
             raise ValueError("Missing timezone on finished book")
+        # Micro.blog encodes imported date-only finishes at midnight UTC.
+        midnight = stamp.time() == datetime.min.time() and not stamp.utcoffset()
         result.append(
             Book(
                 isbn,
                 title,
                 ", ".join(authors),
-                stamp.astimezone(ZONE).date(),
+                stamp.date() if midnight else stamp.astimezone(ZONE).date(),
                 int(row["id"]),
             )
         )
+    if len(result) != expected:
+        logging.warning(
+            "Held %d shelf entries without valid ISBNs for review",
+            expected - len(result),
+        )
+        if not result:
+            raise ValueError("No usable ISBNs on the finished shelf")
     return result
+
+
+def finish_days(books):
+    days = defaultdict(set)
+    for book in books:
+        days[book.isbn].add(book.finished)
+    return days
 
 
 @dataclass
@@ -97,27 +142,34 @@ class Plan:
 def plan(reviews, finished, occupied):
     """Only propose new editions. An existing shelf assignment always wins."""
     result = Plan()
-    seen = {book.isbn: book.finished for book in finished}
+    seen = finish_days(finished)
     for review in reviews:
         date_read = day(review.get("read_at"))
         code = edition(review)
+        asins = asin_holds(review.get("asin"), review.get("kindle_asin"))
         if not date_read:
             result.undated += 1
         elif not code:
             result.missing_isbn += 1
         elif code in seen:
-            if seen[code] == date_read:
+            if date_read in seen[code]:
                 result.matched += 1
             else:
                 result.conflicts += 1
-        elif code in occupied:
+        elif (
+            code in occupied
+            or title_hold(review["title"]) in occupied
+            or asins & occupied
+        ):
             result.other_shelf += 1
         else:
             authors = review["authors"]["author"]
             if isinstance(authors, list):
                 authors = authors[0]
-            result.add.append(Book(code, review["title"], authors["name"], date_read))
-            seen[code] = date_read
+            result.add.append(
+                Book(code, review["title"], authors["name"], date_read, asins=asins)
+            )
+            seen[code].add(date_read)
     return result
 
 
@@ -287,8 +339,10 @@ class Microblog:
 
     def inventory(self):
         shelf, rows = self.shelves()
-        books = shelf_books(self.contents(shelf), shelf["_microblog"]["books_count"])
         occupied = set()
+        books = shelf_books(
+            self.contents(shelf), shelf["_microblog"]["books_count"], occupied=occupied
+        )
         for row in rows:
             # Assigning to Finished removes the book from other built-in shelves.
             if row == shelf:
@@ -297,10 +351,11 @@ class Microblog:
             if len(items) != row["_microblog"]["books_count"]:
                 raise ValueError("Incomplete Micro.blog inventory")
             for item in items:
-                code = isbn13(item["_microblog"]["isbn"])
+                code = isbn13((item.get("_microblog") or {}).get("isbn"))
                 if not code:
-                    raise ValueError("Cannot safely identify a shelved book")
-                occupied.add(code)
+                    hold_unidentified(item, occupied)
+                else:
+                    occupied.add(code)
         return int(shelf["id"]), books, occupied
 
 
@@ -333,7 +388,12 @@ def sync_one(client, book, ledger, checkpoint=None):
             raise RuntimeError(
                 "Existing assignment outcome unknown. Inspect the shelf before continuing."
             )
-    elif present or book.isbn in occupied:
+    elif (
+        present
+        or book.isbn in occupied
+        or title_hold(book.title) in occupied
+        or book.asins & occupied
+    ):
         return
     else:
         state["pending"] = key

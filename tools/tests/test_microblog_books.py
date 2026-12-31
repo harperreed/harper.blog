@@ -488,3 +488,83 @@ def test_publisher_waits_for_verified_date(tmp_path, monkeypatch):
     )
     assert grab_read_books.main() == 1
     assert not (tmp_path / "content/books").exists()
+
+
+def test_midnight_finish_preserves_the_goodreads_calendar_date():
+    midnight = dict(entry(), date_published="2006-11-05T00:00:00Z")
+    (book,) = shelf_books({"items": [midnight]}, 1)
+    assert book.finished == date(2006, 11, 5)
+    assert plan([review()], [book], set()).matched == 1
+
+
+def test_both_dates_for_one_isbn_count_as_matches():
+    from dataclasses import replace
+
+    (first,) = shelf_books({"items": [entry()]}, 1)
+    later = replace(first, book_id=80, finished=date(2026, 1, 10))
+    assert plan([review()], [first, later], set()).matched == 1
+    assert plan([review()], [later, first], set()).matched == 1
+
+
+def test_hold_unidentified_shelf_books_without_blocking_others(
+    tmp_path, monkeypatch, caplog
+):
+    from microblog_books import Microblog, sync_one
+
+    client = Microblog("test")
+    valid = dict(
+        entry(), title="The Fall of Hyperion", _microblog={"isbn": "9780553288209"}
+    )
+    missing = dict(entry(), id=80, _microblog={"isbn": ""})
+    invalid = dict(
+        entry(), id=81, title="Private book", _microblog={"isbn": "B004G60EHS"}
+    )
+    rows = [valid, missing, invalid]
+
+    def request(method, path, data=None):
+        assert method == "GET"
+        if path.endswith("bookshelves"):
+            return {
+                "items": [
+                    {"id": 22, "_microblog": {"type": "finished", "books_count": 3}}
+                ]
+            }
+        return {"items": rows}
+
+    monkeypatch.setattr(client, "request", request)
+    assert client.finished() == shelf_books({"items": [valid]}, 1)
+    assert "2" in caplog.text and "Private book" not in caplog.text
+    _, finished, occupied = client.inventory()
+    result = plan([review()], finished, occupied)
+    assert not result.add
+    (incoming,) = plan([review()], [], set()).add
+    sync_one(client, incoming, tmp_path / "state.json")
+    assert not (tmp_path / "state.json").exists()
+
+
+@pytest.mark.parametrize(
+    "held",
+    [
+        dict(entry(), id=80, date_published="", _microblog={"isbn": ""}),
+        dict(
+            entry(), id=80, title="Different title", _microblog={"isbn": "B004G60EHS"}
+        ),
+    ],
+)
+def test_ambiguous_assignment_is_held_by_title_or_kindle_id(
+    tmp_path, monkeypatch, held
+):
+    from microblog_books import Microblog, sync_one
+
+    client = Microblog("test")
+    shelf = {"id": 22, "_microblog": {"type": "finished", "books_count": 2}}
+    valid = dict(
+        entry(), title="The Fall of Hyperion", _microblog={"isbn": "9780553288209"}
+    )
+    monkeypatch.setattr(client, "shelves", lambda: (shelf, [shelf]))
+    monkeypatch.setattr(client, "contents", lambda _: {"items": [valid, held]})
+    monkeypatch.setattr(client, "request", lambda *a: pytest.fail("unexpected write"))
+    _, finished, occupied = client.inventory()
+    assert len(finished) == 1
+    assert not plan([review()], finished, occupied).add
+    sync_one(client, plan([review()], [], set()).add[0], tmp_path / "ledger.json")

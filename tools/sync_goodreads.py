@@ -10,7 +10,16 @@ from datetime import date
 from pathlib import Path
 
 from book_reads import day, work_id
-from microblog_books import Microblog, archive_records, edition, event_key, plan
+from microblog_books import (
+    Microblog,
+    archive_records,
+    asin_holds,
+    edition,
+    event_key,
+    finish_days,
+    plan,
+    title_hold,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "tools/book_sync.json"
@@ -19,7 +28,8 @@ LEDGER = ROOT / "tools/book_sync.json"
 def backfill(root, finished=None, occupied=None):
     """Classify every historical URL. Candidates still require a live shelf comparison."""
     rows = []
-    existing = {book.isbn: book.finished for book in finished or []}
+    existing = finish_days(finished or [])
+    occupied = occupied or set()
     for slug, post, data in archive_records(root):
         code = edition(data)
         read = day(data.get("read_at"))
@@ -38,8 +48,13 @@ def backfill(root, finished=None, occupied=None):
         elif not code:
             status = "no_isbn"
         elif code in existing:
-            status = "matched" if existing[code] == read else "date_conflict"
-        elif code in (occupied or set()):
+            status = "matched" if read in existing[code] else "date_conflict"
+        elif (
+            title_hold(post["title"]) in occupied
+            or asin_holds(data.get("asin"), data.get("kindle_asin")) & occupied
+        ):
+            status = "review_edition"
+        elif code in occupied:
             status = "other_shelf"
         else:
             status = "candidate" if finished is None else "ready"

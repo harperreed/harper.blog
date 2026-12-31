@@ -40,7 +40,9 @@ Leave it unset to skip forwarding. The shelf import runs independently on main.
 The workflow checks the latest 200 Goodreads reviews with `GOODREADS_KEY`.
 Each run forwards at most one new book. It skips existing shelf assignments and counts missing dates or ISBNs.
 The blog can import without Goodreads. Matching Goodreads reviews can supply ratings, covers and summaries with `OPENAI_API_KEY`.
-The site uses Chicago calendar days. An edit to a known Micro.blog ID corrects the existing page.
+Keep the calendar day for midnight UTC finishes. Convert other timestamps to Chicago time.
+Hold shelf entries without valid ISBNs for review. A matching title or Kindle identifier blocks automatic forwarding.
+An edit to a known Micro.blog ID corrects the existing page.
 Separate records with distinct dates can represent rereads. Removing a shelf entry leaves its archived page intact.
 
 ### Interrupted writes
