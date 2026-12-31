@@ -54,8 +54,13 @@
 {{ end }}
 {{ $url := print "https://www.amazon.com/dp/" .Params.asin "?tag="
 .Site.Params.amazon_tag }}
+{{ $event := "outbound.amazon" }}
+{{ if and .Params.isbn (not .Params.asin) }}
+    {{ $url = print "https://micro.blog/books/" .Params.isbn }}
+    {{ $event = "outbound.microblog" }}
+{{ end }}
 <a href="{{ $url }}" target="_blank" rel="noopener noreferrer"
-    data-tinylytics-event="outbound.amazon"
+    data-tinylytics-event="{{ $event }}"
     data-tinylytics-event-value="{{ .Title }}"
     >{{ i18n "read-this-book" | default "Read this book" }}</a
 >

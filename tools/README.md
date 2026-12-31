@@ -13,6 +13,45 @@ This project comprises three primary scripts:
 
 Additionally, the repository includes configuration files (like `pyproject.toml`) to manage dependencies and environment setup effectively.
 
+## Reading log
+
+Micro.blog's Finished Reading shelf supplies the blog. Run these commands from `tools/`.
+Review the [bookshelf API](https://microblog.dev/api/books/) before changing the integration.
+
+| Command | Effect |
+| --- | --- |
+| `uv run sync_goodreads.py backfill` | Count and classify every archived book offline. |
+| `uv run sync_goodreads.py compare` | Compare candidates with Micro.blog without writing. |
+| `uv run sync_goodreads.py plan --since YYYY-MM-DD` | Compare recent Goodreads finishes with all shelves without writing. |
+| `uv run grab_read_books.py` | Read the finished shelf and generate local Hugo bundles. |
+
+For a private review file, pass `--output` and a new path outside the repository to `backfill` or `compare`.
+Keep original posts and URLs. Review missing ISBNs, dates, shelf conflicts and ambiguous editions before migration.
+Before any bulk migration, back up the shelves. Verify one real write and rerun the comparison.
+The backfill commands never write to Micro.blog.
+
+### Scheduled imports
+
+Verify the account and visible books before enabling publication. Every finished book can become public.
+Use `MICROBLOG_TOKEN` with read access for shelf checks. Assigning books and saving dates require write access.
+Set `BOOK_SYNC_FROM` to the first eligible finish day in repository variables after approving writes.
+Leave it unset to skip forwarding. The shelf import runs independently on main.
+
+The workflow checks the latest 200 Goodreads reviews with `GOODREADS_KEY`.
+Each run forwards at most one new book. It skips existing shelf assignments and counts missing dates or ISBNs.
+The blog can import without Goodreads. Matching Goodreads reviews can supply ratings, covers and summaries with `OPENAI_API_KEY`.
+The site uses Chicago calendar days. An edit to a known Micro.blog ID corrects the existing page.
+Separate records with distinct dates can represent rereads. Removing a shelf entry leaves its archived page intact.
+
+### Interrupted writes
+
+The job pushes a digest of the ISBN and date to `tools/book_sync.json` before assigning a book.
+It reads the shelf after each change. Only a confirmed date clears the pending entry.
+If a pending write remains, inspect the shelf before retrying. The job never blindly resends the assignment.
+If the date needs correction, fix it on Micro.blog. Rerun the workflow to verify it.
+If the book left the feed or no assignment landed, reconcile the ledger manually after checking both sources.
+Never clear a pending entry solely because the request timed out.
+
 ## 🔧 How to Use
 
 ### Prerequisites

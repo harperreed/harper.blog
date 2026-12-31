@@ -1,4 +1,4 @@
-# ABOUTME: Import recent Goodreads reviews and covers as Hugo book posts.
+# ABOUTME: Publish Micro.blog finishes, using Goodreads only for book metadata.
 # ABOUTME: Keep distinct personal finishes and link them across editions.
 import datetime
 import json
@@ -6,19 +6,18 @@ import logging
 import os
 import shutil
 from json import dumps, loads
+from pathlib import Path
 
-import frontmatter
 import requests
 import xmltodict
-import yaml
 from dotenv import load_dotenv
 from goodreads import review
 from openai import OpenAI
 from pydantic import BaseModel
 from slugify import slugify
 
-from book_files import write_frontmatter_file
-from book_reads import BookReads, work_id
+from book_reads import work_id
+from microblog_books import Microblog, edition, publish, pending_key
 
 load_dotenv()
 
@@ -268,7 +267,7 @@ def get_goodreads_book(id: str) -> dict:
         logging.error("Request timed out")
         raise
     except requests.exceptions.RequestException as e:
-        logging.error(f"Request failed: {e!s}")
+        logging.error("Book request failed (%s)", type(e).__name__)
         logging.debug(
             f"Response content: {resp.content[:500] if resp else 'No response'}"
         )
@@ -339,7 +338,7 @@ def get_goodreads_books(limit: int = 200) -> list:
         logging.error("Request to Goodreads API timed out")
         raise
     except requests.exceptions.RequestException as e:
-        logging.error(f"Failed to fetch books from Goodreads: {e!s}")
+        logging.error("Goodreads list request failed (%s)", type(e).__name__)
         logging.debug(
             f"Response content: {resp.content[:500] if resp else 'No response'}"
         )
@@ -354,7 +353,8 @@ def get_goodreads_books(limit: int = 200) -> list:
             raise KeyError("Missing reviews data in API response")
 
         res = res["GoodreadsResponse"]
-        reviews = [review.GoodreadsReview(r) for r in res["reviews"]["review"]]
+        rows = res["reviews"]["review"]
+        reviews = [review.GoodreadsReview(r) for r in ([rows] if isinstance(rows, dict) else rows)]
 
     except (xmltodict.expat.ExpatError, KeyError) as e:
         logging.error(f"Failed to parse API response: {e!s}")
@@ -413,6 +413,8 @@ def get_goodreads_books(limit: int = 200) -> list:
             logging.error(f"Error processing book review: {e!s}")
             continue
 
+    if reviews and not books:
+        raise ValueError("No usable Goodreads reviews")
     logging.info(f"Successfully processed {len(books)} books")
     return books
 
@@ -446,121 +448,42 @@ def create_post_metadata(book_data, book, summary, asin, author):
     }
 
 
+def enrich(post, record, review):
+    """Use the existing Goodreads description and cover pipeline for matched editions."""
+    details = get_goodreads_book(review["id"])
+    details.update(review)
+    summary = get_book_summary(details)
+    asin = details.get("asin") or details.get("kindle_asin") or post.get("asin", "")
+    metadata = create_post_metadata(details, review, summary, asin, post["book_author"])
+    for key in ("title", "date", "book_author", "tags"):
+        metadata.pop(key)
+    if not metadata["goodreads_work_id"]:
+        metadata.pop("goodreads_work_id")
+    post.metadata.update(metadata)
+    post.content = summary["Description"]
+    record.update({k: v for k, v in details.items() if k not in record})
+
+
 def main():
-    """
-    Main function to process books from Goodreads API and generate Hugo blog posts.
-    Returns 0 on success, 1 on run-level failure.
-    """
-    logging.info("Starting main processing")
-
-    hugo_data_dir = "../data/books/"
-    hugo_book_dir = "../content/books/"
-
-    # Ensure directories exist
-    os.makedirs(hugo_data_dir, exist_ok=True)
-    os.makedirs(hugo_book_dir, exist_ok=True)
-
-    logging.info("Fetching books from Goodreads API")
+    """Only Micro.blog can create a reading event. A Goodreads outage is nonfatal."""
+    root = Path("..")
     try:
-        books = get_goodreads_books(limit=15)
-    except Exception as e:
-        logging.error(f"Failed to get books from Goodreads: {e!s}")
+        if pending_key(root / "tools/book_sync.json"):
+            raise RuntimeError("Unsettled Micro.blog write")
+        books = Microblog(os.environ["MICROBLOG_TOKEN"]).finished()
+        reviews = {}
+        if books and os.environ.get("GOODREADS_KEY"):
+            try:
+                reviews = {edition(r): r for r in get_goodreads_books(limit=15)}
+            except Exception:
+                logging.warning("Goodreads metadata unavailable")
+        changed = publish(root, books, reviews=reviews, enrich=enrich, cover=downloadAmazonImage)
+        logging.info("Imported %d Micro.blog finishes", changed)
+        return 0
+    except Exception as error:
+        logging.error("Micro.blog import failed (%s)", type(error).__name__)
         return 1
 
-    reads = BookReads(hugo_book_dir, hugo_data_dir)
-    for book in books:
-        logging.debug(f"Processing book: {book['title']}")
-
-        date_raw = book.get('date', '')
-        if not date_raw:
-            logging.warning(f"Skipping book with empty date: {book.get('title', '?')}")
-            continue
-        try:
-            date_pattern = "%Y-%m-%dT%H:%M:%S%z"
-            datetime_object = datetime.datetime.strptime(date_raw, date_pattern)
-        except ValueError:
-            logging.warning(f"Skipping book with unparseable date '{date_raw}': {book.get('title', '?')}")
-            continue
-        date_str = datetime_object.strftime("%Y-%m-%d")
-        
-        content_filename = f"{date_str} {book['title']}"
-
-        slug = reads.reconcile(book, slugify(content_filename))
-        if not slug:
-            continue
-        post_directory = os.path.join(hugo_book_dir, slug)
-
-        data_filename = os.path.join(hugo_data_dir, f"{slug}.yaml")
-        book_data = {}
-
-        # Get or load book data
-        if not os.path.isfile(data_filename):
-            logging.info(f"Fetching new book data for {book['title']}")
-            try:
-                book_data = get_goodreads_book(book["id"])
-                book_data.update(book)
-
-                with open(data_filename, "w", encoding="utf-8") as f:
-                    yaml.safe_dump(book_data, f, default_flow_style=False)
-            except Exception as e:
-                logging.error(f"Failed processing book data for {book['title']}: {e!s}")
-                continue
-        else:
-            logging.debug(f"Loading existing book data from {data_filename}")
-            try:
-                with open(data_filename, "r", encoding="utf-8") as stream:
-                    book_data = yaml.safe_load(stream)
-            except Exception as e:
-                logging.error(f"Failed loading book data from {data_filename}: {e!s}")
-                continue
-
-        os.makedirs(post_directory, exist_ok=True)
-
-        # Determine ASIN
-        asin = (
-            book_data.get("asin", "")
-            or book_data.get("kindle_asin", "")
-            or book_data.get("isbn", "")
-        )
-
-        # Generate blog post
-        post_filename = os.path.join(post_directory, "index.md")
-        if not os.path.isfile(post_filename):
-            logging.info(f"Creating new post for {book['title']}")
-
-            try:
-                author = book["authors"]["author"]["name"]
-                
-                if book_data:
-                    summary = get_book_summary(book_data)
-                    
-                    # Create post using frontmatter
-                    post = frontmatter.Post(
-                        content=summary.get("Description", ""),
-                        **create_post_metadata(book_data, book, summary, asin, author)
-                    )
-
-                    # Write the post to file
-                    write_frontmatter_file(post, post_filename)
-
-                    reads.record(slug, post)
-            except Exception as e:
-                logging.error(f"Failed creating post for {book['title']}: {e!s}")
-                continue
-
-        # Download cover image
-        if asin:
-            image_filename = os.path.join(post_directory, f"{asin}.jpg")
-            if not os.path.isfile(image_filename):
-                logging.info(f"Downloading cover image for {book['title']}")
-                try:
-                    downloadAmazonImage(asin, book_data, "", image_filename)
-                except Exception as e:
-                    logging.error(f"Failed downloading image for {book['title']}: {e!s}")
-
-    reads.link()
-    logging.info("Main processing completed")
-    return 0
 
 if __name__ == "__main__":
     import sys

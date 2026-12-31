@@ -16,21 +16,15 @@ permissions:
     issues: write
 
 jobs:
-    update-goodreads-tracks:
+    update-books:
+        if: github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
         timeout-minutes: 30
-        env:
-            OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-            GOODREADS_KEY: ${{ secrets.GOODREADS_KEY }}
-            GOODREADS_SECRET: ${{ secrets.GOODREADS_SECRET }}
-            GOODREADS_ACCESS_TOKEN: ${{ secrets.GOODREADS_ACCESS_TOKEN }}
-            GOODREADS_ACCESS_TOKEN_SECRET: ${{ secrets.GOODREADS_ACCESS_TOKEN_SECRET }}
-            GOODREADS_REQUEST_TOKEN: ${{ secrets.GOODREADS_REQUEST_TOKEN }}
-            GOODREADS_REQUEST_TOKEN_SECRET: ${{ secrets.GOODREADS_REQUEST_TOKEN_SECRET }}
         steps:
             - name: Check out repository
               uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
               with:
+                  ref: main
                   fetch-depth: 1
 
             - name: Install the latest version of uv
@@ -39,18 +33,38 @@ jobs:
                   version: "latest"
                   enable-cache: true
 
-            - name: Run goodreads script
+            - name: Configure book commits
+              id: configure
+              run: |
+                  git config user.name 'GitHub Action'
+                  git config user.email 'action@github.com'
+
+            - name: Forward one new Goodreads finish to Micro.blog
+              if: vars.BOOK_SYNC_FROM != ''
               working-directory: ./tools
-              run: uv run grab_read_books.py
+              env:
+                  GOODREADS_KEY: ${{ secrets.GOODREADS_KEY }}
+                  MICROBLOG_TOKEN: ${{ secrets.MICROBLOG_TOKEN }}
+                  BOOK_SYNC_FROM: ${{ vars.BOOK_SYNC_FROM }}
+              run: uv run --locked sync_goodreads.py sync-one --since "$BOOK_SYNC_FROM"
+
+            - name: Read the Micro.blog finished shelf
+              id: shelf
+              if: "!cancelled() && steps.configure.outcome == 'success'"
+              working-directory: ./tools
+              env:
+                  MICROBLOG_TOKEN: ${{ secrets.MICROBLOG_TOKEN }}
+                  GOODREADS_KEY: ${{ secrets.GOODREADS_KEY }}
+                  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+              run: uv run --locked grab_read_books.py
 
             - name: Commit and push if changes
+              if: "!cancelled() && steps.shelf.outcome == 'success'"
               run: |
-                  git config --global user.name 'GitHub Action'
-                  git config --global user.email 'action@github.com'
                   git add content/books data/books
                   git diff --quiet && git diff --staged --quiet && exit 0
                   uv run --project tools tools/check_generated.py
-                  git commit -m "Auto update goodreads books"
+                  git commit -m "chore(books): publish Micro.blog finishes"
                   for attempt in 1 2 3; do
                       git pull --rebase origin main && git push && exit 0
                       echo "push attempt ${attempt} failed; retrying"

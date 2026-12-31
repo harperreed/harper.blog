@@ -1,0 +1,490 @@
+# ABOUTME: Check the Finished Reading shelf contract and one-way Goodreads imports.
+# ABOUTME: Exercise real book bundles, personal dates and external-write recovery.
+from datetime import date
+from pathlib import Path
+
+import frontmatter
+import pytest
+import yaml
+
+from microblog_books import Book, isbn13, shelf_books, plan, publish
+
+ROOT = Path(__file__).resolve().parents[2]
+HYPERION = "2006-11-05-hyperion-hyperion-cantos-1"
+
+
+def review():
+    return yaml.safe_load((ROOT / "data/books" / f"{HYPERION}.yaml").read_text())
+
+
+def entry():
+    return {
+        "id": 79,
+        "title": "Hyperion",
+        "authors": [{"name": "Dan Simmons"}],
+        "date_published": "2006-11-05T12:00:00+00:00",
+        "_microblog": {"isbn": "9780553283686"},
+    }
+
+
+def test_match_goodreads_and_microblog_by_edition():
+    assert isbn13("0-553-28368-5") == "9780553283686"
+    assert isbn13("9780553283686") == "9780553283686"
+    assert not isbn13("9780553283687")
+    assert not isbn13("B004G60EHS")
+    assert not isbn13({"@nil": "true"})
+
+
+def test_shelf_preserves_personal_days_and_separate_finishes():
+    later = dict(entry(), id=80, date_published="2026-10-02T01:00:00+00:00")
+    books = shelf_books({"items": [entry(), later]}, 2)
+    assert [b.finished for b in books] == [date(2006, 11, 5), date(2026, 10, 1)]
+    assert shelf_books({"items": []}, 0) == []
+    for payload in (
+        {"items": []},
+        {"items": [{}]},
+        {"items": [dict(entry(), date_published="")]},
+        {},
+    ):
+        with pytest.raises(ValueError):
+            shelf_books(payload, 1)
+
+
+def test_microblog_owns_conflicting_dates_and_missing_books_only():
+    remote = shelf_books({"items": [entry()]}, 1)
+    same = review()
+    other = dict(same, read_at="2026-04-20")
+    assert plan([same, other], remote, set()).add == []
+    assert plan([same], [], set()).add[0].finished == date(2006, 11, 5)
+    assert not plan([same], [], {"9780553283686"}).add
+    for invalid in [dict(same, read_at=""), dict(same, isbn="", isbn13="")]:
+        assert not plan([invalid], [], set()).add
+
+
+def test_publish_only_shelf_entries_and_reuse_old_urls(tmp_path):
+    import shutil
+
+    source = ROOT / "content/books" / HYPERION
+    archived = tmp_path / "content/books" / HYPERION
+    shutil.copytree(source, archived)
+    data = tmp_path / "data/books"
+    data.mkdir(parents=True)
+    shutil.copyfile(ROOT / "data/books" / f"{HYPERION}.yaml", data / f"{HYPERION}.yaml")
+    old = archived / "index.md"
+    original = frontmatter.load(old)
+    books = shelf_books({"items": [entry()]}, 1)
+    assert publish(tmp_path, books) == 0
+    newer = Book("9780553283686", "Hyperion", "Dan Simmons", date(2026, 10, 1), 80)
+    assert publish(tmp_path, [newer]) == 1
+    assert publish(tmp_path, [newer]) == 0
+    assert frontmatter.load(old).content == original.content
+    sibling = frontmatter.load(old)["related_reads"][0]
+    new = frontmatter.load(archived.parent / sibling / "index.md")
+    assert new["related_reads"] == [HYPERION]
+    assert str(new["date"]).startswith("2026-10-01")
+    assert new["isbn"] == "9780553283686"
+
+
+def test_new_shelf_only_book_gets_reread_links_and_no_collision(tmp_path):
+    from dataclasses import replace
+
+    book = shelf_books({"items": [entry()]}, 1)[0]
+    same_day = replace(book, title="Hyperion (another title)", book_id=83)
+    other = replace(book, isbn="9780553288209", book_id=81)
+    later = replace(book, finished=date(2015, 1, 19), book_id=82)
+    assert publish(tmp_path, [book, same_day, other, later]) == 3
+    assert publish(tmp_path, [same_day, other, later]) == 0
+    posts = [
+        frontmatter.load(p) for p in (tmp_path / "content/books").glob("*/index.md")
+    ]
+    assert len(posts) == 3
+    for post in posts:
+        if post["isbn"] == book.isbn:
+            assert len(post["related_reads"]) == 1
+            assert post["asin"] == "0553283685"
+            assert "goodreads_work_id" not in post
+        else:
+            assert "related_reads" not in post
+
+
+def test_validate_both_isbn_formats():
+    assert isbn13("0-8044-2957-X") == "9780804429573"
+    assert not isbn13("0-8044-2957-1")
+    assert isbn13({"#text": "0553283685"}) == "9780553283686"
+
+
+def test_api_only_reads_the_finished_shelf_and_counts_every_item(monkeypatch):
+    from microblog_books import Microblog
+
+    calls = []
+
+    def send(session, request, **kwargs):
+        import json
+        import requests
+
+        assert request.method == "GET"
+        assert request.headers["Authorization"] == "Bearer test"
+        assert kwargs["allow_redirects"] is False
+        assert kwargs["timeout"] > 0
+        calls.append(request.url)
+        response = requests.Response()
+        response.status_code = 200
+        payload = (
+            {"items": [entry()]}
+            if request.url.endswith("/22")
+            else {
+                "items": [
+                    {"id": 21, "_microblog": {"type": "reading", "books_count": 5}},
+                    {"id": 22, "_microblog": {"type": "finished", "books_count": 1}},
+                ]
+            }
+        )
+        response._content = json.dumps(payload).encode()
+        return response
+
+    monkeypatch.setattr("requests.Session.send", send)
+    client = Microblog("test")
+    assert client.finished()[0].isbn == "9780553283686"
+    assert calls == [
+        "https://micro.blog/books/bookshelves",
+        "https://micro.blog/books/bookshelves/22",
+    ]
+
+
+def test_rejected_shelf_never_exposes_token_or_response(monkeypatch):
+    import requests
+    from microblog_books import Microblog
+
+    def send(*args, **kwargs):
+        response = requests.Response()
+        response.status_code = 401
+        response._content = b"private library"
+        return response
+
+    monkeypatch.setattr("requests.Session.send", send)
+    with pytest.raises(RuntimeError, match="401") as error:
+        Microblog("secret-token").finished()
+    assert "secret-token" not in str(error.value)
+    assert "private" not in str(error.value)
+
+
+def test_apply_checks_both_receipts_and_never_replays_an_unknown_write(
+    tmp_path, monkeypatch
+):
+    from dataclasses import replace
+    from microblog_books import Microblog, sync_one
+
+    calls = []
+    remote = []
+    ledger = tmp_path / "state.json"
+    client = Microblog("test")
+    book = plan([review()], [], set()).add[0]
+
+    def request(method, path, data=None):
+        if method == "GET":
+            if path == "/books/bookshelves":
+                return {
+                    "items": [
+                        {
+                            "id": 22,
+                            "_microblog": {
+                                "type": "finished",
+                                "books_count": len(remote),
+                            },
+                        }
+                    ]
+                }
+            assert path == "/books/bookshelves/22"
+            return {"items": remote.copy()}
+        assert method == "POST"
+        assert ledger.is_file()
+        calls.append((path, data))
+        if path.endswith("/assign"):
+            raise RuntimeError("lost receipt")
+        remote[0]["date_published"] = data["date_finished"] + "T12:00:00Z"
+        return {}
+
+    monkeypatch.setattr(client, "request", request)
+    with pytest.raises(RuntimeError, match="lost receipt"):
+        sync_one(client, book, ledger)
+    with pytest.raises(RuntimeError, match="unknown"):
+        sync_one(client, book, ledger)
+    assert len(calls) == 1
+    remote.append(dict(entry(), date_published="2026-12-01T12:00:00+00:00"))
+    # A later run must not overwrite a possibly manual date after an unknown outcome.
+    with pytest.raises(RuntimeError, match="unknown"):
+        sync_one(client, book, ledger)
+    assert len(calls) == 1
+    remote[:] = [entry()]
+    sync_one(client, book, ledger)
+    assert len(calls) == 1
+    sync_one(client, replace(book, finished=date(2026, 12, 1)), ledger)
+    assert len(calls) == 1
+
+
+def test_new_assignment_is_backdated_and_verified(tmp_path, monkeypatch):
+    from microblog_books import Microblog, sync_one
+
+    calls = []
+    remote = []
+    client = Microblog("test")
+    book = plan([review()], [], set()).add[0]
+
+    def request(method, path, data=None):
+        if method == "GET":
+            if path == "/books/bookshelves":
+                return {
+                    "items": [
+                        {
+                            "id": 22,
+                            "_microblog": {
+                                "type": "finished",
+                                "books_count": len(remote),
+                            },
+                        }
+                    ]
+                }
+            assert path == "/books/bookshelves/22"
+            return {"items": remote.copy()}
+        assert method == "POST"
+        calls.append((path, data))
+        if path.endswith("/assign"):
+            from datetime import datetime
+            from microblog_books import ZONE
+
+            remote.append(dict(entry(), date_published=datetime.now(ZONE).isoformat()))
+        else:
+            remote[0]["date_published"] = data["date_finished"] + "T12:00:00Z"
+        return {}
+
+    monkeypatch.setattr(client, "request", request)
+    ledger = tmp_path / "state.json"
+    sync_one(client, book, ledger)
+    assert calls[0][0] == "/books/bookshelves/22/assign"
+    assert calls[0][1]["isbn"] == book.isbn
+    assert calls[1] == (
+        "/books/bookshelves/22/save/79",
+        {"date_finished": "2006-11-05"},
+    )
+    assert client.finished() == shelf_books({"items": [entry()]}, 1)
+    remote.clear()
+    sync_one(client, book, ledger)
+    assert len(calls) == 2
+
+
+def test_blog_import_uses_only_finished_shelf_even_when_goodreads_fails(
+    tmp_path, monkeypatch
+):
+    import grab_read_books
+
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    monkeypatch.chdir(tools)
+    monkeypatch.setenv("MICROBLOG_TOKEN", "test")
+    shelf = shelf_books({"items": [entry()]}, 1)
+    monkeypatch.setattr("microblog_books.Microblog.finished", lambda client: shelf)
+
+    def inaccessible(*args, **kwargs):
+        raise RuntimeError("Goodreads offline")
+
+    monkeypatch.setattr(grab_read_books, "get_goodreads_books", inaccessible)
+    monkeypatch.setattr(grab_read_books, "downloadAmazonImage", lambda *args: None)
+    assert grab_read_books.main() == 0
+    (path,) = (tmp_path / "content/books").glob("*/index.md")
+    post = frontmatter.load(path)
+    assert post["microblog_id"] == 79
+    assert post["title"] == "Hyperion"
+
+
+def test_no_goodreads_bypass_on_empty_shelf(tmp_path, monkeypatch):
+    import grab_read_books
+
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    monkeypatch.chdir(tools)
+    monkeypatch.setenv("MICROBLOG_TOKEN", "test")
+    monkeypatch.setattr("microblog_books.Microblog.finished", lambda client: [])
+    monkeypatch.setattr(
+        grab_read_books, "get_goodreads_books", lambda **kwargs: [review()]
+    )
+    monkeypatch.setattr(grab_read_books, "get_goodreads_book", lambda *args: {})
+    monkeypatch.setattr(
+        grab_read_books, "get_book_summary", lambda data: {"Tagline": "", "Summary": ""}
+    )
+    monkeypatch.setattr(grab_read_books, "downloadAmazonImage", lambda *args: None)
+    assert grab_read_books.main() == 0
+    assert not list((tmp_path / "content/books").glob("*/index.md"))
+
+
+def test_archive_review_accounts_for_every_bundle():
+    from sync_goodreads import backfill
+
+    rows = backfill(ROOT)
+    assert len(rows) == len(list((ROOT / "content/books").glob("*/index.md")))
+    by_slug = {row["slug"]: row for row in rows}
+    assert by_slug[HYPERION]["status"] == "candidate"
+    assert by_slug[HYPERION]["finished"] == "2006-11-05"
+    assert by_slug[HYPERION]["isbn"] == "9780553283686"
+    assert by_slug["2008-01-13-old-man-s-war-old-man-s-war-1"]["status"] == "no_finish"
+    assert (
+        by_slug["2026-06-29-the-devotion-of-suspect-x-detective-galileo-1"]["status"]
+        == "unlisted"
+    )
+    assert (
+        by_slug["2015-01-19-the-rise-of-endymion-hyperion-cantos-4"]["status"]
+        == "no_isbn"
+    )
+    assert (
+        by_slug["2025-02-23-dungeon-crawler-carl-dungeon-crawler-carl-1"]["status"]
+        == "date_conflict"
+    )
+
+
+def test_daily_ingest_skips_history_and_completed_receipts(tmp_path):
+    import json
+    from microblog_books import event_key
+    from sync_goodreads import next_book
+
+    first = review()
+    second = dict(
+        first,
+        isbn13="9780553288209",
+        title="The Fall of Hyperion",
+        read_at="2026-11-12",
+    )
+    ledger = tmp_path / "ledger.json"
+    cutoff = date(2026, 1, 1)
+    request = next_book([first, second], [], set(), ledger, cutoff)
+    assert request.title == second["title"]
+    assert not next_book([first], [], set(), ledger, cutoff)
+    ledger.write_text(json.dumps({"completed": [event_key(request)]}))
+    assert not next_book([first, second], [], set(), ledger, cutoff)
+    ledger.write_text(json.dumps({"pending": event_key(request), "completed": []}))
+    assert next_book([first, second], [request], set(), ledger, cutoff) == request
+    with pytest.raises(RuntimeError, match="pending"):
+        next_book([first], [], set(), ledger, cutoff)
+
+
+def test_same_microblog_id_corrects_a_date_without_a_false_reread(tmp_path):
+    from dataclasses import replace
+
+    book = shelf_books({"items": [entry()]}, 1)[0]
+    assert publish(tmp_path, [book]) == 1
+    (old,) = (tmp_path / "content/books").glob("*/index.md")
+    corrected = replace(book, finished=date(2006, 11, 6))
+    assert publish(tmp_path, [corrected]) == 0
+    assert list((tmp_path / "content/books").glob("*/index.md")) == [old]
+    assert frontmatter.load(old)["date"].startswith("2006-11-06")
+    assert "related_reads" not in frontmatter.load(old)
+    assert publish(tmp_path, [corrected]) == 0
+
+
+def test_one_id_cannot_describe_two_editions(tmp_path):
+    from dataclasses import replace
+
+    book = shelf_books({"items": [entry()]}, 1)[0]
+    assert publish(tmp_path, [book]) == 1
+    with pytest.raises(ValueError, match="ISBN"):
+        publish(tmp_path, [replace(book, isbn="9780553288209")])
+    assert len(list((tmp_path / "content/books").glob("*/index.md"))) == 1
+
+
+def test_custom_shelf_is_protected(monkeypatch):
+    from microblog_books import Microblog
+
+    client = Microblog("test")
+
+    def request(method, path):
+        assert method == "GET"
+        if path.endswith("bookshelves"):
+            return {
+                "items": [
+                    {"id": 1, "_microblog": {"type": "finished", "books_count": 0}},
+                    {"id": 2, "_microblog": {"type": None, "books_count": 1}},
+                ]
+            }
+        return {"items": [entry()] if path.endswith("/2") else []}
+
+    monkeypatch.setattr(client, "request", request)
+    assert client.inventory() == (1, [], {"9780553283686"})
+
+
+def test_existing_older_date_after_assignment_is_never_overwritten(
+    tmp_path, monkeypatch
+):
+    from dataclasses import replace
+    from microblog_books import Microblog, sync_one
+
+    client = Microblog("test")
+    old = shelf_books({"items": [entry()]}, 1)[0]
+    monkeypatch.setattr(client, "inventory", lambda: (22, [], set()))
+    monkeypatch.setattr(client, "finished", lambda: [old])
+    calls = []
+    monkeypatch.setattr(
+        client, "request", lambda method, path, data: calls.append(path)
+    )
+    with pytest.raises(RuntimeError, match="existing date"):
+        sync_one(
+            client, replace(old, finished=date(2026, 1, 12)), tmp_path / "ledger.json"
+        )
+    assert calls == ["/books/bookshelves/22/assign"]
+
+
+def test_existing_url_tracks_corrections_after_initial_shelf_match(tmp_path):
+    import shutil
+    from dataclasses import replace
+
+    archived = tmp_path / "content/books" / HYPERION
+    shutil.copytree(ROOT / "content/books" / HYPERION, archived)
+    data = tmp_path / "data/books"
+    data.mkdir(parents=True)
+    shutil.copyfile(ROOT / "data/books" / f"{HYPERION}.yaml", data / f"{HYPERION}.yaml")
+    book = shelf_books({"items": [entry()]}, 1)[0]
+    assert publish(tmp_path, [book]) == 0
+    assert publish(tmp_path, [replace(book, finished=date(2006, 11, 6))]) == 0
+    assert frontmatter.load(archived / "index.md")["date"].startswith("2006-11-06")
+    assert len(list(archived.parent.iterdir())) == 1
+
+
+def test_checkpoint_failure_stops_before_writing(tmp_path, monkeypatch):
+    from microblog_books import Microblog, sync_one
+
+    client = Microblog("test")
+    monkeypatch.setattr(client, "inventory", lambda: (22, [], set()))
+    monkeypatch.setattr(
+        client, "request", lambda *args: pytest.fail("unexpected write")
+    )
+
+    def unavailable():
+        raise RuntimeError("checkpoint failed")
+
+    book = plan([review()], [], set()).add[0]
+    with pytest.raises(RuntimeError, match="checkpoint failed"):
+        sync_one(client, book, tmp_path / "state.json", unavailable)
+
+
+def test_writes_blocked_outside_main(monkeypatch):
+    import sync_goodreads
+
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "harperreed/harper.blog")
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/preview")
+    with pytest.raises(SystemExit) as error:
+        sync_goodreads.main(["sync-one", "--since", "2026-01-01"])
+    assert error.value.code == 2
+
+
+def test_publisher_waits_for_verified_date(tmp_path, monkeypatch):
+    import grab_read_books
+
+    work = tmp_path / "tools"
+    work.mkdir()
+    monkeypatch.chdir(work)
+    (work / "book_sync.json").write_text('{"pending": "unknown", "completed": []}')
+    monkeypatch.setenv("MICROBLOG_TOKEN", "test")
+    monkeypatch.setattr(
+        "microblog_books.Microblog.finished",
+        lambda client: pytest.fail("premature read"),
+    )
+    assert grab_read_books.main() == 1
+    assert not (tmp_path / "content/books").exists()

@@ -170,13 +170,14 @@ def test_spotify_main_returns_nonzero_on_auth_failure(monkeypatch):
 
 
 def test_books_main_returns_nonzero_on_api_failure(monkeypatch):
-    """grab_read_books.main() must return nonzero when Goodreads API fails."""
+    """grab_read_books.main() must return nonzero when the shelf API fails."""
     import grab_read_books
 
     def bad_books(*a, **kw):
         raise RuntimeError("API down")
 
-    monkeypatch.setattr(grab_read_books, "get_goodreads_books", bad_books)
+    monkeypatch.setenv("MICROBLOG_TOKEN", "test")
+    monkeypatch.setattr(grab_read_books.Microblog, "finished", bad_books)
     result = grab_read_books.main()
     assert result != 0, "main() must return nonzero on API failure"
 

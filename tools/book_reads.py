@@ -1,4 +1,4 @@
-# ABOUTME: Identify Goodreads reads by work and local finish day across editions.
+# ABOUTME: Identify finished books by Goodreads work or Micro.blog ISBN and local day.
 # ABOUTME: Link only dates confirmed by personal reviews in the book archive.
 from collections import defaultdict
 from datetime import datetime
@@ -12,6 +12,10 @@ from book_files import write_frontmatter_file, write_text_file
 
 def work_id(book):
     return str((book.get("work") or {}).get("id") or "")
+
+
+def reading_key(work, isbn):
+    return str(work) if work else (f"isbn:{isbn}" if isbn else "")
 
 
 def day(value):
@@ -30,7 +34,7 @@ class BookReads:
             self.record(path.parent.name, frontmatter.load(path))
 
     def record(self, slug, post):
-        work = post.get("goodreads_work_id")
+        work = reading_key(post.get("goodreads_work_id"), post.get("isbn"))
         if work and post.get("build", {}).get("list") != "never":
             self.works[str(work)][slug] = day(post.get("date"))
 
@@ -45,7 +49,7 @@ class BookReads:
 
     def reconcile(self, book, slug):
         """Confirm legacy dates before skipping renamed copies of an existing read."""
-        entries = self.works.get(work_id(book))
+        entries = self.works.get(reading_key(work_id(book), book.get("isbn13")))
         if not entries:
             return slug
         finish = day(book.get("read_at"))

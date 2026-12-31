@@ -139,6 +139,17 @@ def test_openai_client_has_timeout():
     assert "OpenAI(timeout=" in inspect.getsource(grab_read_books.get_book_summary)
 
 
+def use_shelf(monkeypatch, books):
+    from microblog_books import Book, Microblog, day, edition
+    monkeypatch.setenv("MICROBLOG_TOKEN", "test")
+    monkeypatch.setenv("GOODREADS_KEY", "test")
+    shelf = [
+        Book(edition(b), b["title"], b["authors"]["author"]["name"], day(b["read_at"]), i)
+        for i, b in enumerate(books, 1) if b["read_at"]
+    ]
+    monkeypatch.setattr(Microblog, "finished", lambda client: shelf)
+
+
 def test_import_distinct_finishes_across_editions(tmp_path, monkeypatch):
     root = Path(__file__).resolve().parents[2]
     slug = "2006-11-05-hyperion-hyperion-cantos-1"
@@ -152,6 +163,7 @@ def test_import_distinct_finishes_across_editions(tmp_path, monkeypatch):
     renamed = dict(second, title="Hyperion, another edition", id="9001")
     no_finish = dict(second, title="Hyperion, undated", read_at="", date=original["date"])
     books = [original, second, renamed, no_finish]
+    use_shelf(monkeypatch, books)
     monkeypatch.setattr(grab_read_books, "get_goodreads_books", lambda limit: books)
     monkeypatch.setattr(grab_read_books, "get_goodreads_book", lambda book_id: {})
     monkeypatch.setattr(grab_read_books, "get_book_summary", lambda data: {"Tagline": "", "Summary": ""})
@@ -194,10 +206,11 @@ def test_import_confirms_an_existing_date_added(tmp_path, monkeypatch, title):
         (data / f"{slug}.yaml").write_text(yaml.safe_dump(cached))
     finish = "2008-01-13T00:00:00-08:00"
     review = dict(cached, title=title, date=finish, read_at=finish)
+    use_shelf(monkeypatch, [review])
     monkeypatch.setattr(grab_read_books, "get_goodreads_books", lambda limit: [review])
     monkeypatch.setattr(grab_read_books, "downloadAmazonImage", lambda *args: None)
     assert grab_read_books.main() == 0
-    assert yaml.safe_load((data / f"{slug}.yaml").read_text())["read_at"] == finish
+    assert yaml.safe_load((data / f"{slug}.yaml").read_text())["read_at"] == "2008-01-13T00:00:00-06:00"
     assert fm.load(content / slug / "index.md")["related_reads"] == ["2006-11-26-old-man-s-war"]
     assert len(list(content.iterdir())) == 2
 
