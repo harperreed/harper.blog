@@ -55,8 +55,8 @@ jobs:
               uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3
               with:
                   path: ./tools/.script_cache
-                  key: openai-cache-${{ github.sha }}
-                  restore-keys: openai-cache-
+                  key: link-json-v1-${{ github.sha }}
+                  restore-keys: link-json-v1-
 
             - name: Run links script
               if: ${{ !inputs.backfill_since }}

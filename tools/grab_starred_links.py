@@ -14,13 +14,13 @@ import feedparser
 import frontmatter
 import slugify
 from bs4 import BeautifulSoup
-from diskcache import Cache
 from dotenv import load_dotenv
 from exa_py import Exa
 from openai import APIError, OpenAI, RateLimitError
 from pydantic import BaseModel
 
 from book_files import write_frontmatter_file
+from import_cache import JsonCache
 
 # Load environment variables
 load_dotenv()
@@ -45,7 +45,7 @@ class Tags(BaseModel):
 exa = Exa()
 
 # Initialize disk cache
-cache = Cache(CACHE_DIRECTORY)
+cache = JsonCache(CACHE_DIRECTORY)
 
 try:
     client = OpenAI()
@@ -202,8 +202,8 @@ def get_tags_summary(title, content):
         cache_key = hashlib.sha256(f"{OPENAI_MODEL}:{prompt}".encode()).hexdigest()
 
         # Try to get cached response
-        result = cache.get(cache_key)
-        if result is None:
+        cached = cache.get(cache_key)
+        if cached is None:
             logging.debug("Cache miss - sending request to OpenAI API")
             response = client.beta.chat.completions.parse(
                 model=OPENAI_MODEL,  # Fixed model name
@@ -216,8 +216,11 @@ def get_tags_summary(title, content):
             # Cache the response
             logging.debug(f"Raw API response: {response}")
             result = response.choices[0].message.parsed
-            cache.set(cache_key, result, expire=CACHE_TIMEOUT) # Cache for 24 hours
+            if result is None:
+                return Tags(tags=[])
+            cache.set(cache_key, result.model_dump(mode="json"), expire=CACHE_TIMEOUT)
         else:
+            result = Tags.model_validate(cached)
             logging.debug("Using cached OpenAI response")
 
         logging.info(f"Generated tags: {result.tags}")

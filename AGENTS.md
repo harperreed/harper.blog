@@ -7,6 +7,7 @@ Use the `harper.blog` team collection. This solo task has no board.
 ## Publishing checks
 
 - Run `make check` for Python tools, translations and color contrast.
+- Run `cd tools && uv run pytest tests/test_import_cache.py` for `import_cache.py`, `grab_starred_links.py` and `grab_read_books_historical.py`.
 - After staging generated Markdown, run `uv run --project tools tools/check_generated.py` from the repository root.
   It checks the staged posts under `content/{books,links,music,notes}` before the four import workflows commit.
 - Build with the pinned Hugo and `./scripts/build_with_random_theme.sh --destination <empty-dir> --minify -e production`.
