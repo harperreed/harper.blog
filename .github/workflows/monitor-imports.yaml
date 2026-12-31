@@ -1,0 +1,47 @@
+# ABOUTME: Check all scheduled imports after each run and when schedules go quiet.
+# ABOUTME: Only this monitor writes import issues. Import jobs can time out at checkout.
+name: Monitor imports
+
+on:
+    workflow_run:
+        workflows:
+            - Run Micro Posts Script
+            - Run Starred Links Script
+            - Run Goodreads Read Script
+            - Run Spotify Tracks Script
+        branches: [main]
+        types: [completed]
+    schedule:
+        - cron: "7,22,37,52 * * * *"
+
+permissions:
+    contents: read
+    actions: read
+    issues: write
+
+# Each run checks all four imports, even when GitHub replaces a queued check.
+concurrency:
+    group: monitor-imports
+    cancel-in-progress: false
+
+jobs:
+    monitor:
+        runs-on: ubuntu-latest
+        timeout-minutes: 6
+        steps:
+            # Use only the trusted default-branch script. Never run code from the triggering job.
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+              with:
+                  persist-credentials: false
+                  sparse-checkout: /tools/monitor_imports.py
+                  sparse-checkout-cone-mode: false
+
+            - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+              with:
+                  enable-cache: false
+
+            - name: Reconcile import alerts
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+              run: uv run --no-project --python 3.12 tools/monitor_imports.py --apply

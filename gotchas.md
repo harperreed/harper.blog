@@ -15,7 +15,7 @@ Hard-won facts about working on harper.blog. Add yours; keep entries short.
 
 - `make check` is the canonical local gate: tools ruff+pytest, i18n parity, contrast sweep. CI mirrors it — tools-tests lints and tests `tools/`, check-i18n covers translations, and build-check does a pinned-hugo production build to /tmp plus feed/redirect/inline-style checkers on anything touching layouts/config/assets/static/i18n.
 - Cron content workflows push with a rebase-retry loop under a `concurrency` queue-of-one: a waiting run replaces the queued one, and a manual `workflow_dispatch` can be silently eaten by the next cron tick. If your dispatch vanished, that's why.
-- Job timeouts conclude `cancelled`, not `failure` — `if: failure()` alert steps stay silent on them, so a persistently hanging cron eats ticks without alerting (known gap; `failure() || cancelled()` is the candidate fix).
+- Job timeouts can conclude `cancelled` before an alert step runs. Keep alerts in `monitor-imports.yaml`. It checks completed runs on main and polls every 15 minutes for missed schedules. Preserve the `automation-failure` label and exact bot issue titles for automatic recovery. Require a scheduled success created after the alert. GitHub can change `updated_at` months after a job finishes. If Actions itself stops scheduling jobs, the monitor also stops.
 - Runner network weather is real: checkout fetches sometimes hang dead mid-stream (three times on 2026-08-20 alone). Rerun on a fresh runner before redesigning anything; job timeouts exist to bound exactly this.
 
 ## Design decisions (settled — don't re-litigate)
