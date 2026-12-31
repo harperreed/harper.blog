@@ -1,6 +1,7 @@
 # ABOUTME: Tests for re-read detection and goodreads_work_id surfacing in the book ingestion script.
 # ABOUTME: Covers metadata creation and re-read scanning logic.
 
+from datetime import date
 from pathlib import Path
 
 import frontmatter as fm
@@ -169,7 +170,7 @@ def test_import_distinct_finishes_across_editions(tmp_path, monkeypatch):
     monkeypatch.setattr(grab_read_books, "get_book_summary", lambda data: {"Tagline": "", "Summary": ""})
     monkeypatch.setattr(grab_read_books, "downloadAmazonImage", lambda *args: None)
 
-    assert grab_read_books.main() == 0
+    assert grab_read_books.main(new_since=date(2006, 1, 1)) == 0
     other = "2025-02-25-hyperion"
     content = tmp_path / "content/books"
     assert sorted(p.name for p in content.iterdir()) == [slug, other]
@@ -181,7 +182,7 @@ def test_import_distinct_finishes_across_editions(tmp_path, monkeypatch):
     first = fm.load(first_path)
     del first.metadata["related_reads"]
     first_path.write_text(fm.dumps(first))
-    assert grab_read_books.main() == 0
+    assert grab_read_books.main(new_since=date(2006, 1, 1)) == 0
     assert fm.load(first_path)["related_reads"] == [other]
 
 
@@ -209,7 +210,7 @@ def test_import_confirms_an_existing_date_added(tmp_path, monkeypatch, title):
     use_shelf(monkeypatch, [review])
     monkeypatch.setattr(grab_read_books, "get_goodreads_books", lambda limit: [review])
     monkeypatch.setattr(grab_read_books, "downloadAmazonImage", lambda *args: None)
-    assert grab_read_books.main() == 0
+    assert grab_read_books.main(new_since=date(2006, 1, 1)) == 0
     assert yaml.safe_load((data / f"{slug}.yaml").read_text())["read_at"] == "2008-01-13T00:00:00-06:00"
     assert fm.load(content / slug / "index.md")["related_reads"] == ["2006-11-26-old-man-s-war"]
     assert len(list(content.iterdir())) == 2

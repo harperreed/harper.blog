@@ -87,16 +87,17 @@ def next_book(reviews, finished, occupied, ledger, cutoff):
         raise RuntimeError(
             "A pending book has left the Goodreads feed. Check the ledger."
         )
-    changes = plan(reviews, finished, occupied)
+    # A historic edition must not claim an ISBN before a newer finish.
+    current = [r for r in reviews if (day(r.get("read_at")) or cutoff) >= cutoff]
+    changes = plan(current, finished, occupied)
     print(
-        f"Goodreads {len(reviews)}. Existing {changes.matched}. "
+        f"Goodreads {len(reviews)}. Before cutoff {len(reviews) - len(current)}. "
+        f"Existing {changes.matched}. "
         f"Other shelf {changes.other_shelf}. Date conflicts {changes.conflicts}. "
         f"Undated {changes.undated}. No ISBN {changes.missing_isbn}. Missing {len(changes.add)}."
     )
     eligible = [
-        book
-        for book in changes.add
-        if book.finished >= cutoff and event_key(book) not in state["completed"]
+        book for book in changes.add if event_key(book) not in state["completed"]
     ]
     print(f"Eligible new finishes {len(eligible)}.")
     return min(eligible, key=lambda book: book.finished, default=None)

@@ -19,6 +19,7 @@ from book_files import write_frontmatter_file, write_text_file
 from book_reads import BookReads, day, work_id
 
 ZONE = ZoneInfo("America/Chicago")
+IMPORT_START = date(2026, 12, 31)
 
 
 def isbn13(raw):
@@ -187,7 +188,15 @@ def archive_records(root):
         yield slug, frontmatter.load(path), data
 
 
-def publish(root: Path, books: list[Book], *, reviews=None, enrich=None, cover=None):
+def publish(
+    root: Path,
+    books: list[Book],
+    *,
+    reviews=None,
+    enrich=None,
+    cover=None,
+    new_since=IMPORT_START,
+):
     if not books:
         return 0
     content = root / "content/books"
@@ -234,6 +243,9 @@ def publish(root: Path, books: list[Book], *, reviews=None, enrich=None, cover=N
                 write_text_file(yaml.safe_dump(previous), sidecar)
                 write_frontmatter_file(post, path)
                 reads.record(slug, post)
+            continue
+        # A shelf import must not turn unverified history into new public pages.
+        if book.finished < new_since:
             continue
         review = (reviews or {}).get(book.isbn)
         work = archive_ids.get(book.isbn) or work_id(review or {})

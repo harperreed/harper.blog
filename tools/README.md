@@ -27,6 +27,9 @@ Review the [bookshelf API](https://microblog.dev/api/books/) before changing the
 
 For a private review file, pass `--output` and a new path outside the repository to `backfill` or `compare`.
 Keep original posts and URLs. Review missing ISBNs, dates, shelf conflicts and ambiguous editions before migration.
+Create new blog pages only for finishes on or after the December 31, 2026 migration.
+Match earlier entries by ISBN and finish day. Hold unmatched history for review.
+Existing Micro.blog IDs still track corrections across the cutoff.
 Before any bulk migration, back up the shelves. Verify one real write and rerun the comparison.
 The backfill commands never write to Micro.blog.
 

@@ -17,7 +17,7 @@ from pydantic import BaseModel
 from slugify import slugify
 
 from book_reads import work_id
-from microblog_books import Microblog, edition, publish, pending_key
+from microblog_books import IMPORT_START, Microblog, edition, publish, pending_key
 
 load_dotenv()
 
@@ -464,7 +464,7 @@ def enrich(post, record, review):
     record.update({k: v for k, v in details.items() if k not in record})
 
 
-def main():
+def main(*, new_since=IMPORT_START):
     """Only Micro.blog can create a reading event. A Goodreads outage is nonfatal."""
     root = Path("..")
     try:
@@ -477,7 +477,10 @@ def main():
                 reviews = {edition(r): r for r in get_goodreads_books(limit=15)}
             except Exception:
                 logging.warning("Goodreads metadata unavailable")
-        changed = publish(root, books, reviews=reviews, enrich=enrich, cover=downloadAmazonImage)
+        changed = publish(
+            root, books, reviews=reviews, enrich=enrich,
+            cover=downloadAmazonImage, new_since=new_since,
+        )
         logging.info("Imported %d Micro.blog finishes", changed)
         return 0
     except Exception as error:

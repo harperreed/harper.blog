@@ -75,8 +75,8 @@ def test_publish_only_shelf_entries_and_reuse_old_urls(tmp_path):
     books = shelf_books({"items": [entry()]}, 1)
     assert publish(tmp_path, books) == 0
     newer = Book("9780553283686", "Hyperion", "Dan Simmons", date(2026, 10, 1), 80)
-    assert publish(tmp_path, [newer]) == 1
-    assert publish(tmp_path, [newer]) == 0
+    assert publish(tmp_path, [newer], new_since=date(2006, 1, 1)) == 1
+    assert publish(tmp_path, [newer], new_since=date(2006, 1, 1)) == 0
     assert frontmatter.load(old).content == original.content
     sibling = frontmatter.load(old)["related_reads"][0]
     new = frontmatter.load(archived.parent / sibling / "index.md")
@@ -92,8 +92,11 @@ def test_new_shelf_only_book_gets_reread_links_and_no_collision(tmp_path):
     same_day = replace(book, title="Hyperion (another title)", book_id=83)
     other = replace(book, isbn="9780553288209", book_id=81)
     later = replace(book, finished=date(2015, 1, 19), book_id=82)
-    assert publish(tmp_path, [book, same_day, other, later]) == 3
-    assert publish(tmp_path, [same_day, other, later]) == 0
+    assert (
+        publish(tmp_path, [book, same_day, other, later], new_since=date(2006, 1, 1))
+        == 3
+    )
+    assert publish(tmp_path, [same_day, other, later], new_since=date(2006, 1, 1)) == 0
     posts = [
         frontmatter.load(p) for p in (tmp_path / "content/books").glob("*/index.md")
     ]
@@ -289,7 +292,7 @@ def test_blog_import_uses_only_finished_shelf_even_when_goodreads_fails(
 
     monkeypatch.setattr(grab_read_books, "get_goodreads_books", inaccessible)
     monkeypatch.setattr(grab_read_books, "downloadAmazonImage", lambda *args: None)
-    assert grab_read_books.main() == 0
+    assert grab_read_books.main(new_since=date(2006, 1, 1)) == 0
     (path,) = (tmp_path / "content/books").glob("*/index.md")
     post = frontmatter.load(path)
     assert post["microblog_id"] == 79
@@ -369,7 +372,7 @@ def test_same_microblog_id_corrects_a_date_without_a_false_reread(tmp_path):
     from dataclasses import replace
 
     book = shelf_books({"items": [entry()]}, 1)[0]
-    assert publish(tmp_path, [book]) == 1
+    assert publish(tmp_path, [book], new_since=date(2006, 1, 1)) == 1
     (old,) = (tmp_path / "content/books").glob("*/index.md")
     corrected = replace(book, finished=date(2006, 11, 6))
     assert publish(tmp_path, [corrected]) == 0
@@ -383,7 +386,7 @@ def test_one_id_cannot_describe_two_editions(tmp_path):
     from dataclasses import replace
 
     book = shelf_books({"items": [entry()]}, 1)[0]
-    assert publish(tmp_path, [book]) == 1
+    assert publish(tmp_path, [book], new_since=date(2006, 1, 1)) == 1
     with pytest.raises(ValueError, match="ISBN"):
         publish(tmp_path, [replace(book, isbn="9780553288209")])
     assert len(list((tmp_path / "content/books").glob("*/index.md"))) == 1
@@ -430,12 +433,21 @@ def test_existing_older_date_after_assignment_is_never_overwritten(
     assert calls == ["/books/bookshelves/22/assign"]
 
 
+def unbound_archive(path):
+    # Production assigns IDs on first import. Recreate the pre-import fixture.
+    post = frontmatter.load(path)
+    post.metadata.pop("microblog_id", None)
+    post.metadata.pop("isbn", None)
+    path.write_text(frontmatter.dumps(post))
+
+
 def test_existing_url_tracks_corrections_after_initial_shelf_match(tmp_path):
     import shutil
     from dataclasses import replace
 
     archived = tmp_path / "content/books" / HYPERION
     shutil.copytree(ROOT / "content/books" / HYPERION, archived)
+    unbound_archive(archived / "index.md")
     data = tmp_path / "data/books"
     data.mkdir(parents=True)
     shutil.copyfile(ROOT / "data/books" / f"{HYPERION}.yaml", data / f"{HYPERION}.yaml")
@@ -568,3 +580,60 @@ def test_ambiguous_assignment_is_held_by_title_or_kindle_id(
     assert len(finished) == 1
     assert not plan([review()], finished, occupied).add
     sync_one(client, plan([review()], [], set()).add[0], tmp_path / "ledger.json")
+
+
+def test_first_import_links_verified_history_and_holds_unmatched_dates(
+    tmp_path, monkeypatch
+):
+    import shutil
+    from dataclasses import replace
+    import grab_read_books
+
+    work = tmp_path / "tools"
+    work.mkdir()
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MICROBLOG_TOKEN", "test")
+    monkeypatch.delenv("GOODREADS_KEY", raising=False)
+    monkeypatch.setattr(grab_read_books, "downloadAmazonImage", lambda *args: None)
+    for name in (f"content/books/{HYPERION}/index.md", f"data/books/{HYPERION}.yaml"):
+        (tmp_path / name).parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / name, tmp_path / name)
+    unbound_archive(tmp_path / "content/books" / HYPERION / "index.md")
+    original = shelf_books({"items": [entry()]}, 1)[0]
+    unmatched = replace(
+        original,
+        title="The Rise of Endymion",
+        isbn="9780553572988",
+        book_id=81,
+        finished=date(2015, 1, 19),
+    )
+    fresh = replace(original, book_id=82, finished=date(2026, 12, 31))
+    items = [original, unmatched, fresh]
+    monkeypatch.setattr("microblog_books.Microblog.finished", lambda self: items)
+    assert grab_read_books.main() == 0
+    content = tmp_path / "content/books"
+    assert {p.parent.name for p in content.glob("*/index.md")} == {
+        HYPERION,
+        "2026-12-31-hyperion",
+    }
+    assert frontmatter.load(content / HYPERION / "index.md")["microblog_id"] == 79
+    assert (
+        frontmatter.load(content / "2026-12-31-hyperion/index.md")["microblog_id"] == 82
+    )
+
+
+def test_publisher_default_holds_unmatched_history(tmp_path):
+    book = shelf_books({"items": [entry()]}, 1)[0]
+    assert publish(tmp_path, [book]) == 0
+    assert not list((tmp_path / "content/books").glob("*/index.md"))
+
+
+def test_earlier_goodreads_row_does_not_hide_an_eligible_finish(tmp_path):
+    from sync_goodreads import next_book
+
+    old = review()
+    new = dict(old, read_at="2026-12-31")
+    cutoff = date(2026, 12, 31)
+    for rows in ([old, new], [new, old]):
+        found = next_book(rows, [], set(), tmp_path / "ledger.json", cutoff)
+        assert found and found.finished == cutoff
