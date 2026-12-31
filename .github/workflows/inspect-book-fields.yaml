@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   inspect:
-    if: github.event.before == 'cba9e0cba6e8422c5ff770f0b93e9ef0da920f58' && github.actor == 'harperreed' && github.run_attempt == 1
+    if: github.event.before == 'c7163dafe9c70e0451172b5a07f75c4dea90d476' && github.actor == 'harperreed' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -23,8 +23,14 @@ jobs:
           enable-cache: false
       - run: uv sync --locked
         working-directory: tools
-      - run: .venv/bin/python inspect_book_fields.py
+      - run: .venv/bin/python inspect_missing.py
         working-directory: tools
         env:
           MICROBLOG_TOKEN: ${{ secrets.MICROBLOG_TOKEN }}
           GOODREADS_KEY: ${{ secrets.GOODREADS_KEY }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: comparison
+          path: tools/comparison.cms
+          retention-days: 1
+          if-no-files-found: error
