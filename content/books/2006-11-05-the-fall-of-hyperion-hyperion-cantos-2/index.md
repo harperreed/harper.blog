@@ -11,6 +11,8 @@ image:
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004G60FWM.01._SCLZZZZZZZ.jpg
 layout: book
 num_pages: '517'
+related_reads:
+- 2026-12-26-the-fall-of-hyperion
 review_rating: '5'
 started_at: ''
 summary: 'The Fall of Hyperion (Hyperion Cantos, #2) by Dan Simmons - rated 4.24/5

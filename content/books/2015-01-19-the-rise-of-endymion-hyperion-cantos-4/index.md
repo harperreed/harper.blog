@@ -11,6 +11,8 @@ image:
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004G60EKK.01._SCLZZZZZZZ.jpg
 layout: book
 num_pages: '722'
+related_reads:
+- 2026-12-30-the-rise-of-endymion
 review_rating: '5'
 started_at: ''
 summary: 'The Rise of Endymion (Hyperion Cantos, #4) by Dan Simmons - rated 4.17/5

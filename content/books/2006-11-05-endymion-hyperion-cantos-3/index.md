@@ -11,6 +11,8 @@ image:
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004G606I0.01._SCLZZZZZZZ.jpg
 layout: book
 num_pages: '563'
+related_reads:
+- 2026-12-28-endymion
 review_rating: '5'
 started_at: ''
 summary: 'Endymion (Hyperion Cantos, #3) by Dan Simmons - rated 4.19/5 on Goodreads'

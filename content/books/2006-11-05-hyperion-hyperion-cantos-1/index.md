@@ -11,6 +11,8 @@ image:
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004G60EHS.01._SCLZZZZZZZ.jpg
 layout: book
 num_pages: '500'
+related_reads:
+- 2026-12-24-hyperion
 review_rating: '5'
 started_at: ''
 summary: 'Hyperion (Hyperion Cantos, #1) by Dan Simmons - rated 4.27/5 on Goodreads'
