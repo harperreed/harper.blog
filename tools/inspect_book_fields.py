@@ -2,6 +2,11 @@
 # ABOUTME: Never print response data, exception text, URLs, or credentials.
 import logging
 import os
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -70,6 +75,35 @@ def scalar(value):
     return str(value or "").replace("-", "").strip()
 
 
+def isbn13(raw):
+    if isinstance(raw, dict):
+        raw = raw.get("#text")
+    code = re.sub(r"[- ]", "", str(raw or "")).upper()
+    if re.fullmatch(r"[0-9]{9}[0-9X]", code):
+        if isbn10_digit(code[:9]) != code[-1]:
+            return ""
+        prefix = "978" + code[:9]
+        return prefix + check_digit(prefix)
+    if re.fullmatch(r"97[89][0-9]{10}", code) and check_digit(code[:-1]) == code[-1]:
+        return code
+    return ""
+
+
+def check_digit(prefix):
+    return str(
+        -sum(int(c) * (1 if i % 2 == 0 else 3) for i, c in enumerate(prefix)) % 10
+    )
+
+
+def isbn10_digit(digits):
+    check = sum(i * int(c) for i, c in enumerate(digits, 1)) % 11
+    return "X" if check == 10 else str(check)
+
+
+def edition(data):
+    return isbn13(data.get("isbn13")) or isbn13(data.get("isbn"))
+
+
 def compare(rows, reviews):
     indexed = set()
     dated = set()
@@ -89,6 +123,58 @@ def compare(rows, reviews):
     ))
 
 
+def distribution(rows, reviews):
+    # Compare both date conventions. Emit counts only, never a date, title or ID.
+    chicago = ZoneInfo("America/Chicago")
+    live = defaultdict(set)
+    for review in reviews:
+        code = edition(review["book"])
+        if code and review.get("read_at"):
+            live[code].add(datetime.strptime(review["read_at"], "%a %b %d %H:%M:%S %z %Y").date())
+    days = Counter()
+    stamps = Counter()
+    matches = Counter()
+    dates = defaultdict(set)
+    titles = set()
+    for row in rows:
+        published = datetime.fromisoformat(row["date_published"])
+        local = published.astimezone(chicago).date()
+        days[local] += 1
+        stamps[published] += 1
+        code = edition(row["_microblog"])
+        titles.add(row["title"].strip().casefold())
+        if code:
+            dates[code].add(local)
+            matches["valid"] += 1
+            if code in live:
+                matches["dated"] += 1
+                matches["raw"] += published.date() in live[code]
+                matches["local"] += local in live[code]
+                matches["adjacent"] += any(abs((local - d).days) == 1 for d in live[code])
+                matches["older"] += local < min(live[code])
+                matches["later"] += local > max(live[code])
+    print("Shelf valid ISBN rows, unique ISBNs, unique book IDs", matches["valid"], len(dates), len({r["id"] for r in rows}))
+    print("Distinct shelf days, most on one day, most at one instant", len(days), max(days.values(), default=0), max(stamps.values(), default=0))
+    print("Dated Goodreads matches, raw day, local day, adjacent day, earlier, later",
+          *(matches[k] for k in ("dated", "raw", "local", "adjacent", "older", "later")))
+    candidates = {}
+    for path in Path("../data/books").glob("*.yaml"):
+        book = yaml.load(path.read_bytes(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        code = edition(book)
+        if code and book.get("read_at"):
+            candidates[(code, datetime.fromisoformat(str(book["read_at"])).date())] = book["title"].strip().casefold()
+    counts = Counter()
+    for (code, day), title in candidates.items():
+        if code in dates:
+            counts["matched" if day in dates[code] else "different"] += 1
+        elif title in titles:
+            counts["title"] += 1
+        else:
+            counts["missing"] += 1
+    print("Archive candidate pairs, same day, different day, title only, neither",
+          len(candidates), *(counts[k] for k in ("matched", "different", "title", "missing")))
+
+
 def main():
     results = []
     for fetch in (shelf, goodreads):
@@ -102,6 +188,7 @@ def main():
         return 1
     try:
         compare(*results)
+        distribution(*results)
     except Exception:
         print("Comparison failed")
         return 1

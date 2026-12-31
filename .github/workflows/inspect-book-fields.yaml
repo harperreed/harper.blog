@@ -8,14 +8,16 @@ permissions:
   contents: read
 jobs:
   inspect:
-    if: github.event.before == '2734a0c31ce2742f50fb7aa152fc1926f0ae058d' && github.actor == 'harperreed' && github.run_attempt == 1
+    if: github.event.before == '4b3aa4767b88d7d95abcdecc2e4b319acfd1806e' && github.actor == 'harperreed' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout: tools
+          sparse-checkout: |
+            tools
+            data/books
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
         with:
           enable-cache: false
