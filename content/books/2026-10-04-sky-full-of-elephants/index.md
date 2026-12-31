@@ -9,7 +9,6 @@ goodreads_work_id: '213364336'
 image:
 - B0CV2CYWML.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CV2CYWML.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: '294'
 review_rating: '5'

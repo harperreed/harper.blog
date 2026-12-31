@@ -9,7 +9,6 @@ goodreads_work_id: '215645240'
 image:
 - B0CW1HHVD5.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CW1HHVD5.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: '346'
 review_rating: '5'

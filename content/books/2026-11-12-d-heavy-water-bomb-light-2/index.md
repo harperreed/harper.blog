@@ -9,7 +9,6 @@ goodreads_work_id: '269745418'
 image:
 - B0GG5L3SZ7.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0GG5L3SZ7.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: null
 review_rating: '5'

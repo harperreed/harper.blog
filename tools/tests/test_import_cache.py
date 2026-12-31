@@ -108,3 +108,29 @@ def test_historical_backfill_uses_cached_reviews_and_book(tmp_path):
     post = frontmatter.load(bundle / "index.md")
     assert post["title"] == book["title"]
     assert post["book_author"] == book["authors"]["author"]["name"]
+
+
+def test_historical_import_keeps_distinct_finishes_of_one_edition(tmp_path):
+    slug = "2006-11-05-hyperion-hyperion-cantos-1"
+    book = yaml.safe_load((TOOLS.parent / "data/books" / f"{slug}.yaml").read_text())
+    work = tmp_path / "tools"
+    work.mkdir()
+    cache = JsonCache(work / "book_cache")
+    second = dict(book, date="2025-02-25T00:00:00-08:00", read_at="2025-02-25T00:00:00-08:00")
+    renamed = dict(second, title="Hyperion")
+    cache.set("goodreads_reviews_page_1_200", [book, second, renamed], expire=604800)
+    cache.set(f"goodreads_book_{book['id']}", book, expire=604800)
+    names = [slug, slug.replace("2006-11-05", "2025-02-25")]
+    for name in names:
+        bundle = tmp_path / "content/books" / name
+        bundle.mkdir(parents=True)
+        cover = f"{book['kindle_asin']}.jpg"
+        shutil.copyfile(TOOLS.parent / "content/books" / slug / cover, bundle / cover)
+    subprocess.run(
+        [sys.executable, str(TOOLS / "grab_read_books_historical.py"), "--pages", "1", "--delay", "0"],
+        cwd=work, env={"PYTHON_DOTENV_DISABLED": "1"}, capture_output=True, text=True, check=True,
+    )
+    paths = sorted((tmp_path / "content/books").glob("*/index.md"))
+    assert [path.parent.name for path in paths] == names
+    for path, sibling in zip(paths, reversed(names), strict=True):
+        assert frontmatter.load(path)["related_reads"] == [sibling]

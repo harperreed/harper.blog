@@ -9,7 +9,6 @@ goodreads_work_id: '81174615'
 image:
 - 1644453169.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/1644453169.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: '320'
 review_rating: '5'

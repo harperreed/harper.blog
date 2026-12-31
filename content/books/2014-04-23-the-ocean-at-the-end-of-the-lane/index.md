@@ -9,7 +9,6 @@ goodreads_work_id: '21500681'
 image:
 - B0DWV8S97J.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DWV8S97J.01._SCLZZZZZZZ.jpg
-is_reread: true
 layout: book
 num_pages: '259'
 review_rating: '5'

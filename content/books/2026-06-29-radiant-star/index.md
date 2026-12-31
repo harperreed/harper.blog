@@ -9,7 +9,6 @@ goodreads_work_id: '254920433'
 image:
 - 0316290688.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/0316290688.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: null
 review_rating: '5'

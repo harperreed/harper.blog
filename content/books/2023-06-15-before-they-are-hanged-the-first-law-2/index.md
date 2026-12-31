@@ -9,7 +9,6 @@ goodreads_work_id: '2116927'
 image:
 - B0DWVCKZ1V.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DWVCKZ1V.01._SCLZZZZZZZ.jpg
-is_reread: true
 layout: book
 num_pages: null
 review_rating: '5'

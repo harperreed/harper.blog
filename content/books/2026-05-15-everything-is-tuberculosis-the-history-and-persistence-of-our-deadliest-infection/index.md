@@ -9,7 +9,6 @@ goodreads_work_id: '227278609'
 image:
 - B0DJX3VP68.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DJX3VP68.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: null
 review_rating: '5'
