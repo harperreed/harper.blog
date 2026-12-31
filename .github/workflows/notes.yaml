@@ -54,6 +54,7 @@ jobs:
                   git add data/notes/processed_urls.json || true
                   git add data/notes/processed_content_hashes.json || true
                   git diff --quiet && git diff --staged --quiet && exit 0
+                  uv run --project tools tools/check_generated.py
                   git commit -m "Auto update micro posts with registry"
                   for attempt in 1 2 3; do
                       git pull --rebase origin main && git push && exit 0

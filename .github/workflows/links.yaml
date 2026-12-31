@@ -85,6 +85,7 @@ jobs:
                   git config --global user.email 'action@github.com'
                   git add content/links
                   git diff --quiet && git diff --staged --quiet && exit 0
+                  uv run --project tools tools/check_generated.py
                   git commit -m "$COMMIT_MESSAGE"
                   for attempt in 1 2 3; do
                       git pull --rebase origin main && git push && exit 0
