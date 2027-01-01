@@ -6,11 +6,11 @@ from verified_books import selected, validate, fingerprint, scan
 
 def test_archive_scope():
     books = selected()
-    assert len(books) == 12
-    assert books[0].isbn == "9780307781888"
-    assert str(books[0].finished) == "2026-12-24"
-    assert books[-1].isbn == "9780062839756"
-    assert len({b.isbn for b in books}) == 12
+    assert len(books) == 6
+    assert books[0].isbn == "9780316095860"
+    assert str(books[0].finished) == "2026-03-05"
+    assert books[-1].isbn == "9780316180481"
+    assert len({b.isbn for b in books}) == 6
     with pytest.raises(ValueError):
         validate(books[:-1] + [books[0]])
 
@@ -20,15 +20,15 @@ def test_backup_and_probe():
     first = books[0]
     old = dict(
         id=1,
-        title="Hyperion",
-        date_published="2006-11-05T00:00:00Z",
-        _microblog={"isbn": "9780553283686"},
+        title="The Player of Games (Culture, #2)",
+        date_published="2015-07-07T00:00:00Z",
+        _microblog={"isbn": "9780061053566"},
     )
     receipt = dict(
         id=2,
         title=first.title,
         authors=[{"name": first.author}],
-        date_published="2026-12-24T00:00:00Z",
+        date_published="2026-03-05T00:00:00Z",
         _microblog={"isbn": first.isbn},
     )
     before = fingerprint(11, [old])
@@ -39,7 +39,7 @@ def test_backup_and_probe():
         [old, receipt, receipt],
         [old, dict(receipt, id=old["id"])],
         [dict(old, id=4), receipt],
-        [old, dict(receipt, date_published="2026-12-25T00:00:00Z")],
+        [old, dict(receipt, date_published="2026-03-06T00:00:00Z")],
         [old, dict(receipt, _microblog={"isbn": "9780553288209"})],
     ):
         with pytest.raises(ValueError):
@@ -82,15 +82,20 @@ def test_lost_receipt_preserves_intent(tmp_path, monkeypatch):
 
 def test_reread_uses_separate_edition_and_protects_the_original():
     books = selected()
-    assert [str(b.finished) for b in books[:4]] == [
-        f"2026-12-{day}" for day in (24, 26, 28, 30)
+    assert [(b.title, str(b.finished)) for b in books] == [
+        ("The Player of Games", "2026-03-05"),
+        ("Use of Weapons", "2026-03-08"),
+        ("The State of the Art", "2026-03-11"),
+        ("Inversions", "2026-03-27"),
+        ("Look to Windward", "2026-04-01"),
+        ("Surface Detail", "2026-04-19"),
     ]
-    assert books[-1].author == "Neal Stephenson"
+    assert all(b.author == "Iain M. Banks" for b in books)
     old = dict(
         id=1,
-        title="Hyperion",
-        date_published="2006-11-05T00:00:00Z",
-        _microblog={"isbn": "9780553283686"},
+        title="The Player of Games (Culture, #2)",
+        date_published="2015-07-07T00:00:00Z",
+        _microblog={"isbn": "9780061053566"},
     )
     assert scan("11", [old], books, 0, fingerprint("11", [old])) == books
     for code in (books[0].isbn, "9780553288209"):

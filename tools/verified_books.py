@@ -1,4 +1,4 @@
-# ABOUTME: Migrate only the verified Goodreads finishes on the single-use branch.
+# ABOUTME: Migrate only the six approved Culture finishes on the single-use branch.
 # ABOUTME: Back up all shelves and require a fresh receipt for every added book.
 import hashlib
 import json
@@ -8,7 +8,6 @@ import sys
 from datetime import date
 from pathlib import Path
 
-import yaml
 
 from microblog_books import (
     Book,
@@ -21,71 +20,48 @@ from microblog_books import (
     title_hold,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 BRANCH = "refs/heads/migration/verified-books-20261231"
-APPROVED = "6287eec682dfb995c12ed20b40969b3abc342f1518e33bb3b6db7add479edeb3"
+APPROVED = "a6e6125853d390c5d5d001128a4de9756995d4aed66409fa9cdcff2797b66af7"
 LEDGER = Path("migration-state.json")
 
 
 def validate(books):
     keys = "".join(event_key(b) for b in books)
     if (
-        len({b.isbn for b in books}) != 12
+        len({b.isbn for b in books}) != 6
         or hashlib.sha256(keys.encode()).hexdigest() != APPROVED
     ):
         raise ValueError("Selection changed")
 
 
-# Reviewed Goodreads edition IDs, alternate ISBNs and approved personal finish dates.
-EDITIONS = {
-    "77566": ("9780307781888", "2026-12-24"),
-    "77565": ("9780307781895", "2026-12-26"),
-    "3977": ("9780307781918", "2026-12-28"),
-    "10294362": ("9780307781925", "2026-12-30"),
-    "8279737": ("9780316095839", "2026-03-02"),
-    "8123045": ("9780316040723", "2026-04-10"),
-    "16060768": ("9780316212380", "2026-04-25"),
-    "247031753": ("9798217190065", "2026-05-20"),
-    "10419011": ("9781429992312", "2026-06-29"),
-    "63198504": ("9798359296069", "2026-07-27"),
-    "241087366": ("9780316568661", "2026-08-31"),
-    "246555221": ("9780062839756", "2026-11-12"),
-}
-# Permit a title overlap only for the four original shelf editions.
+# Publisher ebook ISBNs and estimated finish days approved for this backfill.
+EDITIONS = (
+    ("9780316095860", "The Player of Games", "2026-03-05", "B002WM3HC2"),
+    ("9780316068796", "Use of Weapons", "2026-03-08", "B0015DWLTE"),
+    ("9780316565660", "The State of the Art", "2026-03-11", None),
+    ("9780748110025", "Inversions", "2026-03-27", None),
+    ("9781439108499", "Look to Windward", "2026-04-01", "B001D20270"),
+    ("9780316180481", "Surface Detail", "2026-04-19", None),
+)
+# Permit a title overlap only for these existing editions on Finished Reading.
 ORIGINALS = {
-    "9780307781888": "9780553283686",
-    "9780307781895": "9780553288209",
-    "9780307781918": "9780553572940",
-    "9780307781925": "9780553572988",
+    "9780316095860": "9780061053566",
+    "9780316068796": "9781857231359",
+    "9781439108499": "9780743421928",
 }
 
 
 def selected():
-    archive = {}
-    for path in sorted((ROOT / "data/books").glob("*.yaml")):
-        data = yaml.load(
-            path.read_bytes(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    books = [
+        Book(
+            code,
+            title,
+            "Iain M. Banks",
+            date.fromisoformat(finish),
+            asins=asin_holds(asin),
         )
-        key = str(data.get("id"))
-        if key in EDITIONS:
-            archive[key] = data
-    books = []
-    for key, (code, finish) in EDITIONS.items():
-        data = archive[key]
-        if code not in ORIGINALS and str(data["read_at"])[:10] != finish:
-            raise ValueError("Archive date changed")
-        author = data["authors"]["author"]
-        if isinstance(author, list):
-            author = author[0]
-        books.append(
-            Book(
-                code,
-                data.get("title_without_series") or data["title"],
-                " ".join(author["name"].split()),
-                date.fromisoformat(finish),
-                asins=asin_holds(data.get("asin"), data.get("kindle_asin")),
-            )
-        )
+        for code, title, finish, asin in EDITIONS
+    ]
     validate(books)
     return books
 
@@ -156,8 +132,8 @@ def run(client, phase, baseline):
     before = snapshot(client)
     sid = before["finished"]
     rows = before["contents"][sid]["items"]
-    start, stop = {"backup": (0, 0), "probe": (0, 1), "finish": (1, 12)}[phase]
-    if len(rows) != 867 + start:
+    start, stop = {"backup": (0, 0), "probe": (0, 1), "finish": (1, 6)}[phase]
+    if len(rows) != 879 + start:
         raise ValueError("Unexpected shelf size")
     if phase == "backup":
         baseline = fingerprint(sid, rows)
