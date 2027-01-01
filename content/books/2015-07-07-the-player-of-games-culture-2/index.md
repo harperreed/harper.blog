@@ -11,6 +11,8 @@ image:
 image_url: https://images-na.ssl-images-amazon.com/images/P/B002WM3HC2.01._SCLZZZZZZZ.jpg
 layout: book
 num_pages: null
+related_reads:
+- 2026-03-05-the-player-of-games
 review_rating: '5'
 started_at: ''
 summary: 'The Player of Games (Culture, #2) by Iain M. Banks - rated 4.28/5 on Goodreads'

@@ -11,6 +11,8 @@ image:
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0015DWLTE.01._SCLZZZZZZZ.jpg
 layout: book
 num_pages: '352'
+related_reads:
+- 2026-03-08-use-of-weapons
 review_rating: '5'
 started_at: ''
 summary: 'Use of Weapons (Culture, #3) by Iain M. Banks - rated 4.16/5 on Goodreads'
