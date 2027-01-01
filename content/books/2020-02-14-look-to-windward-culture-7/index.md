@@ -11,6 +11,8 @@ image:
 image_url: https://images-na.ssl-images-amazon.com/images/P/B001D20270.01._SCLZZZZZZZ.jpg
 layout: book
 num_pages: '384'
+related_reads:
+- 2026-04-01-look-to-windward
 review_rating: '5'
 started_at: '2020-02-09T00:00:00-08:00'
 summary: 'Look to Windward (Culture, #7) by Iain M. Banks - rated 4.22/5 on Goodreads'
