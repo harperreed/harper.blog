@@ -21,4 +21,6 @@ Use the `harper.blog` team collection. This solo task has no board.
   Run `uv run --project tools tools/check_internal_links.py <built-dir>` for HTML links, images and archive year anchors.
   Run `uv run --project tools tools/check_inline_styles.py` for inline styles in HTML layouts.
 - Run `actionlint` on changed files in `.github/workflows/`.
+- Run `uv run --no-project --python 3.12 tools/monitor_imports.py` to preview alerts against GitHub without writing.
+  Run `cd tools && uv run pytest tests/test_monitor_imports.py` for the monitor and the four publishing schedules.
 - Run `uv run --project tools tools/deduplicate_notes.py --notes-dir content/notes --dry-run` to review duplicate bundles without writing files.

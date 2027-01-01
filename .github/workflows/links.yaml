@@ -26,7 +26,6 @@ concurrency:
 
 permissions:
     contents: write
-    issues: write
 
 jobs:
     update-starred-links:
@@ -94,17 +93,3 @@ jobs:
                   done
                   echo "::error::push failed after 3 rebase attempts"
                   exit 1
-
-            - name: Alert on failure
-              if: failure()
-              env:
-                  GH_TOKEN: ${{ github.token }}
-              run: |
-                  title="Cron failure: ${{ github.workflow }}"
-                  run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-                  existing=$(gh issue list --state open --label automation-failure --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
-                  if [ -n "$existing" ]; then
-                      gh issue comment "$existing" --body "Still failing: $run_url"
-                  else
-                      gh issue create --title "$title" --label automation-failure --body "Workflow run failed: $run_url — recovery notes in docs/robustness-audit-2026-08-20.md (failure-visibility section) and gotchas.md (Spotify reauth)."
-                  fi
