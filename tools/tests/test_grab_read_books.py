@@ -1,8 +1,14 @@
 # ABOUTME: Tests for re-read detection and goodreads_work_id surfacing in the book ingestion script.
 # ABOUTME: Covers metadata creation and re-read scanning logic.
 
-import frontmatter as fm
+from datetime import date
+from pathlib import Path
 
+import frontmatter as fm
+import pytest
+import yaml
+
+import grab_read_books
 from grab_read_books import create_post_metadata
 
 
@@ -49,36 +55,7 @@ def test_create_post_metadata_handles_missing_work_id():
     assert metadata["goodreads_work_id"] == ""
 
 
-from grab_read_books import find_existing_reads  # noqa: E402 intentional
-
-
-def test_find_existing_reads_finds_match(tmp_path):
-    """Finds existing entries with matching goodreads_work_id."""
-    book_dir = tmp_path / "2006-11-26-old-mans-war"
-    book_dir.mkdir()
-    post = fm.Post(content="A book.", goodreads_work_id="50700", title="Old Man's War")
-    (book_dir / "index.md").write_text(fm.dumps(post), encoding="utf-8")
-
-    results = find_existing_reads(str(tmp_path), "50700")
-
-    assert len(results) == 1
-    assert results[0] == "2006-11-26-old-mans-war"
-
-
-def test_find_existing_reads_no_match(tmp_path):
-    """Returns empty list when no entries match."""
-    book_dir = tmp_path / "2006-11-26-other-book"
-    book_dir.mkdir()
-    post = fm.Post(content="A book.", goodreads_work_id="99999", title="Other")
-    (book_dir / "index.md").write_text(fm.dumps(post), encoding="utf-8")
-
-    results = find_existing_reads(str(tmp_path), "50700")
-
-    assert results == []
-
-
-def test_create_post_metadata_includes_is_reread():
-    """create_post_metadata sets is_reread True when re-read shelf present in popular_shelves."""
+def test_create_post_metadata_ignores_community_reread_shelf():
     book_data = {
         "title": "Old Man's War",
         "work": {"id": "50700"},
@@ -104,11 +81,10 @@ def test_create_post_metadata_includes_is_reread():
 
     metadata = create_post_metadata(book_data, book, summary, asin, author)
 
-    assert metadata["is_reread"] is True
+    assert "is_reread" not in metadata
 
 
-def test_create_post_metadata_is_reread_false_when_no_shelf():
-    """create_post_metadata sets is_reread False when re-read shelf is absent."""
+def test_create_post_metadata_omits_reread_without_shelf():
     book_data = {
         "title": "Old Man's War",
         "work": {"id": "50700"},
@@ -134,7 +110,7 @@ def test_create_post_metadata_is_reread_false_when_no_shelf():
 
     metadata = create_post_metadata(book_data, book, summary, asin, author)
 
-    assert metadata["is_reread"] is False
+    assert "is_reread" not in metadata
 
 
 def test_create_post_metadata_falls_back_to_date_added():
@@ -157,9 +133,6 @@ def test_create_post_metadata_falls_back_to_date_added():
     assert metadata["date"] == "2023-06-15T00:00:00-07:00"
 
 
-from grab_read_books import link_related_reads  # noqa: E402 intentional
-
-
 def test_openai_client_has_timeout():
     import inspect
 
@@ -167,26 +140,94 @@ def test_openai_client_has_timeout():
     assert "OpenAI(timeout=" in inspect.getsource(grab_read_books.get_book_summary)
 
 
-def test_link_related_reads_updates_both_entries(tmp_path):
-    """Cross-links new entry and existing entry."""
-    dir1 = tmp_path / "2006-11-26-old-mans-war"
-    dir1.mkdir()
-    post1 = fm.Post(content="First read.", goodreads_work_id="50700", title="OMW")
-    (dir1 / "index.md").write_text(fm.dumps(post1), encoding="utf-8")
+def use_shelf(monkeypatch, books):
+    from microblog_books import Book, Microblog, day, edition
+    monkeypatch.setenv("MICROBLOG_TOKEN", "test")
+    monkeypatch.setenv("GOODREADS_KEY", "test")
+    shelf = [
+        Book(edition(b), b["title"], b["authors"]["author"]["name"], day(b["read_at"]), i)
+        for i, b in enumerate(books, 1) if b["read_at"]
+    ]
+    monkeypatch.setattr(Microblog, "finished", lambda client: shelf)
 
-    dir2 = tmp_path / "2025-02-25-old-mans-war"
-    dir2.mkdir()
-    post2 = fm.Post(content="Re-read.", goodreads_work_id="50700", title="OMW")
-    (dir2 / "index.md").write_text(fm.dumps(post2), encoding="utf-8")
 
-    link_related_reads(
-        content_dir=str(tmp_path),
-        new_slug="2025-02-25-old-mans-war",
-        existing_slugs=["2006-11-26-old-mans-war"],
-    )
+def test_import_distinct_finishes_across_editions(tmp_path, monkeypatch):
+    root = Path(__file__).resolve().parents[2]
+    slug = "2006-11-05-hyperion-hyperion-cantos-1"
+    original = yaml.safe_load((root / "data/books" / f"{slug}.yaml").read_text())
+    work = tmp_path / "tools"
+    work.mkdir()
+    monkeypatch.chdir(work)
+    # Synthetic second finish. The original date and metadata come from the archive.
+    second_date = "2025-02-25T23:30:00-08:00"
+    second = dict(original, date=second_date, read_at=second_date, id="9000", title="Hyperion")
+    renamed = dict(second, title="Hyperion, another edition", id="9001")
+    no_finish = dict(second, title="Hyperion, undated", read_at="", date=original["date"])
+    books = [original, second, renamed, no_finish]
+    use_shelf(monkeypatch, books)
+    monkeypatch.setattr(grab_read_books, "get_goodreads_books", lambda limit: books)
+    monkeypatch.setattr(grab_read_books, "get_goodreads_book", lambda book_id: {})
+    monkeypatch.setattr(grab_read_books, "get_book_summary", lambda data: {"Tagline": "", "Summary": ""})
+    monkeypatch.setattr(grab_read_books, "downloadAmazonImage", lambda *args: None)
 
-    updated1 = fm.load(str(dir1 / "index.md"))
-    updated2 = fm.load(str(dir2 / "index.md"))
+    assert grab_read_books.main(new_since=date(2006, 1, 1)) == 0
+    other = "2025-02-25-hyperion"
+    content = tmp_path / "content/books"
+    assert sorted(p.name for p in content.iterdir()) == [slug, other]
+    assert sorted(p.stem for p in (tmp_path / "data/books").iterdir()) == [slug, other]
+    first_path = content / slug / "index.md"
+    assert fm.load(first_path)["related_reads"] == [other]
+    assert fm.load(content / other / "index.md")["related_reads"] == [slug]
+    # A retry must repair a missing reciprocal link without creating another post.
+    first = fm.load(first_path)
+    del first.metadata["related_reads"]
+    first_path.write_text(fm.dumps(first))
+    assert grab_read_books.main(new_since=date(2006, 1, 1)) == 0
+    assert fm.load(first_path)["related_reads"] == [other]
 
-    assert "2025-02-25-old-mans-war" in updated1["related_reads"]
-    assert "2006-11-26-old-mans-war" in updated2["related_reads"]
+
+@pytest.mark.parametrize("title", ["Old Man's War", "Old Man's War (another edition)"])
+def test_import_confirms_an_existing_date_added(tmp_path, monkeypatch, title):
+    root = Path(__file__).resolve().parents[2]
+    work = tmp_path / "tools"
+    work.mkdir()
+    monkeypatch.chdir(work)
+    content = tmp_path / "content/books"
+    data = tmp_path / "data/books"
+    data.mkdir(parents=True)
+    # The legacy page date came from date_added. Only the test supplies a finish.
+    for when in ("2006-11-26", "2008-01-13"):
+        slug = f"{when}-old-man-s-war"
+        source = f"{slug}-old-man-s-war-1"
+        (content / slug).mkdir(parents=True)
+        post = fm.load(root / "content/books" / source / "index.md")
+        post.metadata.pop("related_reads", None)
+        (content / slug / "index.md").write_text(fm.dumps(post))
+        cached = yaml.safe_load((root / "data/books" / f"{source}.yaml").read_text())
+        (data / f"{slug}.yaml").write_text(yaml.safe_dump(cached))
+    finish = "2008-01-13T00:00:00-08:00"
+    review = dict(cached, title=title, date=finish, read_at=finish)
+    use_shelf(monkeypatch, [review])
+    monkeypatch.setattr(grab_read_books, "get_goodreads_books", lambda limit: [review])
+    monkeypatch.setattr(grab_read_books, "downloadAmazonImage", lambda *args: None)
+    assert grab_read_books.main(new_since=date(2006, 1, 1)) == 0
+    assert yaml.safe_load((data / f"{slug}.yaml").read_text())["read_at"] == "2008-01-13T00:00:00-06:00"
+    assert fm.load(content / slug / "index.md")["related_reads"] == ["2006-11-26-old-man-s-war"]
+    assert len(list(content.iterdir())) == 2
+
+
+@pytest.mark.parametrize("bad_data", [None, "", "{}", "read_at: invalid"])
+def test_bad_review_data_never_clears_links(tmp_path, bad_data):
+    from book_reads import BookReads
+
+    for slug, other in (("a", "b"), ("b", "a")):
+        post = fm.Post("Preserve.", date="2020-01-01", goodreads_work_id="1", related_reads=[other])
+        (tmp_path / slug).mkdir()
+        (tmp_path / slug / "index.md").write_text(fm.dumps(post))
+    (tmp_path / "a.yaml").write_text("read_at: '2020-01-01'")
+    if bad_data is not None:
+        (tmp_path / "b.yaml").write_text(bad_data)
+    with pytest.raises((ValueError, FileNotFoundError), match="b.yaml"):
+        BookReads(tmp_path, tmp_path).link()
+    assert fm.load(tmp_path / "a/index.md")["related_reads"] == ["b"]
+    assert fm.load(tmp_path / "b/index.md")["related_reads"] == ["a"]

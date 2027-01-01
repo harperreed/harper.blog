@@ -4,12 +4,12 @@
 import glob
 import logging
 import os
-from collections import defaultdict
 
 import frontmatter
 import yaml
 
 from book_files import write_frontmatter_file
+from book_reads import BookReads
 
 logger = logging.getLogger(__name__)
 
@@ -33,31 +33,6 @@ def get_work_id_from_data_file(data_file_path: str) -> str | None:
 
     work_id = work.get("id")
     return str(work_id) if work_id is not None else None
-
-
-def check_is_reread(data_file_path: str) -> bool:
-    """
-    Reads popular_shelves.shelf from a data/books/*.yaml file and returns True
-    if any shelf entry has @name equal to 're-read'.
-
-    Args:
-        data_file_path: Path to the YAML data file.
-
-    Returns:
-        True if the re-read shelf is present, False otherwise.
-    """
-    with open(data_file_path, "r", encoding="utf-8") as f:
-        data = yaml.safe_load(f)
-
-    popular_shelves = data.get("popular_shelves")
-    if not popular_shelves or not isinstance(popular_shelves, dict):
-        return False
-
-    shelves = popular_shelves.get("shelf")
-    if not shelves or not isinstance(shelves, list):
-        return False
-
-    return any(shelf.get("@name") == "re-read" for shelf in shelves)
 
 
 def backfill_work_ids(data_dir: str, content_dir: str) -> dict:
@@ -92,18 +67,8 @@ def backfill_work_ids(data_dir: str, content_dir: str) -> dict:
 
         post = frontmatter.load(content_file)
 
-        needs_update = False
-
         if not post.get("goodreads_work_id"):
             post["goodreads_work_id"] = work_id
-            needs_update = True
-
-        if not post.get("is_reread") and check_is_reread(data_file):
-            post["is_reread"] = True
-            logger.info(f"Marked {slug} as re-read")
-            needs_update = True
-
-        if needs_update:
             write_frontmatter_file(post, content_file)
             logger.info(f"Updated {slug}")
             stats["updated"] += 1
@@ -114,51 +79,9 @@ def backfill_work_ids(data_dir: str, content_dir: str) -> dict:
     return stats
 
 
-def detect_and_link_rereads(content_dir: str) -> int:
-    """
-    Scans all book entries for shared goodreads_work_id values and
-    populates related_reads on entries that share the same work ID.
-
-    Args:
-        content_dir: Path to content/books/ directory.
-
-    Returns:
-        Number of entries updated with new related_reads links.
-    """
-    work_id_map = defaultdict(list)
-    entry_dirs = sorted(glob.glob(os.path.join(content_dir, "*", "index.md")))
-
-    for content_file in entry_dirs:
-        slug = os.path.basename(os.path.dirname(content_file))
-        post = frontmatter.load(content_file)
-        work_id = post.get("goodreads_work_id")
-        if work_id:
-            work_id_map[work_id].append((slug, content_file))
-
-    updated_count = 0
-
-    for work_id, entries in work_id_map.items():
-        if len(entries) < 2:
-            continue
-
-        all_slugs = [slug for slug, _ in entries]
-
-        for slug, content_file in entries:
-            post = frontmatter.load(content_file)
-            existing = post.get("related_reads", [])
-            sibling_slugs = [s for s in all_slugs if s != slug]
-
-            new_slugs = [s for s in sibling_slugs if s not in existing]
-            if not new_slugs:
-                continue
-
-            post["related_reads"] = existing + new_slugs
-            write_frontmatter_file(post, content_file)
-
-            logger.info(f"Linked {slug} to {new_slugs}")
-            updated_count += 1
-
-    return updated_count
+def detect_and_link_rereads(content_dir: str, data_dir: str) -> int:
+    """Reconcile cross-links against confirmed finish dates for each work."""
+    return BookReads(content_dir, data_dir).link()
 
 
 if __name__ == "__main__":
@@ -190,5 +113,5 @@ if __name__ == "__main__":
     )
 
     logging.info("Step 2: Detecting and linking re-reads...")
-    linked = detect_and_link_rereads(content_dir=os.path.realpath(args.content_dir))
-    print(f"Linked {linked} entries as re-reads")
+    linked = detect_and_link_rereads(args.content_dir, args.data_dir)
+    print(f"Updated reread links on {linked} entries")

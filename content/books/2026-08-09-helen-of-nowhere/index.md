@@ -9,7 +9,6 @@ goodreads_work_id: '229858877'
 image:
 - B0F9QTH7KR.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0F9QTH7KR.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: null
 review_rating: '5'

@@ -1,23 +1,23 @@
-
+# ABOUTME: Publish Micro.blog finishes, using Goodreads only for book metadata.
+# ABOUTME: Keep distinct personal finishes and link them across editions.
 import datetime
-import glob
 import json
 import logging
 import os
 import shutil
 from json import dumps, loads
+from pathlib import Path
 
-import frontmatter
 import requests
 import xmltodict
-import yaml
 from dotenv import load_dotenv
 from goodreads import review
 from openai import OpenAI
 from pydantic import BaseModel
 from slugify import slugify
 
-from book_files import write_frontmatter_file
+from book_reads import work_id
+from microblog_books import IMPORT_START, Microblog, edition, publish, pending_key
 
 load_dotenv()
 
@@ -267,7 +267,7 @@ def get_goodreads_book(id: str) -> dict:
         logging.error("Request timed out")
         raise
     except requests.exceptions.RequestException as e:
-        logging.error(f"Request failed: {e!s}")
+        logging.error("Book request failed (%s)", type(e).__name__)
         logging.debug(
             f"Response content: {resp.content[:500] if resp else 'No response'}"
         )
@@ -338,7 +338,7 @@ def get_goodreads_books(limit: int = 200) -> list:
         logging.error("Request to Goodreads API timed out")
         raise
     except requests.exceptions.RequestException as e:
-        logging.error(f"Failed to fetch books from Goodreads: {e!s}")
+        logging.error("Goodreads list request failed (%s)", type(e).__name__)
         logging.debug(
             f"Response content: {resp.content[:500] if resp else 'No response'}"
         )
@@ -353,7 +353,8 @@ def get_goodreads_books(limit: int = 200) -> list:
             raise KeyError("Missing reviews data in API response")
 
         res = res["GoodreadsResponse"]
-        reviews = [review.GoodreadsReview(r) for r in res["reviews"]["review"]]
+        rows = res["reviews"]["review"]
+        reviews = [review.GoodreadsReview(r) for r in ([rows] if isinstance(rows, dict) else rows)]
 
     except (xmltodict.expat.ExpatError, KeyError) as e:
         logging.error(f"Failed to parse API response: {e!s}")
@@ -412,66 +413,10 @@ def get_goodreads_books(limit: int = 200) -> list:
             logging.error(f"Error processing book review: {e!s}")
             continue
 
+    if reviews and not books:
+        raise ValueError("No usable Goodreads reviews")
     logging.info(f"Successfully processed {len(books)} books")
     return books
-
-
-def find_existing_reads(content_dir: str, work_id: str) -> list[str]:
-    """
-    Scans content/books/ for entries with a matching goodreads_work_id.
-
-    Args:
-        content_dir: Path to content/books/ directory.
-        work_id: The Goodreads work ID to match.
-
-    Returns:
-        List of directory slugs (e.g. "2006-11-26-old-mans-war") that match.
-    """
-    if not work_id:
-        return []
-
-    matches = []
-    for index_file in glob.glob(os.path.join(content_dir, "*", "index.md")):
-        post = frontmatter.load(index_file)
-        if str(post.get("goodreads_work_id", "")) == str(work_id):
-            slug = os.path.basename(os.path.dirname(index_file))
-            matches.append(slug)
-
-    return sorted(matches)
-
-
-def link_related_reads(content_dir: str, new_slug: str, existing_slugs: list[str]) -> None:
-    """
-    Cross-links a new book entry with its existing reads.
-
-    Adds related_reads to the new entry listing existing slugs, and updates
-    each existing entry to include the new slug.
-
-    Args:
-        content_dir: Path to content/books/ directory.
-        new_slug: Directory slug of the newly created entry.
-        existing_slugs: List of directory slugs for existing reads of the same book.
-    """
-    new_file = os.path.join(content_dir, new_slug, "index.md")
-    if os.path.isfile(new_file):
-        post = frontmatter.load(new_file)
-        related = post.get("related_reads", [])
-        for slug in existing_slugs:
-            if slug not in related:
-                related.append(slug)
-        post["related_reads"] = related
-        write_frontmatter_file(post, new_file)
-
-    for slug in existing_slugs:
-        existing_file = os.path.join(content_dir, slug, "index.md")
-        if not os.path.isfile(existing_file):
-            continue
-        post = frontmatter.load(existing_file)
-        related = post.get("related_reads", [])
-        if new_slug not in related:
-            related.append(new_slug)
-            post["related_reads"] = related
-            write_frontmatter_file(post, existing_file)
 
 
 def create_post_metadata(book_data, book, summary, asin, author):
@@ -499,132 +444,49 @@ def create_post_metadata(book_data, book, summary, asin, author):
         "asin": asin,
         "yaml": slugify(book_data["title"]),
         "book_author": author,
-        "goodreads_work_id": str(book_data.get("work", {}).get("id", "") or ""),
-        "is_reread": any(
-            s.get("@name") == "re-read"
-            for s in book_data.get("popular_shelves", {}).get("shelf", [])
-        ),
+        "goodreads_work_id": work_id(book_data),
     }
-    
-def main():
-    """
-    Main function to process books from Goodreads API and generate Hugo blog posts.
-    Returns 0 on success, 1 on run-level failure.
-    """
-    logging.info("Starting main processing")
 
-    hugo_data_dir = "../data/books/"
-    hugo_book_dir = "../content/books/"
 
-    # Ensure directories exist
-    os.makedirs(hugo_data_dir, exist_ok=True)
-    os.makedirs(hugo_book_dir, exist_ok=True)
+def enrich(post, record, review):
+    """Use the existing Goodreads description and cover pipeline for matched editions."""
+    details = get_goodreads_book(review["id"])
+    details.update(review)
+    summary = get_book_summary(details)
+    asin = details.get("asin") or details.get("kindle_asin") or post.get("asin", "")
+    metadata = create_post_metadata(details, review, summary, asin, post["book_author"])
+    for key in ("title", "date", "book_author", "tags"):
+        metadata.pop(key)
+    if not metadata["goodreads_work_id"]:
+        metadata.pop("goodreads_work_id")
+    post.metadata.update(metadata)
+    post.content = summary["Description"]
+    record.update({k: v for k, v in details.items() if k not in record})
 
-    logging.info("Fetching books from Goodreads API")
+
+def main(*, new_since=IMPORT_START):
+    """Only Micro.blog can create a reading event. A Goodreads outage is nonfatal."""
+    root = Path("..")
     try:
-        books = get_goodreads_books(limit=15)
-    except Exception as e:
-        logging.error(f"Failed to get books from Goodreads: {e!s}")
+        if pending_key(root / "tools/book_sync.json"):
+            raise RuntimeError("Unsettled Micro.blog write")
+        books = Microblog(os.environ["MICROBLOG_TOKEN"]).finished()
+        reviews = {}
+        if books and os.environ.get("GOODREADS_KEY"):
+            try:
+                reviews = {edition(r): r for r in get_goodreads_books(limit=15)}
+            except Exception:
+                logging.warning("Goodreads metadata unavailable")
+        changed = publish(
+            root, books, reviews=reviews, enrich=enrich,
+            cover=downloadAmazonImage, new_since=new_since,
+        )
+        logging.info("Imported %d Micro.blog finishes", changed)
+        return 0
+    except Exception as error:
+        logging.error("Micro.blog import failed (%s)", type(error).__name__)
         return 1
 
-    for book in books:
-        logging.debug(f"Processing book: {book['title']}")
-
-        date_raw = book.get('date', '')
-        if not date_raw:
-            logging.warning(f"Skipping book with empty date: {book.get('title', '?')}")
-            continue
-        try:
-            date_pattern = "%Y-%m-%dT%H:%M:%S%z"
-            datetime_object = datetime.datetime.strptime(date_raw, date_pattern)
-        except ValueError:
-            logging.warning(f"Skipping book with unparseable date '{date_raw}': {book.get('title', '?')}")
-            continue
-        date_str = datetime_object.strftime("%Y-%m-%d")
-        
-        content_filename = f"{date_str} {book['title']}"
-
-        post_directory = os.path.join(hugo_book_dir, slugify(content_filename))
-
-        data_filename = os.path.join(hugo_data_dir, f"{slugify(content_filename)}.yaml")
-        book_data = {}
-
-        # Get or load book data
-        if not os.path.isfile(data_filename):
-            logging.info(f"Fetching new book data for {book['title']}")
-            try:
-                book_data = get_goodreads_book(book["id"])
-                book_data.update(book)
-
-                with open(data_filename, "w", encoding="utf-8") as f:
-                    yaml.safe_dump(book_data, f, default_flow_style=False)
-            except Exception as e:
-                logging.error(f"Failed processing book data for {book['title']}: {e!s}")
-                continue
-        else:
-            logging.debug(f"Loading existing book data from {data_filename}")
-            try:
-                with open(data_filename, "r", encoding="utf-8") as stream:
-                    book_data = yaml.safe_load(stream)
-            except Exception as e:
-                logging.error(f"Failed loading book data from {data_filename}: {e!s}")
-                continue
-
-        os.makedirs(post_directory, exist_ok=True)
-
-        # Determine ASIN
-        asin = (
-            book_data.get("asin", "")
-            or book_data.get("kindle_asin", "")
-            or book_data.get("isbn", "")
-        )
-
-        # Generate blog post
-        post_filename = os.path.join(post_directory, "index.md")
-        if not os.path.isfile(post_filename):
-            logging.info(f"Creating new post for {book['title']}")
-
-            try:
-                author = book["authors"]["author"]["name"]
-                
-                if book_data:
-                    summary = get_book_summary(book_data)
-                    
-                    # Create post using frontmatter
-                    post = frontmatter.Post(
-                        content=summary.get("Description", ""),
-                        **create_post_metadata(book_data, book, summary, asin, author)
-                    )
-
-                    # Write the post to file
-                    write_frontmatter_file(post, post_filename)
-
-                    # Detect and link re-reads
-                    work_id = str(book_data.get("work", {}).get("id", "") or "")
-                    new_slug = os.path.basename(post_directory)
-                    if work_id:
-                        existing = find_existing_reads(hugo_book_dir, work_id)
-                        existing = [s for s in existing if s != new_slug]
-                        if existing:
-                            logging.info(f"Re-read detected for {book['title']}: linking to {existing}")
-                            link_related_reads(hugo_book_dir, new_slug, existing)
-
-            except Exception as e:
-                logging.error(f"Failed creating post for {book['title']}: {e!s}")
-                continue
-
-        # Download cover image
-        if asin:
-            image_filename = os.path.join(post_directory, f"{asin}.jpg")
-            if not os.path.isfile(image_filename):
-                logging.info(f"Downloading cover image for {book['title']}")
-                try:
-                    downloadAmazonImage(asin, book_data, "", image_filename)
-                except Exception as e:
-                    logging.error(f"Failed downloading image for {book['title']}: {e!s}")
-
-    logging.info("Main processing completed")
-    return 0
 
 if __name__ == "__main__":
     import sys

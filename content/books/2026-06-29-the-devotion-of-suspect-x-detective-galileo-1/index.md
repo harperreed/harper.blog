@@ -2,6 +2,8 @@
 asin: B0044781ZQ
 average_rating: '4.16'
 book_author: Keigo Higashino
+build:
+  list: never
 date: '2026-06-29T00:00:00-07:00'
 draft: false
 goodreads_link: https://www.goodreads.com/book/show/10419011-the-devotion-of-suspect-x
@@ -9,11 +11,8 @@ goodreads_work_id: '13558363'
 image:
 - B0044781ZQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0044781ZQ.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: null
-related_reads:
-- 2026-06-29-the-devotion-of-suspect-x-detective-galileo-3
 review_rating: '5'
 started_at: '2026-06-08T00:00:00-07:00'
 summary: In this intricately woven tale of crime and deduction, a single mother's

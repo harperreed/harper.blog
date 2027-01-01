@@ -9,7 +9,6 @@ goodreads_work_id: '19042585'
 image:
 - B0081BU42O.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0081BU42O.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: '518'
 review_rating: '5'

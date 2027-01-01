@@ -19,6 +19,7 @@ from goodreads import review
 from slugify import slugify
 
 from book_files import write_frontmatter_file
+from book_reads import BookReads, work_id
 from import_cache import JsonCache
 
 load_dotenv()
@@ -437,7 +438,8 @@ def create_post_metadata(book_data, book, summary, asin, author):
         "image": [asin + ".jpg"] if asin else [],
         "asin": asin,
         "yaml": slugify(book_data["title"]),
-        "book_author": author
+        "book_author": author,
+        "goodreads_work_id": work_id(book_data),
     }
 
 def main():
@@ -474,40 +476,22 @@ def main():
     skipped_count = 0
     failed_count = 0
     
-    # Track processed books to avoid duplicates
-    processed_ids = set()
-
+    reads = BookReads(hugo_book_dir, hugo_data_dir)
     for book in books:
-        book_id = book.get("id")
-        
-        # Skip duplicate books
-        if book_id in processed_ids:
-            logging.debug(f"Skipping duplicate book: {book['title']} (ID: {book_id})")
+        if not book.get("read_at"):
+            skipped_count += 1
             continue
-            
-        processed_ids.add(book_id)
-        
-        logging.info(f"Processing book: {book['title']} (ID: {book_id})")
+        logging.info(f"Processing book: {book['title']} (ID: {book['id']})")
         
         try:
-            # Parse date or use current date as fallback
-            if book.get('date'):
-                try:
-                    date_pattern = "%Y-%m-%dT%H:%M:%S%z"
-                    datetime_object = datetime.datetime.strptime(book['date'], date_pattern)
-                    date_str = datetime_object.strftime("%Y-%m-%d")
-                except ValueError:
-                    # Fallback if date format is unexpected
-                    logging.warning(f"Could not parse date: {book['date']}, using today's date")
-                    date_str = datetime.datetime.now().strftime("%Y-%m-%d")
-            else:
-                # If no date at all, use current date
-                date_str = datetime.datetime.now().strftime("%Y-%m-%d")
-            
-            content_filename = f"{date_str} {book['title']}"
-            post_directory = os.path.join(hugo_book_dir, slugify(content_filename))
-            data_filename = os.path.join(hugo_data_dir, f"{slugify(content_filename)}.yaml")
-            
+            date_str = datetime.datetime.fromisoformat(book["read_at"]).date().isoformat()
+            slug = reads.reconcile(book, slugify(f"{date_str} {book['title']}"))
+            if not slug:
+                skipped_count += 1
+                continue
+            post_directory = os.path.join(hugo_book_dir, slug)
+            data_filename = os.path.join(hugo_data_dir, f"{slug}.yaml")
+
             # Skip if already processed and not in retry mode
             if os.path.isfile(data_filename) and os.path.isfile(os.path.join(post_directory, "index.md")) and not args.retry:
                 logging.info(f"Skipping existing book: {book['title']}")
@@ -565,6 +549,7 @@ def main():
 
                     # Write the post to file
                     write_frontmatter_file(post, post_filename)
+                    reads.record(slug, post)
 
                 except Exception as e:
                     logging.error(f"Failed creating post for {book['title']}: {e!s}")
@@ -592,6 +577,7 @@ def main():
             failed_count += 1
             continue
 
+    reads.link()
     logging.info(f"Historical book backfill completed. Processed: {processed_count}, Skipped: {skipped_count}, Failed: {failed_count}")
     logging.info(f"Books data directory: {hugo_data_dir}")
     logging.info(f"Books content directory: {hugo_book_dir}")

@@ -7,6 +7,10 @@ Use the `harper.blog` team collection. This solo task has no board.
 ## Publishing checks
 
 - Run `make check` for Python tools, translations and color contrast.
+- Run `cd tools && uv run pytest tests/test_microblog_books.py` for `microblog_books.py`, `sync_goodreads.py` and `grab_read_books.py`.
+- Run `uv run --project tools tools/sync_goodreads.py backfill` for offline migration counts across `content/books` and `data/books`.
+- Run `cd tools && uv run pytest tests/test_book_files.py` for atomic writes in `book_files.py`.
+- Run `cd tools && uv run pytest tests/test_grab_read_books.py tests/test_backfill_goodreads_ids.py tests/test_import_cache.py` for both Goodreads importers, `book_reads.py`, `backfill_goodreads_ids.py` and `strip_is_reread.py`.
 - Run `cd tools && uv run pytest tests/test_import_cache.py` for `import_cache.py`, `grab_starred_links.py` and `grab_read_books_historical.py`.
 - After staging generated Markdown, run `uv run --project tools tools/check_generated.py` from the repository root.
   It checks the staged posts under `content/{books,links,music,notes}` before the four import workflows commit.

@@ -9,7 +9,6 @@ goodreads_work_id: '217233331'
 image:
 - B0D1P3DF58.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0D1P3DF58.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: '130'
 review_rating: '5'

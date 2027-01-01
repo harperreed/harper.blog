@@ -9,7 +9,6 @@ import yaml
 
 from backfill_goodreads_ids import (
     backfill_work_ids,
-    check_is_reread,
     detect_and_link_rereads,
     get_work_id_from_data_file,
 )
@@ -117,7 +116,12 @@ def test_detect_and_link_rereads(tmp_path):
     )
     (dir3 / "index.md").write_text(frontmatter.dumps(post3), encoding="utf-8")
 
-    linked = detect_and_link_rereads(content_dir=str(content_dir))
+    data_dir = tmp_path / "data/books"
+    data_dir.mkdir(parents=True)
+    for folder, post in ((dir1, post1), (dir2, post2)):
+        (data_dir / f"{folder.name}.yaml").write_text(yaml.safe_dump({"read_at": post["date"]}))
+
+    linked = detect_and_link_rereads(content_dir=str(content_dir), data_dir=str(data_dir))
 
     updated1 = frontmatter.load(str(dir1 / "index.md"))
     updated2 = frontmatter.load(str(dir2 / "index.md"))
@@ -155,51 +159,19 @@ def test_detect_and_link_rereads_no_duplicates(tmp_path):
     )
     (dir2 / "index.md").write_text(frontmatter.dumps(post2), encoding="utf-8")
 
-    linked = detect_and_link_rereads(content_dir=str(content_dir))
+    data_dir = tmp_path / "data/books"
+    data_dir.mkdir(parents=True)
+    for folder, post in ((dir1, post1), (dir2, post2)):
+        (data_dir / f"{folder.name}.yaml").write_text(yaml.safe_dump({"read_at": post["date"]}))
+
+    linked = detect_and_link_rereads(content_dir=str(content_dir), data_dir=str(data_dir))
 
     updated1 = frontmatter.load(str(dir1 / "index.md"))
     assert updated1["related_reads"] == ["2025-02-25-old-mans-war"]
     assert linked == 0
 
 
-def test_check_is_reread_true(tmp_path):
-    """Returns True when popular_shelves contains a shelf named re-read."""
-    data_file = tmp_path / "some-book.yaml"
-    data = {
-        "work": {"id": "50700"},
-        "popular_shelves": {
-            "shelf": [
-                {"@name": "to-read", "@count": "279892"},
-                {"@name": "re-read", "@count": "51"},
-            ]
-        },
-    }
-    with open(data_file, "w") as f:
-        yaml.safe_dump(data, f)
-
-    assert check_is_reread(str(data_file)) is True
-
-
-def test_check_is_reread_false(tmp_path):
-    """Returns False when popular_shelves does not contain a shelf named re-read."""
-    data_file = tmp_path / "some-book.yaml"
-    data = {
-        "work": {"id": "50700"},
-        "popular_shelves": {
-            "shelf": [
-                {"@name": "to-read", "@count": "279892"},
-                {"@name": "currently-reading", "@count": "10"},
-            ]
-        },
-    }
-    with open(data_file, "w") as f:
-        yaml.safe_dump(data, f)
-
-    assert check_is_reread(str(data_file)) is False
-
-
-def test_backfill_sets_is_reread(tmp_path):
-    """backfill_work_ids writes is_reread: true when the data file has re-read shelf."""
+def test_backfill_ignores_shelves(tmp_path):
     data_dir = tmp_path / "data" / "books"
     data_dir.mkdir(parents=True)
     data_file = data_dir / "2025-02-25-old-mans-war.yaml"
@@ -226,11 +198,10 @@ def test_backfill_sets_is_reread(tmp_path):
     )
 
     updated = frontmatter.load(str(content_dir / "index.md"))
-    assert updated.get("is_reread") is True
+    assert "is_reread" not in updated.metadata
 
 
-def test_backfill_sets_is_reread_even_when_work_id_exists(tmp_path):
-    """backfill_work_ids sets is_reread even when goodreads_work_id is already present."""
+def test_backfill_ignores_shelves_when_work_id_exists(tmp_path):
     data_dir = tmp_path / "data" / "books"
     data_dir.mkdir(parents=True)
     data_file = data_dir / "2025-02-25-old-mans-war.yaml"
@@ -261,5 +232,44 @@ def test_backfill_sets_is_reread_even_when_work_id_exists(tmp_path):
     )
 
     updated = frontmatter.load(str(content_dir / "index.md"))
-    assert updated.get("is_reread") is True
-    assert stats["updated"] == 1
+    assert "is_reread" not in updated.metadata
+    assert stats["skipped"] == 1
+
+
+def test_remove_same_day_and_date_added_links(tmp_path):
+    data = tmp_path / "data"
+    content = tmp_path / "content"
+    data.mkdir()
+    day = "2026-06-29T00:00:00-07:00"
+    for slug, date, finish in [
+        ("galileo-1", day, day),
+        ("galileo-3", day, day),
+        ("undated", "2008-01-13T16:34:16-08:00", ""),
+    ]:
+        post = frontmatter.Post("Preserve me.", date=date, goodreads_work_id="13558363",
+                                related_reads=["galileo-1" if slug != "galileo-1" else "galileo-3"])
+        (content / slug).mkdir(parents=True)
+        (content / slug / "index.md").write_text(frontmatter.dumps(post))
+        (data / f"{slug}.yaml").write_text(yaml.safe_dump({"read_at": finish}))
+
+    assert detect_and_link_rereads(str(content), str(data)) == 3
+    assert detect_and_link_rereads(str(content), str(data)) == 0
+    for path in content.glob("*/index.md"):
+        post = frontmatter.load(path)
+        assert "related_reads" not in post.metadata
+        assert post.content == "Preserve me."
+
+
+def test_strip_community_badge_preserves_the_post(tmp_path):
+    from strip_is_reread import strip_is_reread
+
+    bundle = tmp_path / "hyperion"
+    bundle.mkdir()
+    path = bundle / "index.md"
+    post = frontmatter.Post("Keep me.", title="Hyperion", is_reread=True, related_reads=["another"])
+    path.write_text(frontmatter.dumps(post))
+    assert strip_is_reread(str(tmp_path)) == 1
+    assert strip_is_reread(str(tmp_path)) == 0
+    updated = frontmatter.load(path)
+    assert updated.metadata == {"title": "Hyperion", "related_reads": ["another"]}
+    assert updated.content == "Keep me."

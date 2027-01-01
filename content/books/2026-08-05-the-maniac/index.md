@@ -9,7 +9,6 @@ goodreads_work_id: '101033256'
 image:
 - B0BRMK6615.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BRMK6615.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: '368'
 review_rating: '5'

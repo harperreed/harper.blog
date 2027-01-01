@@ -9,7 +9,6 @@ goodreads_work_id: '64823'
 image:
 - B009I7OBT2.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B009I7OBT2.01._SCLZZZZZZZ.jpg
-is_reread: true
 layout: book
 num_pages: '280'
 review_rating: '0'

@@ -6,6 +6,8 @@ import os
 
 import frontmatter
 
+from book_files import write_frontmatter_file
+
 
 def strip_is_reread(content_dir: str) -> int:
     """Remove is_reread from all book entry frontmatter. Returns count of files updated."""
@@ -14,8 +16,7 @@ def strip_is_reread(content_dir: str) -> int:
         post = frontmatter.load(index_file)
         if "is_reread" in post.metadata:
             del post.metadata["is_reread"]
-            with open(index_file, "wb") as f:
-                frontmatter.dump(post, f)
+            write_frontmatter_file(post, index_file)
             count += 1
     return count
 

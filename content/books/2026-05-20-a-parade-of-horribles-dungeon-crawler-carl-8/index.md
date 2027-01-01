@@ -9,7 +9,6 @@ goodreads_work_id: '240267578'
 image:
 - B0GJJDXG4L.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0GJJDXG4L.01._SCLZZZZZZZ.jpg
-is_reread: false
 layout: book
 num_pages: '784'
 review_rating: '5'
