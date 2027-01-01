@@ -9,7 +9,9 @@ goodreads_work_id: '3316026'
 image:
 - B005LVQZFM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B005LVQZFM.01._SCLZZZZZZZ.jpg
+isbn: '9781400030057'
 layout: book
+microblog_id: 220216
 num_pages: '150'
 review_rating: '0'
 started_at: ''

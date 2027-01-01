@@ -9,7 +9,9 @@ goodreads_work_id: '2455062'
 image:
 - B000OCXGVY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000OCXGVY.01._SCLZZZZZZZ.jpg
+isbn: '9780425198681'
 layout: book
+microblog_id: 220196
 num_pages: '367'
 review_rating: '0'
 started_at: ''

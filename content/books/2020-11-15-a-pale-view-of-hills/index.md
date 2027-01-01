@@ -9,7 +9,9 @@ goodreads_work_id: '1676317'
 image:
 - B008WOO7DM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B008WOO7DM.01._SCLZZZZZZZ.jpg
+isbn: '9780307829078'
 layout: book
+microblog_id: 220684
 num_pages: '196'
 review_rating: '5'
 started_at: '2020-11-13T00:00:00-08:00'

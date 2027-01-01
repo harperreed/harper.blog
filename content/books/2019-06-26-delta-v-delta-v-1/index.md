@@ -9,7 +9,9 @@ goodreads_work_id: '63641270'
 image:
 - B07FLX8V84.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07FLX8V84.01._SCLZZZZZZZ.jpg
+isbn: '9781524742423'
 layout: book
+microblog_id: 220549
 num_pages: '448'
 review_rating: '5'
 started_at: '2019-06-22T00:00:00-07:00'

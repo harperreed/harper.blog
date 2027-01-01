@@ -9,7 +9,9 @@ goodreads_work_id: '50329879'
 image:
 - B01IA6NW9Q.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01IA6NW9Q.01._SCLZZZZZZZ.jpg
+isbn: '9780374714024'
 layout: book
+microblog_id: 220622
 num_pages: '226'
 review_rating: '5'
 started_at: '2020-02-17T00:00:00-08:00'

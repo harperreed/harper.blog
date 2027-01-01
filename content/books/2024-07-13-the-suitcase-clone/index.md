@@ -9,7 +9,9 @@ goodreads_work_id: '96610461'
 image:
 - B0B3VKNF21.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0B3VKNF21.01._SCLZZZZZZZ.jpg
+isbn: '9780374716448'
 layout: book
+microblog_id: 220998
 num_pages: '78'
 review_rating: '4'
 started_at: ''

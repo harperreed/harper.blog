@@ -9,7 +9,9 @@ goodreads_work_id: '74904390'
 image:
 - B08652LH8P.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08652LH8P.01._SCLZZZZZZZ.jpg
+isbn: '9780691209845'
 layout: book
+microblog_id: 220687
 num_pages: null
 review_rating: '5'
 started_at: '2020-11-28T00:00:00-08:00'

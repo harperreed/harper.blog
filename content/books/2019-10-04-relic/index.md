@@ -9,7 +9,9 @@ goodreads_work_id: '58759972'
 image:
 - B077LVN64L.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B077LVN64L.01._SCLZZZZZZZ.jpg
+isbn: '9781101967645'
 layout: book
+microblog_id: 220579
 num_pages: null
 review_rating: '3'
 started_at: '2019-10-04T00:00:00-07:00'

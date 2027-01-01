@@ -9,7 +9,9 @@ goodreads_work_id: '6798109'
 image:
 - B004H1TQBW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004H1TQBW.01._SCLZZZZZZZ.jpg
+isbn: '9781429989817'
 layout: book
+microblog_id: 220515
 num_pages: '2448'
 review_rating: '5'
 started_at: '2019-02-13T00:00:00-08:00'

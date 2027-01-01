@@ -9,7 +9,9 @@ goodreads_work_id: '85364999'
 image:
 - B096FXSTF5.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B096FXSTF5.01._SCLZZZZZZZ.jpg
+isbn: '9781632063045'
 layout: book
+microblog_id: 221251
 num_pages: null
 review_rating: '5'
 started_at: '2026-01-24T00:00:00-08:00'

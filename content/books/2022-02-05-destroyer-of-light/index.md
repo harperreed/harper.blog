@@ -9,7 +9,9 @@ goodreads_work_id: '84253161'
 image:
 - B08QGJ2G5C.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08QGJ2G5C.01._SCLZZZZZZZ.jpg
+isbn: '9781250268648'
 layout: book
+microblog_id: 220798
 num_pages: '304'
 review_rating: '5'
 started_at: '2022-01-31T00:00:00-08:00'

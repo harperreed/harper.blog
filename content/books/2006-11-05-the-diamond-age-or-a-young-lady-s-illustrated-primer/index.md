@@ -9,7 +9,9 @@ goodreads_work_id: '2181158'
 image:
 - B000FBJCKI.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000FBJCKI.01._SCLZZZZZZZ.jpg
+isbn: '9780553380965'
 layout: book
+microblog_id: 220217
 num_pages: '499'
 review_rating: '5'
 started_at: ''

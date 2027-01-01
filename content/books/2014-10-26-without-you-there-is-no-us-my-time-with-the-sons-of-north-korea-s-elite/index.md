@@ -9,7 +9,9 @@ goodreads_work_id: '40000267'
 image:
 - B00JTC9QBO.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00JTC9QBO.01._SCLZZZZZZZ.jpg
+isbn: '9780307720658'
 layout: book
+microblog_id: 220300
 num_pages: '291'
 review_rating: '4'
 started_at: ''

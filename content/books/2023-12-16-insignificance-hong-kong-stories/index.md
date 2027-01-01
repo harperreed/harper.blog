@@ -9,7 +9,9 @@ goodreads_work_id: '62142252'
 image:
 - B079L6GY4L.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B079L6GY4L.01._SCLZZZZZZZ.jpg
+isbn: '9789887794837'
 layout: book
+microblog_id: 220956
 num_pages: null
 review_rating: '5'
 started_at: ''

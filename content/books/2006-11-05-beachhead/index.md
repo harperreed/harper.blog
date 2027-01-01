@@ -9,7 +9,9 @@ goodreads_work_id: '883317'
 image:
 - B00EEBKPME.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00EEBKPME.01._SCLZZZZZZZ.jpg
+isbn: '9780575112056'
 layout: book
+microblog_id: 220138
 num_pages: null
 review_rating: '0'
 started_at: ''

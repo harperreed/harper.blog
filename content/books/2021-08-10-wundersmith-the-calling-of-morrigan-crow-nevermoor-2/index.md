@@ -9,7 +9,9 @@ goodreads_work_id: '57912592'
 image:
 - B07BDJYMC9.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07BDJYMC9.01._SCLZZZZZZZ.jpg
+isbn: '9780316508933'
 layout: book
+microblog_id: 220767
 num_pages: '545'
 review_rating: '5'
 started_at: '2021-08-09T00:00:00-07:00'

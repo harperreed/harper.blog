@@ -9,7 +9,9 @@ goodreads_work_id: '2393951'
 image:
 - B000FA5SCK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000FA5SCK.01._SCLZZZZZZZ.jpg
+isbn: '9780765340054'
 layout: book
+microblog_id: 220206
 num_pages: null
 review_rating: '0'
 started_at: ''

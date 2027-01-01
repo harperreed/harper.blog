@@ -9,7 +9,9 @@ goodreads_work_id: '45491127'
 image:
 - B00Y7RWXHU.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00Y7RWXHU.01._SCLZZZZZZZ.jpg
+isbn: '9780765384461'
 layout: book
+microblog_id: 220443
 num_pages: '96'
 review_rating: '5'
 started_at: ''

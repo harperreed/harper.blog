@@ -9,7 +9,9 @@ goodreads_work_id: '55511473'
 image:
 - B0768ZN6XP.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0768ZN6XP.01._SCLZZZZZZZ.jpg
+isbn: '9780451489227'
 layout: book
+microblog_id: 220477
 num_pages: '444'
 review_rating: '5'
 started_at: '2018-09-04T00:00:00-07:00'

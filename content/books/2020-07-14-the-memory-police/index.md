@@ -9,7 +9,9 @@ goodreads_work_id: '7310932'
 image:
 - B077RG9JFX.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B077RG9JFX.01._SCLZZZZZZZ.jpg
+isbn: '9781101870617'
 layout: book
+microblog_id: 220654
 num_pages: '226'
 review_rating: '5'
 started_at: '2020-07-07T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '3173608'
 image:
 - B000QCSA0O.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000QCSA0O.01._SCLZZZZZZZ.jpg
+isbn: '9781416539674'
 layout: book
+microblog_id: 220616
 num_pages: '225'
 review_rating: '5'
 started_at: '2020-01-23T00:00:00-08:00'

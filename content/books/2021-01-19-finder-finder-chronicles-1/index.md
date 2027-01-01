@@ -9,7 +9,9 @@ goodreads_work_id: '63522653'
 image:
 - B07FC7KWLB.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07FC7KWLB.01._SCLZZZZZZZ.jpg
+isbn: '9780756415112'
 layout: book
+microblog_id: 220704
 num_pages: '400'
 review_rating: '5'
 started_at: '2021-01-04T00:00:00-08:00'

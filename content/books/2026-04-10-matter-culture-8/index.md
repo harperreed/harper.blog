@@ -9,7 +9,9 @@ goodreads_work_id: '871329'
 image:
 - B000VMHI98.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000VMHI98.01._SCLZZZZZZZ.jpg
+isbn: '9780316040723'
 layout: book
+microblog_id: 38542647
 num_pages: '620'
 review_rating: '5'
 started_at: '2026-04-01T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '864749'
 image:
 - B003WUYRAY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B003WUYRAY.01._SCLZZZZZZZ.jpg
+isbn: '9780449911938'
 layout: book
+microblog_id: 220200
 num_pages: '440'
 review_rating: '0'
 started_at: ''

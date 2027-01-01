@@ -9,7 +9,9 @@ goodreads_work_id: '91902199'
 image:
 - B099PDD84R.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B099PDD84R.01._SCLZZZZZZZ.jpg
+isbn: '9780593300244'
 layout: book
+microblog_id: 220818
 num_pages: '128'
 review_rating: '5'
 started_at: '2022-04-24T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '2753173'
 image:
 - B004AP9W4Q.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004AP9W4Q.01._SCLZZZZZZZ.jpg
+isbn: '9780679753797'
 layout: book
+microblog_id: 220149
 num_pages: '393'
 review_rating: '0'
 started_at: ''

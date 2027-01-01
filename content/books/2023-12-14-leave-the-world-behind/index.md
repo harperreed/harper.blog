@@ -9,7 +9,9 @@ goodreads_work_id: '75306723'
 image:
 - B083JKGK15.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B083JKGK15.01._SCLZZZZZZZ.jpg
+isbn: '9780062667656'
 layout: book
+microblog_id: 220955
 num_pages: '256'
 review_rating: '5'
 started_at: ''

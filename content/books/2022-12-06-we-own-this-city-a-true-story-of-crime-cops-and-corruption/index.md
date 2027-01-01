@@ -9,7 +9,9 @@ goodreads_work_id: '84649863'
 image:
 - B08BKSW6R8.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08BKSW6R8.01._SCLZZZZZZZ.jpg
+isbn: '9780593133675'
 layout: book
+microblog_id: 220879
 num_pages: '352'
 review_rating: '5'
 started_at: '2022-12-04T00:00:00-08:00'

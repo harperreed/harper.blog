@@ -9,7 +9,9 @@ goodreads_work_id: '14202643'
 image:
 - B004IK8Q2M.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004IK8Q2M.01._SCLZZZZZZZ.jpg
+isbn: '9780307588708'
 layout: book
+microblog_id: 220379
 num_pages: '432'
 review_rating: '4'
 started_at: ''

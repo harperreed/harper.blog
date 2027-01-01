@@ -9,7 +9,9 @@ goodreads_work_id: '60943229'
 image:
 - B07J6HWLPR.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07J6HWLPR.01._SCLZZZZZZZ.jpg
+isbn: '9781250313195'
 layout: book
+microblog_id: 220575
 num_pages: '448'
 review_rating: '5'
 started_at: '2019-09-14T00:00:00-07:00'

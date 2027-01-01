@@ -9,7 +9,9 @@ goodreads_work_id: '99070965'
 image:
 - B0BL24DFMW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BL24DFMW.01._SCLZZZZZZZ.jpg
+isbn: '9798359296069'
 layout: book
+microblog_id: 38542651
 num_pages: '101'
 review_rating: '5'
 started_at: ''

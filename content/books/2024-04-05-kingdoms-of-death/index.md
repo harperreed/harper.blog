@@ -9,7 +9,9 @@ goodreads_work_id: '89939526'
 image:
 - B096WYRG91.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B096WYRG91.01._SCLZZZZZZZ.jpg
+isbn: '9780756413118'
 layout: book
+microblog_id: 220974
 num_pages: '912'
 review_rating: '5'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '230565964'
 image:
 - B0FQ5265R5.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0FQ5265R5.01._SCLZZZZZZZ.jpg
+isbn: '9780316607100'
 layout: book
+microblog_id: 38540577
 num_pages: null
 review_rating: '5'
 started_at: '2026-04-30T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '1527439'
 image:
 - B005LVR6NC.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B005LVR6NC.01._SCLZZZZZZZ.jpg
+isbn: '9780575076815'
 layout: book
+microblog_id: 220127
 num_pages: '324'
 review_rating: '0'
 started_at: ''

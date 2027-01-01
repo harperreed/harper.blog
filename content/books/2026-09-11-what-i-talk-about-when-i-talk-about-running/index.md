@@ -9,7 +9,9 @@ goodreads_work_id: '2475030'
 image:
 - B0015DWJ8W.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0015DWJ8W.01._SCLZZZZZZZ.jpg
+isbn: '9780307269478'
 layout: book
+microblog_id: 38540626
 num_pages: '194'
 review_rating: '5'
 started_at: '2026-09-01T00:00:00-07:00'

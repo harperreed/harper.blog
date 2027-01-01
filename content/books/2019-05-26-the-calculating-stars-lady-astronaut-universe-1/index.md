@@ -9,7 +9,9 @@ goodreads_work_id: '53735352'
 image:
 - B0756JH5R1.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0756JH5R1.01._SCLZZZZZZZ.jpg
+isbn: '9781466861244'
 layout: book
+microblog_id: 220543
 num_pages: '432'
 review_rating: '5'
 started_at: '2019-04-21T00:00:00-07:00'

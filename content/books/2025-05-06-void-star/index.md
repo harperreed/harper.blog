@@ -9,7 +9,9 @@ goodreads_work_id: '50329713'
 image:
 - B01LZUDPGV.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01LZUDPGV.01._SCLZZZZZZZ.jpg
+isbn: '9780374709822'
 layout: book
+microblog_id: 221214
 num_pages: '400'
 review_rating: '5'
 started_at: '2025-04-23T00:00:00-07:00'

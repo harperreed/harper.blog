@@ -9,7 +9,9 @@ goodreads_work_id: '52064070'
 image:
 - B01HZFB0CY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01HZFB0CY.01._SCLZZZZZZZ.jpg
+isbn: '9781580056458'
 layout: book
+microblog_id: 220967
 num_pages: null
 review_rating: '5'
 started_at: ''

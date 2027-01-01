@@ -9,7 +9,9 @@ goodreads_work_id: '44518639'
 image:
 - B00TCI0P24.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00TCI0P24.01._SCLZZZZZZZ.jpg
+isbn: '9780385352550'
 layout: book
+microblog_id: 220440
 num_pages: '416'
 review_rating: '5'
 started_at: '2018-01-23T00:00:00-08:00'

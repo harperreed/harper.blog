@@ -9,7 +9,9 @@ goodreads_work_id: '98667857'
 image:
 - B0BH4JGLMC.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BH4JGLMC.01._SCLZZZZZZZ.jpg
+isbn: '9780316290241'
 layout: book
+microblog_id: 220923
 num_pages: '432'
 review_rating: '5'
 started_at: '2023-06-24T00:00:00-07:00'

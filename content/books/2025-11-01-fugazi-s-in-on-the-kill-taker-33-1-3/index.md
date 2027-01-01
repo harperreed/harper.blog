@@ -9,7 +9,9 @@ goodreads_work_id: '56310572'
 image:
 - B09KS78DS6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09KS78DS6.01._SCLZZZZZZZ.jpg
+isbn: '9781501321412'
 layout: book
+microblog_id: 221235
 num_pages: null
 review_rating: '0'
 started_at: '2025-10-30T00:00:00-07:00'

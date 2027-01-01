@@ -9,7 +9,9 @@ goodreads_work_id: '567995'
 image:
 - B00HNCN3V6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00HNCN3V6.01._SCLZZZZZZZ.jpg
+isbn: '9780899683065'
 layout: book
+microblog_id: 220256
 num_pages: null
 review_rating: '0'
 started_at: ''

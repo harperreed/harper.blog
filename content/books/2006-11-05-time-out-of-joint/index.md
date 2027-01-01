@@ -9,7 +9,9 @@ goodreads_work_id: '87770'
 image:
 - B006R8PLE4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B006R8PLE4.01._SCLZZZZZZZ.jpg
+isbn: '9780375719271'
 layout: book
+microblog_id: 220251
 num_pages: '255'
 review_rating: '0'
 started_at: ''

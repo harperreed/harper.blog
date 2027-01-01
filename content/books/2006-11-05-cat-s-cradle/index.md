@@ -9,7 +9,9 @@ goodreads_work_id: '1621115'
 image:
 - B000SEH13C.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000SEH13C.01._SCLZZZZZZZ.jpg
+isbn: '9780385333481'
 layout: book
+microblog_id: 220144
 num_pages: '287'
 review_rating: '0'
 started_at: ''

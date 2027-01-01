@@ -9,7 +9,9 @@ goodreads_work_id: '96545712'
 image:
 - B0B38STG6T.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0B38STG6T.01._SCLZZZZZZZ.jpg
+isbn: '9780316504560'
 layout: book
+microblog_id: 220964
 num_pages: '496'
 review_rating: '5'
 started_at: ''

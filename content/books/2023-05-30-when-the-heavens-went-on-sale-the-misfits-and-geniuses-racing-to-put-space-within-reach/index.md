@@ -9,7 +9,9 @@ goodreads_work_id: '97810426'
 image:
 - B0B9SLZX9M.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0B9SLZX9M.01._SCLZZZZZZZ.jpg
+isbn: '9780062998903'
 layout: book
+microblog_id: 220916
 num_pages: null
 review_rating: '5'
 started_at: '2023-05-21T00:00:00-07:00'

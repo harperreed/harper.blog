@@ -9,7 +9,9 @@ goodreads_work_id: '230497654'
 image:
 - 1250391245.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/1250391245.01._SCLZZZZZZZ.jpg
+isbn: '9781250391247'
 layout: book
+microblog_id: 221208
 num_pages: null
 review_rating: '5'
 started_at: '2025-03-21T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '486298'
 image:
 - B005LVQZYI.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B005LVQZYI.01._SCLZZZZZZZ.jpg
+isbn: '9781400030101'
 layout: book
+microblog_id: 220159
 num_pages: null
 review_rating: '0'
 started_at: ''

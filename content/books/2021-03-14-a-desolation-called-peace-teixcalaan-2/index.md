@@ -9,7 +9,9 @@ goodreads_work_id: '61309907'
 image:
 - B07QPJHNSM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07QPJHNSM.01._SCLZZZZZZZ.jpg
+isbn: '9781250186485'
 layout: book
+microblog_id: 220716
 num_pages: '496'
 review_rating: '5'
 started_at: '2021-03-07T00:00:00-08:00'

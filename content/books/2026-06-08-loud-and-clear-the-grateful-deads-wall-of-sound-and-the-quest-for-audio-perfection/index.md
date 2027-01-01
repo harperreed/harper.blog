@@ -9,7 +9,9 @@ goodreads_work_id: '223888216'
 image:
 - B0CW1GS6G2.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CW1GS6G2.01._SCLZZZZZZZ.jpg
+isbn: '9781250319685'
 layout: book
+microblog_id: 38540583
 num_pages: null
 review_rating: '5'
 started_at: '2026-05-15T00:00:00-07:00'

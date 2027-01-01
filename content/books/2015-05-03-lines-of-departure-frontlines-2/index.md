@@ -9,7 +9,9 @@ goodreads_work_id: '26144200'
 image:
 - B00ELN0KB6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00ELN0KB6.01._SCLZZZZZZZ.jpg
+isbn: '9781477867402'
 layout: book
+microblog_id: 220339
 num_pages: null
 review_rating: '5'
 started_at: '2015-04-12T00:00:00-07:00'

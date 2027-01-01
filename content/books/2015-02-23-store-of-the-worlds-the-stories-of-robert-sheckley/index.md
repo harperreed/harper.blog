@@ -9,7 +9,9 @@ goodreads_work_id: '17439363'
 image:
 - B005FG0ZEK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B005FG0ZEK.01._SCLZZZZZZZ.jpg
+isbn: '9781590175088'
 layout: book
+microblog_id: 220327
 num_pages: null
 review_rating: '5'
 started_at: ''

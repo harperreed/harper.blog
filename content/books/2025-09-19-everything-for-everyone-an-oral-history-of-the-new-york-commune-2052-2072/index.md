@@ -9,7 +9,9 @@ goodreads_work_id: '94497194'
 image:
 - B09TXZDDSB.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09TXZDDSB.01._SCLZZZZZZZ.jpg
+isbn: '9781942173663'
 layout: book
+microblog_id: 221232
 num_pages: null
 review_rating: '5'
 started_at: '2025-09-08T00:00:00-07:00'

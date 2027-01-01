@@ -9,7 +9,9 @@ goodreads_work_id: '73055747'
 image:
 - B07RRLCKWX.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07RRLCKWX.01._SCLZZZZZZZ.jpg
+isbn: '9781984802552'
 layout: book
+microblog_id: 220745
 num_pages: null
 review_rating: '5'
 started_at: '2021-05-27T00:00:00-07:00'

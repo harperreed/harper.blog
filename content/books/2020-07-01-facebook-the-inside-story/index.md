@@ -9,7 +9,9 @@ goodreads_work_id: '72310176'
 image:
 - B07V8CL7RH.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07V8CL7RH.01._SCLZZZZZZZ.jpg
+isbn: '9780735213166'
 layout: book
+microblog_id: 220647
 num_pages: '592'
 review_rating: '5'
 started_at: ''

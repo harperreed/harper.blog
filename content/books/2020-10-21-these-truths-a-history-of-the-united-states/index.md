@@ -9,7 +9,9 @@ goodreads_work_id: '59883979'
 image:
 - B07BLKWBYT.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07BLKWBYT.01._SCLZZZZZZZ.jpg
+isbn: '9780393635256'
 layout: book
+microblog_id: 220676
 num_pages: null
 review_rating: '5'
 started_at: '2020-09-18T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '86587890'
 image:
 - B08KC4HN9F.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08KC4HN9F.01._SCLZZZZZZZ.jpg
+isbn: '9781937197322'
 layout: book
+microblog_id: 220744
 num_pages: '270'
 review_rating: '5'
 started_at: '2021-05-31T00:00:00-07:00'

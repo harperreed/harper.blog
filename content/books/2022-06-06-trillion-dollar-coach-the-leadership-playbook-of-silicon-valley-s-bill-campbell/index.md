@@ -9,7 +9,9 @@ goodreads_work_id: '65707665'
 image:
 - B076ZHG3H3.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B076ZHG3H3.01._SCLZZZZZZZ.jpg
+isbn: '9780062839251'
 layout: book
+microblog_id: 220826
 num_pages: null
 review_rating: '5'
 started_at: '2022-06-06T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '91580340'
 image:
 - B09XL83PCQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09XL83PCQ.01._SCLZZZZZZZ.jpg
+isbn: '9781250834997'
 layout: book
+microblog_id: 221007
 num_pages: null
 review_rating: '5'
 started_at: '2024-08-17T00:00:00-07:00'

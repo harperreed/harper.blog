@@ -9,7 +9,9 @@ goodreads_work_id: '372756'
 image:
 - B003SNKBXW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B003SNKBXW.01._SCLZZZZZZZ.jpg
+isbn: '9780547538181'
 layout: book
+microblog_id: 220318
 num_pages: '371'
 review_rating: '5'
 started_at: ''

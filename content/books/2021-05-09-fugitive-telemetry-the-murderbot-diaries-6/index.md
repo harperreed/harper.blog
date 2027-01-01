@@ -9,7 +9,9 @@ goodreads_work_id: '80438420'
 image:
 - B088H926KF.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B088H926KF.01._SCLZZZZZZZ.jpg
+isbn: '9781250765383'
 layout: book
+microblog_id: 220731
 num_pages: '172'
 review_rating: '5'
 started_at: '2021-05-09T00:00:00-07:00'

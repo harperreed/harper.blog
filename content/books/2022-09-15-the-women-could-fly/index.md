@@ -9,7 +9,9 @@ goodreads_work_id: '96301065'
 image:
 - B09L8C8Q1W.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09L8C8Q1W.01._SCLZZZZZZZ.jpg
+isbn: '9780063117020'
 layout: book
+microblog_id: 220855
 num_pages: '288'
 review_rating: '5'
 started_at: '2022-09-15T00:00:00-07:00'

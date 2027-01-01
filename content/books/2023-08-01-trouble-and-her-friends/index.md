@@ -9,7 +9,9 @@ goodreads_work_id: '2149473'
 image:
 - B00MZIU2IA.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00MZIU2IA.01._SCLZZZZZZZ.jpg
+isbn: '9781590215616'
 layout: book
+microblog_id: 220931
 num_pages: null
 review_rating: '4'
 started_at: '2023-08-01T00:00:00-07:00'

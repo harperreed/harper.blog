@@ -9,7 +9,9 @@ goodreads_work_id: '74693588'
 image:
 - B082RS7N3X.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B082RS7N3X.01._SCLZZZZZZZ.jpg
+isbn: '9781250757524'
 layout: book
+microblog_id: 220755
 num_pages: '384'
 review_rating: '3'
 started_at: '2021-06-20T00:00:00-07:00'

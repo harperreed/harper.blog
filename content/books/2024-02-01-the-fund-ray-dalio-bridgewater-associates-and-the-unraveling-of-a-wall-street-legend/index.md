@@ -9,7 +9,9 @@ goodreads_work_id: '103136985'
 image:
 - B0BST4LN26.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BST4LN26.01._SCLZZZZZZZ.jpg
+isbn: '9781250276940'
 layout: book
+microblog_id: 220963
 num_pages: null
 review_rating: '5'
 started_at: ''

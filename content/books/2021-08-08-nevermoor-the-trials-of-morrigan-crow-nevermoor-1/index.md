@@ -9,7 +9,9 @@ goodreads_work_id: '55271407'
 image:
 - B01N9ZT92Q.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01N9ZT92Q.01._SCLZZZZZZZ.jpg
+isbn: '9780316508865'
 layout: book
+microblog_id: 220766
 num_pages: '513'
 review_rating: '5'
 started_at: '2021-08-07T00:00:00-07:00'

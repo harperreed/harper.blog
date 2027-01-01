@@ -9,7 +9,9 @@ goodreads_work_id: '61767255'
 image:
 - B08BT45SWF.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08BT45SWF.01._SCLZZZZZZZ.jpg
+isbn: '9781906897734'
 layout: book
+microblog_id: 220802
 num_pages: null
 review_rating: '5'
 started_at: '2022-02-18T00:00:00-08:00'

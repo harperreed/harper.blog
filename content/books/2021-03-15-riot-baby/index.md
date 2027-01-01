@@ -9,7 +9,9 @@ goodreads_work_id: '68038597'
 image:
 - B07QDHR8SG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07QDHR8SG.01._SCLZZZZZZZ.jpg
+isbn: '9781250214768'
 layout: book
+microblog_id: 220717
 num_pages: '167'
 review_rating: '5'
 started_at: '2021-03-15T00:00:00-07:00'

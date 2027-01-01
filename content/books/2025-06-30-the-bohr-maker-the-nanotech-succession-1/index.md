@@ -9,7 +9,9 @@ goodreads_work_id: '1175812'
 image:
 - B004AYCU2S.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004AYCU2S.01._SCLZZZZZZZ.jpg
+isbn: '9780983110019'
 layout: book
+microblog_id: 221225
 num_pages: null
 review_rating: '5'
 started_at: '2025-06-28T00:00:00-07:00'

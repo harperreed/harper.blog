@@ -9,7 +9,9 @@ goodreads_work_id: '108671'
 image:
 - B0026OR2UO.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0026OR2UO.01._SCLZZZZZZZ.jpg
+isbn: '9780596102357'
 layout: book
+microblog_id: 220142
 num_pages: null
 review_rating: '0'
 started_at: ''

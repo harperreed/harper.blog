@@ -9,7 +9,9 @@ goodreads_work_id: '71110148'
 image:
 - B07SJWJ7VB.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07SJWJ7VB.01._SCLZZZZZZZ.jpg
+isbn: '9781607015338'
 layout: book
+microblog_id: 220587
 num_pages: null
 review_rating: '5'
 started_at: '2019-10-28T00:00:00-07:00'

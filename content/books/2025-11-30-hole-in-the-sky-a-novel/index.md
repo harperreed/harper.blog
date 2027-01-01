@@ -9,7 +9,9 @@ goodreads_work_id: '230425272'
 image:
 - B0DSGQ1FS9.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DSGQ1FS9.01._SCLZZZZZZZ.jpg
+isbn: '9780385551120'
 layout: book
+microblog_id: 221243
 num_pages: null
 review_rating: '4'
 started_at: '2025-11-16T00:00:00-08:00'

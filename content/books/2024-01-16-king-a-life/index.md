@@ -9,7 +9,9 @@ goodreads_work_id: '96610903'
 image:
 - B0BBD5GXTF.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BBD5GXTF.01._SCLZZZZZZZ.jpg
+isbn: '9780374719678'
 layout: book
+microblog_id: 220959
 num_pages: null
 review_rating: '5'
 started_at: ''

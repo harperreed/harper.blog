@@ -9,7 +9,9 @@ goodreads_work_id: '230831751'
 image:
 - B0DXQGBM4Z.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DXQGBM4Z.01._SCLZZZZZZZ.jpg
+isbn: '9781324106241'
 layout: book
+microblog_id: 221236
 num_pages: null
 review_rating: '0'
 started_at: '2025-10-13T00:00:00-07:00'

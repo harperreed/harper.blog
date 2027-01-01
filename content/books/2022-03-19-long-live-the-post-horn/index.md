@@ -9,7 +9,9 @@ goodreads_work_id: '22028540'
 image:
 - B083RZ7YGF.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B083RZ7YGF.01._SCLZZZZZZZ.jpg
+isbn: '9781788733151'
 layout: book
+microblog_id: 220804
 num_pages: '208'
 review_rating: '5'
 started_at: '2022-03-16T00:00:00-07:00'

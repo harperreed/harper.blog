@@ -9,7 +9,9 @@ goodreads_work_id: '42028608'
 image:
 - B00L3U9OCG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00L3U9OCG.01._SCLZZZZZZZ.jpg
+isbn: '9780990479802'
 layout: book
+microblog_id: 220384
 num_pages: '250'
 review_rating: '5'
 started_at: ''

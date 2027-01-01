@@ -9,7 +9,9 @@ goodreads_work_id: '81650761'
 image:
 - B088Q9CQZ4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B088Q9CQZ4.01._SCLZZZZZZZ.jpg
+isbn: '9781250769817'
 layout: book
+microblog_id: 220797
 num_pages: '178'
 review_rating: '5'
 started_at: '2022-01-29T00:00:00-08:00'

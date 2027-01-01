@@ -9,7 +9,9 @@ goodreads_work_id: '74036280'
 image:
 - B07ZN3Q2WM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07ZN3Q2WM.01._SCLZZZZZZZ.jpg
+isbn: '9781607015376'
 layout: book
+microblog_id: 220590
 num_pages: null
 review_rating: '5'
 started_at: '2019-11-05T00:00:00-08:00'

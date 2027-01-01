@@ -9,7 +9,9 @@ goodreads_work_id: '24017449'
 image:
 - 0385347553.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/0385347553.01._SCLZZZZZZZ.jpg
+isbn: '9780385347556'
 layout: book
+microblog_id: 38540573
 num_pages: '368'
 review_rating: '5'
 started_at: ''

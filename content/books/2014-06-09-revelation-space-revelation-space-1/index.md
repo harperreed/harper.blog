@@ -9,7 +9,9 @@ goodreads_work_id: '219037'
 image:
 - B0819W19WD.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0819W19WD.01._SCLZZZZZZZ.jpg
+isbn: '9781440673795'
 layout: book
+microblog_id: 220279
 num_pages: '596'
 review_rating: '5'
 started_at: ''

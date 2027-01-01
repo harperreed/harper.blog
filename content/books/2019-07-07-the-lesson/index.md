@@ -9,7 +9,9 @@ goodreads_work_id: '64725061'
 image:
 - B0BVTGWC8N.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BVTGWC8N.01._SCLZZZZZZZ.jpg
+isbn: '9781538584668'
 layout: book
+microblog_id: 220555
 num_pages: '290'
 review_rating: '5'
 started_at: ''

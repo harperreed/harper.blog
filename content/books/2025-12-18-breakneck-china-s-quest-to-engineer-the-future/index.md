@@ -9,7 +9,9 @@ goodreads_work_id: '230831724'
 image:
 - B0D6FP3W7Y.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0D6FP3W7Y.01._SCLZZZZZZZ.jpg
+isbn: '9781324106043'
 layout: book
+microblog_id: 221244
 num_pages: null
 review_rating: '5'
 started_at: '2025-11-30T00:00:00-08:00'

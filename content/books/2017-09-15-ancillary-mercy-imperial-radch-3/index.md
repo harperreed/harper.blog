@@ -9,7 +9,9 @@ goodreads_work_id: '43134689'
 image:
 - B00TOT9LEY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00TOT9LEY.01._SCLZZZZZZZ.jpg
+isbn: '9780316246682'
 layout: book
+microblog_id: 220419
 num_pages: '333'
 review_rating: '5'
 started_at: '2017-09-13T00:00:00-07:00'

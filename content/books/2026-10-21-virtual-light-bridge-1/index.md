@@ -9,7 +9,9 @@ goodreads_work_id: '953941'
 image:
 - B009Y4I3J8.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B009Y4I3J8.01._SCLZZZZZZZ.jpg
+isbn: '9780307831187'
 layout: book
+microblog_id: 38540635
 num_pages: null
 review_rating: '5'
 started_at: '2026-10-11T00:00:00-07:00'

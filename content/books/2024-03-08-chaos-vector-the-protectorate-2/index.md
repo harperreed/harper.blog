@@ -9,7 +9,9 @@ goodreads_work_id: '74523693'
 image:
 - B0827TG2C4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0827TG2C4.01._SCLZZZZZZZ.jpg
+isbn: '9780316419642'
 layout: book
+microblog_id: 220970
 num_pages: '544'
 review_rating: '5'
 started_at: ''

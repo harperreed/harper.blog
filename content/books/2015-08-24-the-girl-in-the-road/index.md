@@ -9,7 +9,9 @@ goodreads_work_id: '25782502'
 image:
 - B00GVZZL7A.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00GVZZL7A.01._SCLZZZZZZZ.jpg
+isbn: '9780804138857'
 layout: book
+microblog_id: 220360
 num_pages: null
 review_rating: '5'
 started_at: '2015-08-12T00:00:00-07:00'

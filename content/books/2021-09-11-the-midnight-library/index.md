@@ -9,7 +9,9 @@ goodreads_work_id: '74043794'
 image:
 - B085BVSXS9.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B085BVSXS9.01._SCLZZZZZZZ.jpg
+isbn: '9780525559481'
 layout: book
+microblog_id: 220771
 num_pages: '289'
 review_rating: '5'
 started_at: '2021-09-10T00:00:00-07:00'

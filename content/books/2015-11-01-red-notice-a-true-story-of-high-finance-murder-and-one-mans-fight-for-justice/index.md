@@ -9,7 +9,9 @@ goodreads_work_id: '42099492'
 image:
 - B00LD1ORX6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00LD1ORX6.01._SCLZZZZZZZ.jpg
+isbn: '9781476755755'
 layout: book
+microblog_id: 220366
 num_pages: '416'
 review_rating: '0'
 started_at: ''

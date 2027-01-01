@@ -9,7 +9,9 @@ goodreads_work_id: '21571970'
 image:
 - B00AP2VQEM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00AP2VQEM.01._SCLZZZZZZZ.jpg
+isbn: '9780385536981'
 layout: book
+microblog_id: 220416
 num_pages: '546'
 review_rating: '5'
 started_at: '2017-08-11T00:00:00-07:00'

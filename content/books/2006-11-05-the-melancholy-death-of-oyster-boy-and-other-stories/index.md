@@ -9,7 +9,9 @@ goodreads_work_id: '466'
 image:
 - B0CKBMBMNP.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CKBMBMNP.01._SCLZZZZZZZ.jpg
+isbn: '9780688156817'
 layout: book
+microblog_id: 220228
 num_pages: '115'
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '12660'
 image:
 - B001TKD4ZS.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B001TKD4ZS.01._SCLZZZZZZZ.jpg
+isbn: '9780060926960'
 layout: book
+microblog_id: 220245
 num_pages: '225'
 review_rating: '0'
 started_at: ''

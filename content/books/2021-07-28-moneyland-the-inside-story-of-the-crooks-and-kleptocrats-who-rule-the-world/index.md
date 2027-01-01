@@ -9,7 +9,9 @@ goodreads_work_id: '61894128'
 image:
 - B07J4XTXBD.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07J4XTXBD.01._SCLZZZZZZZ.jpg
+isbn: '9781250208712'
 layout: book
+microblog_id: 220762
 num_pages: null
 review_rating: '4'
 started_at: '2021-07-19T00:00:00-07:00'

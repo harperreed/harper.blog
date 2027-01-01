@@ -9,7 +9,9 @@ goodreads_work_id: '3024029'
 image:
 - B0819V9WPD.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0819V9WPD.01._SCLZZZZZZZ.jpg
+isbn: '9781440622816'
 layout: book
+microblog_id: 220281
 num_pages: null
 review_rating: '5'
 started_at: ''

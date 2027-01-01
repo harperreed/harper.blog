@@ -9,7 +9,9 @@ goodreads_work_id: '73056556'
 image:
 - B07X17Q6PC.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07X17Q6PC.01._SCLZZZZZZZ.jpg
+isbn: '9781466875142'
 layout: book
+microblog_id: 220670
 num_pages: null
 review_rating: '5'
 started_at: '2020-08-12T00:00:00-07:00'

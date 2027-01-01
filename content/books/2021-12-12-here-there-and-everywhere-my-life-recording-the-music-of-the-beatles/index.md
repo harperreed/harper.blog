@@ -9,7 +9,9 @@ goodreads_work_id: '35476'
 image:
 - B000OVLIQU.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000OVLIQU.01._SCLZZZZZZZ.jpg
+isbn: '9781101218242'
 layout: book
+microblog_id: 220785
 num_pages: null
 review_rating: '5'
 started_at: '2021-12-07T00:00:00-08:00'

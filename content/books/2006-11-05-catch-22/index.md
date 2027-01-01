@@ -9,7 +9,9 @@ goodreads_work_id: '814330'
 image:
 - B0048WQDIE.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0048WQDIE.01._SCLZZZZZZZ.jpg
+isbn: '9780684833392'
 layout: book
+microblog_id: 220145
 num_pages: '453'
 review_rating: '5'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '58911241'
 image:
 - B07B3WQYXN.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07B3WQYXN.01._SCLZZZZZZZ.jpg
+isbn: '9781503959194'
 layout: book
+microblog_id: 220505
 num_pages: null
 review_rating: '5'
 started_at: '2018-12-01T00:00:00-08:00'

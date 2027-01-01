@@ -9,7 +9,9 @@ goodreads_work_id: '1379469'
 image:
 - B0CGVCFRF5.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CGVCFRF5.01._SCLZZZZZZZ.jpg
+isbn: '9780803292864'
 layout: book
+microblog_id: 220241
 num_pages: null
 review_rating: '0'
 started_at: ''

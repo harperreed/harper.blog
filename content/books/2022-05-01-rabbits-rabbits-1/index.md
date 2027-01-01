@@ -9,7 +9,9 @@ goodreads_work_id: '86524394'
 image:
 - B08HY29VM2.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08HY29VM2.01._SCLZZZZZZZ.jpg
+isbn: '9781984819666'
 layout: book
+microblog_id: 220819
 num_pages: '423'
 review_rating: '5'
 started_at: '2022-04-29T00:00:00-07:00'

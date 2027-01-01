@@ -9,7 +9,9 @@ goodreads_work_id: '3138328'
 image:
 - B0089WCFSG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0089WCFSG.01._SCLZZZZZZZ.jpg
+isbn: '9780156001311'
 layout: book
+microblog_id: 220229
 num_pages: '552'
 review_rating: '0'
 started_at: ''

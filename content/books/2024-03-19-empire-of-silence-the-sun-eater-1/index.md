@@ -9,7 +9,9 @@ goodreads_work_id: '58159105'
 image:
 - B07693PKH7.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07693PKH7.01._SCLZZZZZZZ.jpg
+isbn: '9780756413026'
 layout: book
+microblog_id: 220971
 num_pages: '753'
 review_rating: '5'
 started_at: '2024-03-09T00:00:00-08:00'

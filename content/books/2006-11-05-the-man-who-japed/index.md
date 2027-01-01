@@ -9,7 +9,9 @@ goodreads_work_id: '1915737'
 image:
 - B005LVQZN4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B005LVQZN4.01._SCLZZZZZZZ.jpg
+isbn: '9780375719356'
 layout: book
+microblog_id: 220227
 num_pages: '168'
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '227278609'
 image:
 - B0DJX3VP68.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DJX3VP68.01._SCLZZZZZZZ.jpg
+isbn: '9781101592410'
 layout: book
+microblog_id: 38540581
 num_pages: null
 review_rating: '5'
 started_at: '2026-05-09T00:00:00-07:00'

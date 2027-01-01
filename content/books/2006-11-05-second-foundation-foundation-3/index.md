@@ -9,7 +9,9 @@ goodreads_work_id: '64823'
 image:
 - B009I7OBT2.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B009I7OBT2.01._SCLZZZZZZZ.jpg
+isbn: '9780553293364'
 layout: book
+microblog_id: 220204
 num_pages: '280'
 review_rating: '0'
 started_at: ''

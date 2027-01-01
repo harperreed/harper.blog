@@ -9,7 +9,9 @@ goodreads_work_id: '51867588'
 image:
 - B06XH5T4WG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B06XH5T4WG.01._SCLZZZZZZZ.jpg
+isbn: '9781940456850'
 layout: book
+microblog_id: 221033
 num_pages: '314'
 review_rating: '4'
 started_at: '2024-12-27T00:00:00-08:00'

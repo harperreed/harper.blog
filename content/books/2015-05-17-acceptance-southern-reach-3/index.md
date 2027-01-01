@@ -9,7 +9,9 @@ goodreads_work_id: '25384096'
 image:
 - B00ILWNU2E.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00ILWNU2E.01._SCLZZZZZZZ.jpg
+isbn: '9780374710798'
 layout: book
+microblog_id: 220346
 num_pages: '354'
 review_rating: '5'
 started_at: ''

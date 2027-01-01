@@ -9,7 +9,9 @@ goodreads_work_id: '40456323'
 image:
 - B00X5937LW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00X5937LW.01._SCLZZZZZZZ.jpg
+isbn: '9780698188723'
 layout: book
+microblog_id: 220373
 num_pages: '608'
 review_rating: '5'
 started_at: '2016-02-09T00:00:00-08:00'

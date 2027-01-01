@@ -9,7 +9,9 @@ goodreads_work_id: '199913275'
 image:
 - B0CG4L57LK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CG4L57LK.01._SCLZZZZZZZ.jpg
+isbn: '9781250333148'
 layout: book
+microblog_id: 220947
 num_pages: null
 review_rating: '5'
 started_at: ''

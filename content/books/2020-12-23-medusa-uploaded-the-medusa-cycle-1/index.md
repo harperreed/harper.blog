@@ -9,7 +9,9 @@ goodreads_work_id: '57890959'
 image:
 - B0756K6X32.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0756K6X32.01._SCLZZZZZZZ.jpg
+isbn: '9781250169327'
 layout: book
+microblog_id: 220690
 num_pages: null
 review_rating: '5'
 started_at: '2020-12-21T00:00:00-08:00'

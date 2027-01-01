@@ -9,7 +9,9 @@ goodreads_work_id: '26036155'
 image:
 - B00EWZC8QI.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00EWZC8QI.01._SCLZZZZZZZ.jpg
+isbn: '9780374711849'
 layout: book
+microblog_id: 220982
 num_pages: null
 review_rating: '5'
 started_at: ''

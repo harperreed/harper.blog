@@ -9,7 +9,9 @@ goodreads_work_id: '94762987'
 image:
 - B09Y5GDMMR.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09Y5GDMMR.01._SCLZZZZZZZ.jpg
+isbn: '9780306925559'
 layout: book
+microblog_id: 220870
 num_pages: null
 review_rating: '5'
 started_at: '2022-11-18T00:00:00-08:00'

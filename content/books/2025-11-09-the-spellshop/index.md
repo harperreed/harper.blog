@@ -9,7 +9,9 @@ goodreads_work_id: '196658469'
 image:
 - B0CK72J9SS.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CK72J9SS.01._SCLZZZZZZZ.jpg
+isbn: '9781250324610'
 layout: book
+microblog_id: 221238
 num_pages: '384'
 review_rating: '5'
 started_at: '2025-11-04T00:00:00-08:00'

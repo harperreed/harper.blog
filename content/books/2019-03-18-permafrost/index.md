@@ -9,7 +9,9 @@ goodreads_work_id: '62058421'
 image:
 - B07HF26D1H.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07HF26D1H.01._SCLZZZZZZZ.jpg
+isbn: '9781250303554'
 layout: book
+microblog_id: 220523
 num_pages: '133'
 review_rating: '5'
 started_at: '2019-03-18T00:00:00-07:00'

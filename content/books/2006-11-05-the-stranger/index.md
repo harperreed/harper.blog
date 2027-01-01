@@ -9,7 +9,9 @@ goodreads_work_id: '3324344'
 image:
 - B008QLXSG8.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B008QLXSG8.01._SCLZZZZZZZ.jpg
+isbn: '9780881032475'
 layout: book
+microblog_id: 220242
 num_pages: null
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '57817644'
 image:
 - B07RL58ZDG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07RL58ZDG.01._SCLZZZZZZZ.jpg
+isbn: '9780525521150'
 layout: book
+microblog_id: 220834
 num_pages: '302'
 review_rating: '5'
 started_at: '2022-06-18T00:00:00-07:00'

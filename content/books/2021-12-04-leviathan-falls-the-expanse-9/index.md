@@ -9,7 +9,9 @@ goodreads_work_id: '48382891'
 image:
 - B08Y8LBCLH.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08Y8LBCLH.01._SCLZZZZZZZ.jpg
+isbn: '9780316332934'
 layout: book
+microblog_id: 220784
 num_pages: '529'
 review_rating: '5'
 started_at: '2021-11-30T00:00:00-08:00'

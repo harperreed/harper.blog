@@ -9,7 +9,9 @@ goodreads_work_id: '1413589'
 image:
 - B003VIWVBO.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B003VIWVBO.01._SCLZZZZZZZ.jpg
+isbn: '9780553279375'
 layout: book
+microblog_id: 220172
 num_pages: '289'
 review_rating: '0'
 started_at: ''

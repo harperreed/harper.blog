@@ -9,7 +9,9 @@ goodreads_work_id: '213630531'
 image:
 - B0CTZQ4FV6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CTZQ4FV6.01._SCLZZZZZZZ.jpg
+isbn: '9780316463621'
 layout: book
+microblog_id: 221023
 num_pages: null
 review_rating: '5'
 started_at: '2024-10-26T00:00:00-07:00'

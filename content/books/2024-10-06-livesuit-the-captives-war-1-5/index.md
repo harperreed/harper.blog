@@ -9,7 +9,9 @@ goodreads_work_id: '222176366'
 image:
 - B0D8HPDKYB.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0D8HPDKYB.01._SCLZZZZZZZ.jpg
+isbn: '9780316575348'
 layout: book
+microblog_id: 221015
 num_pages: '90'
 review_rating: '5'
 started_at: '2024-10-03T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '93691457'
 image:
 - B0B3YBPB6H.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0B3YBPB6H.01._SCLZZZZZZZ.jpg
+isbn: '9781668007587'
 layout: book
+microblog_id: 221029
 num_pages: '320'
 review_rating: '5'
 started_at: '2024-12-02T00:00:00-08:00'

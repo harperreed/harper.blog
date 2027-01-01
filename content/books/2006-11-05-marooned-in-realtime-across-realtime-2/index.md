@@ -9,7 +9,9 @@ goodreads_work_id: '448211'
 image:
 - B003J5UIHI.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B003J5UIHI.01._SCLZZZZZZZ.jpg
+isbn: '9780765308849'
 layout: book
+microblog_id: 220186
 num_pages: null
 review_rating: '5'
 started_at: ''

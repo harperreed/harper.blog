@@ -9,7 +9,9 @@ goodreads_work_id: '1033961'
 image:
 - B07KRS3DYZ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07KRS3DYZ.01._SCLZZZZZZZ.jpg
+isbn: '9780060975777'
 layout: book
+microblog_id: 220178
 num_pages: '160'
 review_rating: '5'
 started_at: ''

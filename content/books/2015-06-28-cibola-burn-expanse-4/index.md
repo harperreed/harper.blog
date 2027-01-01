@@ -9,7 +9,9 @@ goodreads_work_id: '26109318'
 image:
 - B00FPQA4F0.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00FPQA4F0.01._SCLZZZZZZZ.jpg
+isbn: '9780316217606'
 layout: book
+microblog_id: 220355
 num_pages: '593'
 review_rating: '5'
 started_at: ''

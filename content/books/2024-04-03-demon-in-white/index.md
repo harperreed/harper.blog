@@ -9,7 +9,9 @@ goodreads_work_id: '71370329'
 image:
 - B081M784DV.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B081M784DV.01._SCLZZZZZZZ.jpg
+isbn: '9780756413088'
 layout: book
+microblog_id: 220973
 num_pages: '774'
 review_rating: '5'
 started_at: ''

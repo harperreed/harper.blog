@@ -9,7 +9,9 @@ goodreads_work_id: '47625'
 image:
 - B08CZJFQ81.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08CZJFQ81.01._SCLZZZZZZZ.jpg
+isbn: '9780441011629'
 layout: book
+microblog_id: 220203
 num_pages: '411'
 review_rating: '0'
 started_at: ''

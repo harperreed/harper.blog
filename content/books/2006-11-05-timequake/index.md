@@ -9,7 +9,9 @@ goodreads_work_id: '6835609'
 image:
 - B001QNVP7C.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B001QNVP7C.01._SCLZZZZZZZ.jpg
+isbn: '9780425164341'
 layout: book
+microblog_id: 220252
 num_pages: '250'
 review_rating: '0'
 started_at: ''

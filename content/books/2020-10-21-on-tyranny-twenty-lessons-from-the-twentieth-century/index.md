@@ -9,7 +9,9 @@ goodreads_work_id: '54882949'
 image:
 - B01N4M1BQY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01N4M1BQY.01._SCLZZZZZZZ.jpg
+isbn: '9780804190121'
 layout: book
+microblog_id: 220675
 num_pages: '110'
 review_rating: '5'
 started_at: '2020-10-21T00:00:00-07:00'

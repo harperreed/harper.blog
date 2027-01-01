@@ -9,7 +9,9 @@ goodreads_work_id: '48735'
 image:
 - B08CZD38YB.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08CZD38YB.01._SCLZZZZZZZ.jpg
+isbn: '9780441013357'
 layout: book
+microblog_id: 220185
 num_pages: null
 review_rating: '0'
 started_at: ''

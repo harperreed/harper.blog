@@ -9,7 +9,9 @@ goodreads_work_id: '213364336'
 image:
 - B0CV2CYWML.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CV2CYWML.01._SCLZZZZZZZ.jpg
+isbn: '9781668034941'
 layout: book
+microblog_id: 38540630
 num_pages: '294'
 review_rating: '5'
 started_at: '2026-09-29T00:00:00-07:00'

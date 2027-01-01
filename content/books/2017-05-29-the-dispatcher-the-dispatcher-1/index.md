@@ -9,7 +9,9 @@ goodreads_work_id: '46020966'
 image:
 - B06XZ41MYR.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B06XZ41MYR.01._SCLZZZZZZZ.jpg
+isbn: '9781596067875'
 layout: book
+microblog_id: 220411
 num_pages: '64'
 review_rating: '5'
 started_at: '2017-05-28T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '95822346'
 image:
 - B09XFZFWY5.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09XFZFWY5.01._SCLZZZZZZZ.jpg
+isbn: '9780578284330'
 layout: book
+microblog_id: 220815
 num_pages: null
 review_rating: '5'
 started_at: '2022-04-14T00:00:00-07:00'

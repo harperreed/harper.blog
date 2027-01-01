@@ -9,7 +9,9 @@ goodreads_work_id: '21954114'
 image:
 - B08LDX4G47.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08LDX4G47.01._SCLZZZZZZZ.jpg
+isbn: '9781982174835'
 layout: book
+microblog_id: 220752
 num_pages: '301'
 review_rating: '5'
 started_at: '2021-06-21T00:00:00-07:00'

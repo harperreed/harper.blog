@@ -9,7 +9,9 @@ goodreads_work_id: '2926628'
 image:
 - B0819TXR83.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0819TXR83.01._SCLZZZZZZZ.jpg
+isbn: '9781101208120'
 layout: book
+microblog_id: 220280
 num_pages: '708'
 review_rating: '5'
 started_at: ''

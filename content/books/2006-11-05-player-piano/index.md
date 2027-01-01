@@ -9,7 +9,9 @@ goodreads_work_id: '1005005'
 image:
 - B009BICFQ4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B009BICFQ4.01._SCLZZZZZZZ.jpg
+isbn: '9780385333788'
 layout: book
+microblog_id: 220197
 num_pages: '341'
 review_rating: '0'
 started_at: ''

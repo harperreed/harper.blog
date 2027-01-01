@@ -9,7 +9,9 @@ goodreads_work_id: '46857180'
 image:
 - B015VA8OBK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B015VA8OBK.01._SCLZZZZZZZ.jpg
+isbn: '9780385352673'
 layout: book
+microblog_id: 220898
 num_pages: null
 review_rating: '5'
 started_at: '2023-03-11T00:00:00-08:00'

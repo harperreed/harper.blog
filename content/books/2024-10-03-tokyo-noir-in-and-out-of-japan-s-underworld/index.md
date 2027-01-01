@@ -9,7 +9,9 @@ goodreads_work_id: '209883376'
 image:
 - B0CXVG6G6G.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CXVG6G6G.01._SCLZZZZZZZ.jpg
+isbn: '9781761385841'
 layout: book
+microblog_id: 221014
 num_pages: null
 review_rating: '5'
 started_at: '2024-09-25T00:00:00-07:00'

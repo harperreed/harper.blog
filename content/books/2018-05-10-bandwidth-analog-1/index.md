@@ -9,7 +9,9 @@ goodreads_work_id: '57914174'
 image:
 - B075CLV95J.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B075CLV95J.01._SCLZZZZZZZ.jpg
+isbn: '9781612184524'
 layout: book
+microblog_id: 220454
 num_pages: null
 review_rating: '5'
 started_at: '2018-05-01T00:00:00-07:00'

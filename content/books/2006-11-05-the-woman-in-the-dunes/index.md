@@ -9,7 +9,9 @@ goodreads_work_id: '58336'
 image:
 - B006ATJXIA.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B006ATJXIA.01._SCLZZZZZZZ.jpg
+isbn: '9780679733782'
 layout: book
+microblog_id: 220249
 num_pages: '241'
 review_rating: '0'
 started_at: ''

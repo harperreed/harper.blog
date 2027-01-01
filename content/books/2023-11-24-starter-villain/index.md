@@ -9,7 +9,9 @@ goodreads_work_id: '97563902'
 image:
 - B0B9KVXCQ6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0B9KVXCQ6.01._SCLZZZZZZZ.jpg
+isbn: '9780765389237'
 layout: book
+microblog_id: 220945
 num_pages: '264'
 review_rating: '5'
 started_at: ''

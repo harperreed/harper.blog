@@ -9,7 +9,9 @@ goodreads_work_id: '144488010'
 image:
 - B0BXM2ZBYV.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BXM2ZBYV.01._SCLZZZZZZZ.jpg
+isbn: '9781668011522'
 layout: book
+microblog_id: 220944
 num_pages: null
 review_rating: '5'
 started_at: ''

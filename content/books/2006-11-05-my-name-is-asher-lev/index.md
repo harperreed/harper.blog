@@ -9,7 +9,9 @@ goodreads_work_id: '924688'
 image:
 - B002GKGAZG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B002GKGAZG.01._SCLZZZZZZZ.jpg
+isbn: '9780449911686'
 layout: book
+microblog_id: 220189
 num_pages: null
 review_rating: '0'
 started_at: ''

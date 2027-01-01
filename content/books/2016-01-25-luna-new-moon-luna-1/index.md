@@ -9,7 +9,9 @@ goodreads_work_id: '43458032'
 image:
 - B00V34YJE0.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00V34YJE0.01._SCLZZZZZZZ.jpg
+isbn: '9781466847637'
 layout: book
+microblog_id: 220372
 num_pages: '432'
 review_rating: '5'
 started_at: '2015-12-01T00:00:00-08:00'

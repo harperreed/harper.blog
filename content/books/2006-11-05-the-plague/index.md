@@ -9,7 +9,9 @@ goodreads_work_id: '2058116'
 image:
 - B08LSGWQFM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08LSGWQFM.01._SCLZZZZZZZ.jpg
+isbn: '9780241980620'
 layout: book
+microblog_id: 220234
 num_pages: '304'
 review_rating: '0'
 started_at: ''

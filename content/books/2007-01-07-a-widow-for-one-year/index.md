@@ -9,7 +9,9 @@ goodreads_work_id: '3359767'
 image:
 - B000QCS9LO.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000QCS9LO.01._SCLZZZZZZZ.jpg
+isbn: '9780676970807'
 layout: book
+microblog_id: 220272
 num_pages: null
 review_rating: '0'
 started_at: ''

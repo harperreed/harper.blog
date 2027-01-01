@@ -9,7 +9,9 @@ goodreads_work_id: '67194722'
 image:
 - B08191MPPS.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08191MPPS.01._SCLZZZZZZZ.jpg
+isbn: '9780593135068'
 layout: book
+microblog_id: 220703
 num_pages: '322'
 review_rating: '5'
 started_at: '2021-01-13T00:00:00-08:00'

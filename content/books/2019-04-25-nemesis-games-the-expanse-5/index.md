@@ -9,7 +9,9 @@ goodreads_work_id: '42456264'
 image:
 - B00O7X626W.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00O7X626W.01._SCLZZZZZZZ.jpg
+isbn: '9780316217590'
 layout: book
+microblog_id: 220532
 num_pages: '536'
 review_rating: '5'
 started_at: ''

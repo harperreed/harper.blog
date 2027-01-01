@@ -9,7 +9,9 @@ goodreads_work_id: '1219293'
 image:
 - B000OIZU9Y.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000OIZU9Y.01._SCLZZZZZZZ.jpg
+isbn: '9781101208359'
 layout: book
+microblog_id: 220506
 num_pages: null
 review_rating: '5'
 started_at: '2019-01-17T00:00:00-08:00'

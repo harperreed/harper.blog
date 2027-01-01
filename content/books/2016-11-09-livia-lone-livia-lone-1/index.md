@@ -9,7 +9,9 @@ goodreads_work_id: '50332882'
 image:
 - B01DYC113A.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01DYC113A.01._SCLZZZZZZZ.jpg
+isbn: '9781503994652'
 layout: book
+microblog_id: 220395
 num_pages: '368'
 review_rating: '3'
 started_at: ''

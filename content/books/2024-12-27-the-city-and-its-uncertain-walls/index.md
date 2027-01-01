@@ -9,7 +9,9 @@ goodreads_work_id: '135081785'
 image:
 - B0CW1FLGJV.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CW1FLGJV.01._SCLZZZZZZZ.jpg
+isbn: '9780593801987'
 layout: book
+microblog_id: 221032
 num_pages: '480'
 review_rating: '5'
 started_at: ''

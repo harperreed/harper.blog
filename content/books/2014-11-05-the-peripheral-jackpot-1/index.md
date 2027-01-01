@@ -9,7 +9,9 @@ goodreads_work_id: '40167043'
 image:
 - B00INIXKV2.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00INIXKV2.01._SCLZZZZZZZ.jpg
+isbn: '9780698170704'
 layout: book
+microblog_id: 220306
 num_pages: '496'
 review_rating: '5'
 started_at: ''

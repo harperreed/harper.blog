@@ -9,7 +9,9 @@ goodreads_work_id: '64859822'
 image:
 - B07J48PWT5.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07J48PWT5.01._SCLZZZZZZZ.jpg
+isbn: '9780756413057'
 layout: book
+microblog_id: 220972
 num_pages: '972'
 review_rating: '5'
 started_at: ''

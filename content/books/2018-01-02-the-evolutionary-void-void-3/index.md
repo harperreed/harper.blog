@@ -9,7 +9,9 @@ goodreads_work_id: '9438856'
 image:
 - B003F3PMEI.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B003F3PMEI.01._SCLZZZZZZZ.jpg
+isbn: '9780345523013'
 layout: book
+microblog_id: 220437
 num_pages: null
 review_rating: '5'
 started_at: '2017-12-28T00:00:00-08:00'

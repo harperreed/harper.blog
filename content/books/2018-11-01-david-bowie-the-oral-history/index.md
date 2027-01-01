@@ -9,7 +9,9 @@ goodreads_work_id: '54900291'
 image:
 - B01MY68YHQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01MY68YHQ.01._SCLZZZZZZZ.jpg
+isbn: '9780451497857'
 layout: book
+microblog_id: 220489
 num_pages: null
 review_rating: '5'
 started_at: '2018-10-27T00:00:00-07:00'

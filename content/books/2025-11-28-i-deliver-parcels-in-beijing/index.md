@@ -9,7 +9,9 @@ goodreads_work_id: '147367646'
 image:
 - B0DQNRZRYG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DQNRZRYG.01._SCLZZZZZZZ.jpg
+isbn: '9781662603051'
 layout: book
+microblog_id: 221242
 num_pages: '336'
 review_rating: '5'
 started_at: '2025-11-16T00:00:00-08:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '2144026'
 image:
 - B07K4T9Z1W.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07K4T9Z1W.01._SCLZZZZZZZ.jpg
+isbn: '9780140185850'
 layout: book
+microblog_id: 220258
 num_pages: '256'
 review_rating: '0'
 started_at: ''

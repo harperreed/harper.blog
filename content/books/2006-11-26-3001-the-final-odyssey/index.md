@@ -9,7 +9,9 @@ goodreads_work_id: '2118902'
 image:
 - B07X8ZR72R.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07X8ZR72R.01._SCLZZZZZZZ.jpg
+isbn: '9780345438201'
 layout: book
+microblog_id: 220263
 num_pages: null
 review_rating: '0'
 started_at: ''

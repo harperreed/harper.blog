@@ -9,7 +9,9 @@ goodreads_work_id: '1253374'
 image:
 - B000FBJAGO.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000FBJAGO.01._SCLZZZZZZZ.jpg
+isbn: '9780812515282'
 layout: book
+microblog_id: 220126
 num_pages: '613'
 review_rating: '0'
 started_at: ''

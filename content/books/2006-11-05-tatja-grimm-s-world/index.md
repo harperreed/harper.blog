@@ -9,7 +9,9 @@ goodreads_work_id: '1269999'
 image:
 - B001OLRMXW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B001OLRMXW.01._SCLZZZZZZZ.jpg
+isbn: '9780765308856'
 layout: book
+microblog_id: 220213
 num_pages: null
 review_rating: '0'
 started_at: ''

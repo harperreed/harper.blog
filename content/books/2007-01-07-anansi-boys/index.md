@@ -9,7 +9,9 @@ goodreads_work_id: '1007964'
 image:
 - B000FCKENQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000FCKENQ.01._SCLZZZZZZZ.jpg
+isbn: '9780060515195'
 layout: book
+microblog_id: 220273
 num_pages: '387'
 review_rating: '0'
 started_at: ''

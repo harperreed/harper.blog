@@ -9,7 +9,9 @@ goodreads_work_id: '41186181'
 image:
 - B084G9NDQJ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B084G9NDQJ.01._SCLZZZZZZZ.jpg
+isbn: '9781534403031'
 layout: book
+microblog_id: 220723
 num_pages: '495'
 review_rating: '5'
 started_at: '2021-04-04T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '91969330'
 image:
 - B098PWRSC7.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B098PWRSC7.01._SCLZZZZZZZ.jpg
+isbn: '9780756418236'
 layout: book
+microblog_id: 220843
 num_pages: '368'
 review_rating: '5'
 started_at: '2022-08-01T00:00:00-07:00'

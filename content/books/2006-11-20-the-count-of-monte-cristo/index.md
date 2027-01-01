@@ -9,7 +9,9 @@ goodreads_work_id: '391568'
 image:
 - B0CCXGQB83.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CCXGQB83.01._SCLZZZZZZZ.jpg
+isbn: '9780140449266'
 layout: book
+microblog_id: 220260
 num_pages: '1276'
 review_rating: '0'
 started_at: ''

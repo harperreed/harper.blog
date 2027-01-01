@@ -9,7 +9,9 @@ goodreads_work_id: '6791425'
 image:
 - B07BWQJBJC.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07BWQJBJC.01._SCLZZZZZZZ.jpg
+isbn: '9781597801577'
 layout: book
+microblog_id: 220274
 num_pages: '359'
 review_rating: '0'
 started_at: '2010-06-21T00:00:00-07:00'

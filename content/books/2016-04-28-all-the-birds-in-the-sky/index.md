@@ -9,7 +9,9 @@ goodreads_work_id: '45119441'
 image:
 - B00W190RPG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00W190RPG.01._SCLZZZZZZZ.jpg
+isbn: '9781466871120'
 layout: book
+microblog_id: 220375
 num_pages: '317'
 review_rating: '5'
 started_at: '2016-04-20T00:00:00-07:00'

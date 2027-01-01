@@ -9,7 +9,9 @@ goodreads_work_id: '40051132'
 image:
 - B00HVF7OL0.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00HVF7OL0.01._SCLZZZZZZZ.jpg
+isbn: '9781477873830'
 layout: book
+microblog_id: 220302
 num_pages: null
 review_rating: '5'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '85617823'
 image:
 - B0CCFXV15F.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CCFXV15F.01._SCLZZZZZZZ.jpg
+isbn: '9780811234726'
 layout: book
+microblog_id: 220993
 num_pages: '416'
 review_rating: '5'
 started_at: ''

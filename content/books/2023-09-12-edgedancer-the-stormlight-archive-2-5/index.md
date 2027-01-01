@@ -9,7 +9,9 @@ goodreads_work_id: '54097500'
 image:
 - B0C1LBM91V.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0C1LBM91V.01._SCLZZZZZZZ.jpg
+isbn: '9781938570353'
 layout: book
+microblog_id: 220936
 num_pages: null
 review_rating: '5'
 started_at: '2023-09-11T00:00:00-07:00'

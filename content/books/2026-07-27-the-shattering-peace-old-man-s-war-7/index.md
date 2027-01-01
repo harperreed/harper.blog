@@ -9,7 +9,9 @@ goodreads_work_id: '229363305'
 image:
 - B0DQJ643QT.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DQJ643QT.01._SCLZZZZZZZ.jpg
+isbn: '9780765389206'
 layout: book
+microblog_id: 38540619
 num_pages: null
 review_rating: '5'
 started_at: '2026-07-16T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '47328578'
 image:
 - B081914PR7.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B081914PR7.01._SCLZZZZZZZ.jpg
+isbn: '9780593187531'
 layout: book
+microblog_id: 221218
 num_pages: '192'
 review_rating: '5'
 started_at: ''

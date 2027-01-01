@@ -9,7 +9,9 @@ goodreads_work_id: '14308470'
 image:
 - B005ZOCF5E.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B005ZOCF5E.01._SCLZZZZZZZ.jpg
+isbn: '9781101568859'
 layout: book
+microblog_id: 220304
 num_pages: '505'
 review_rating: '5'
 started_at: ''

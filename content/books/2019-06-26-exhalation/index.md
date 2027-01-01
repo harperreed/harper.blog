@@ -9,7 +9,9 @@ goodreads_work_id: '64336454'
 image:
 - B07GD46PQZ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07GD46PQZ.01._SCLZZZZZZZ.jpg
+isbn: '9781101947883'
 layout: book
+microblog_id: 220550
 num_pages: null
 review_rating: '5'
 started_at: '2019-06-02T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '232795500'
 image:
 - B0DV68RRSK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DV68RRSK.01._SCLZZZZZZZ.jpg
+isbn: '9781668032282'
 layout: book
+microblog_id: 221234
 num_pages: null
 review_rating: '5'
 started_at: '2025-09-20T00:00:00-07:00'

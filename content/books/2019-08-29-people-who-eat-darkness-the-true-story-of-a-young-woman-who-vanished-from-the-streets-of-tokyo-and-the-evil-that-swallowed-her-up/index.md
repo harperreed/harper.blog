@@ -9,7 +9,9 @@ goodreads_work_id: '13357472'
 image:
 - B007RMYAPA.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B007RMYAPA.01._SCLZZZZZZZ.jpg
+isbn: '9781466820029'
 layout: book
+microblog_id: 220574
 num_pages: null
 review_rating: '5'
 started_at: '2019-08-18T00:00:00-07:00'

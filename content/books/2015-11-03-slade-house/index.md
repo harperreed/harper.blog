@@ -9,7 +9,9 @@ goodreads_work_id: '44094715'
 image:
 - B00S3RILQW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00S3RILQW.01._SCLZZZZZZZ.jpg
+isbn: '9780812998689'
 layout: book
+microblog_id: 220367
 num_pages: '238'
 review_rating: '5'
 started_at: '2015-11-01T00:00:00-07:00'

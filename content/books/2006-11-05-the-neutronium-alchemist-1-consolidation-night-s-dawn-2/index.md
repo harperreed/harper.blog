@@ -9,7 +9,9 @@ goodreads_work_id: '6519552'
 image:
 - B001GUXJNS.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B001GUXJNS.01._SCLZZZZZZZ.jpg
+isbn: '9780446605175'
 layout: book
+microblog_id: 220230
 num_pages: null
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '68193249'
 image:
 - B07P5H18W6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07P5H18W6.01._SCLZZZZZZZ.jpg
+isbn: '9781501182228'
 layout: book
+microblog_id: 220674
 num_pages: '513'
 review_rating: '5'
 started_at: ''

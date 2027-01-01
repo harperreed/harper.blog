@@ -9,7 +9,9 @@ goodreads_work_id: '911489'
 image:
 - B003WUYR8Q.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B003WUYR8Q.01._SCLZZZZZZZ.jpg
+isbn: '9780679756453'
 layout: book
+microblog_id: 220198
 num_pages: '274'
 review_rating: '0'
 started_at: ''

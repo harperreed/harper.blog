@@ -9,7 +9,9 @@ goodreads_work_id: '1270005'
 image:
 - B0056IBFKA.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0056IBFKA.01._SCLZZZZZZZ.jpg
+isbn: '9780765308863'
 layout: book
+microblog_id: 220270
 num_pages: null
 review_rating: '0'
 started_at: ''

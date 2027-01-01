@@ -9,7 +9,9 @@ goodreads_work_id: '86224223'
 image:
 - B091DMSK36.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B091DMSK36.01._SCLZZZZZZZ.jpg
+isbn: '9781645240181'
 layout: book
+microblog_id: 220736
 num_pages: '105'
 review_rating: '5'
 started_at: '2021-05-14T00:00:00-07:00'

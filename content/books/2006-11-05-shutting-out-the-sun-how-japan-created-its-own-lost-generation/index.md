@@ -9,7 +9,9 @@ goodreads_work_id: '26092'
 image:
 - B0028MBKKM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0028MBKKM.01._SCLZZZZZZZ.jpg
+isbn: '9780385513036'
 layout: book
+microblog_id: 220207
 num_pages: null
 review_rating: '0'
 started_at: ''

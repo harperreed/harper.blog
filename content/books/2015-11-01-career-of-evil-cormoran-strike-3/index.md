@@ -9,7 +9,9 @@ goodreads_work_id: '43699375'
 image:
 - B0106E2CO6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0106E2CO6.01._SCLZZZZZZZ.jpg
+isbn: '9780316349932'
 layout: book
+microblog_id: 220365
 num_pages: '512'
 review_rating: '0'
 started_at: ''

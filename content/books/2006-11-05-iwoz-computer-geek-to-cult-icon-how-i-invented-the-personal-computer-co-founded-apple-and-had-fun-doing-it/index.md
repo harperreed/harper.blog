@@ -9,7 +9,9 @@ goodreads_work_id: '2351530'
 image:
 - B000VUCIZO.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000VUCIZO.01._SCLZZZZZZZ.jpg
+isbn: '9780393061437'
 layout: book
+microblog_id: 220177
 num_pages: null
 review_rating: '0'
 started_at: ''

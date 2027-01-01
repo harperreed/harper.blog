@@ -9,7 +9,9 @@ goodreads_work_id: '40898049'
 image:
 - B09GJXH892.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09GJXH892.01._SCLZZZZZZZ.jpg
+isbn: '9781609457006'
 layout: book
+microblog_id: 220978
 num_pages: '219'
 review_rating: '5'
 started_at: ''

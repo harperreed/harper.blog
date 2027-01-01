@@ -9,7 +9,9 @@ goodreads_work_id: '75844727'
 image:
 - B084FYBG69.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B084FYBG69.01._SCLZZZZZZZ.jpg
+isbn: '9780316430661'
 layout: book
+microblog_id: 220990
 num_pages: '433'
 review_rating: '4'
 started_at: ''

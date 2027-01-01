@@ -9,7 +9,9 @@ goodreads_work_id: '17606564'
 image:
 - B00A2DZMYE.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00A2DZMYE.01._SCLZZZZZZZ.jpg
+isbn: '9780316235426'
 layout: book
+microblog_id: 220354
 num_pages: '547'
 review_rating: '5'
 started_at: ''

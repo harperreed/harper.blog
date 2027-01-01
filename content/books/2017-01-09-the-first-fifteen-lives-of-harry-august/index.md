@@ -9,7 +9,9 @@ goodreads_work_id: '25807847'
 image:
 - B00ECE9OD4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00ECE9OD4.01._SCLZZZZZZZ.jpg
+isbn: '9780316399623'
 layout: book
+microblog_id: 220402
 num_pages: '405'
 review_rating: '5'
 started_at: '2017-01-02T00:00:00-08:00'

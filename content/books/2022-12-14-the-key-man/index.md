@@ -9,7 +9,9 @@ goodreads_work_id: '72778329'
 image:
 - B08KQ97TDX.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08KQ97TDX.01._SCLZZZZZZZ.jpg
+isbn: '9780062996237'
 layout: book
+microblog_id: 220880
 num_pages: '368'
 review_rating: '5'
 started_at: '2022-12-09T00:00:00-08:00'

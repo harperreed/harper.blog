@@ -9,7 +9,9 @@ goodreads_work_id: '973941'
 image:
 - B00272LHRY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00272LHRY.01._SCLZZZZZZZ.jpg
+isbn: '9780738205427'
 layout: book
+microblog_id: 220143
 num_pages: null
 review_rating: '0'
 started_at: ''

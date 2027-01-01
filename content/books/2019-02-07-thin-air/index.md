@@ -9,7 +9,9 @@ goodreads_work_id: '45698076'
 image:
 - B0738K33YC.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0738K33YC.01._SCLZZZZZZZ.jpg
+isbn: '9781101885369'
 layout: book
+microblog_id: 220511
 num_pages: '400'
 review_rating: '5'
 started_at: '2019-01-22T00:00:00-08:00'

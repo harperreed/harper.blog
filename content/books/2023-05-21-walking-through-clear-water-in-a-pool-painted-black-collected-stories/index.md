@@ -9,7 +9,9 @@ goodreads_work_id: '293307'
 image:
 - B0998GTCH1.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0998GTCH1.01._SCLZZZZZZZ.jpg
+isbn: '9781635901672'
 layout: book
+microblog_id: 220915
 num_pages: '399'
 review_rating: '5'
 started_at: '2023-05-16T00:00:00-07:00'

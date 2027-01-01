@@ -9,7 +9,9 @@ goodreads_work_id: '1873228'
 image:
 - B00AFVTSGG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00AFVTSGG.01._SCLZZZZZZZ.jpg
+isbn: '9780441006434'
 layout: book
+microblog_id: 220266
 num_pages: null
 review_rating: '0'
 started_at: ''

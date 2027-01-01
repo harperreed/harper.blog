@@ -9,7 +9,9 @@ goodreads_work_id: '228730949'
 image:
 - B0DS9SWQMQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DS9SWQMQ.01._SCLZZZZZZZ.jpg
+isbn: '9780316586344'
 layout: book
+microblog_id: 38540576
 num_pages: '424'
 review_rating: '5'
 started_at: ''

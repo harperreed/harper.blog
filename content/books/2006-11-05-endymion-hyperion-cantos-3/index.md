@@ -9,7 +9,9 @@ goodreads_work_id: '1882574'
 image:
 - B004G606I0.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004G606I0.01._SCLZZZZZZZ.jpg
+isbn: '9780553572940'
 layout: book
+microblog_id: 220158
 num_pages: '563'
 related_reads:
 - 2026-12-28-endymion

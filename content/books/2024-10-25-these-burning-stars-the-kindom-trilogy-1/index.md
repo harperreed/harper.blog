@@ -9,7 +9,9 @@ goodreads_work_id: '96708613'
 image:
 - B0BRJ6MRNJ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BRJ6MRNJ.01._SCLZZZZZZZ.jpg
+isbn: '9780316463423'
 layout: book
+microblog_id: 221022
 num_pages: null
 review_rating: '5'
 started_at: '2024-10-18T00:00:00-07:00'

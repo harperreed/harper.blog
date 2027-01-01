@@ -9,7 +9,9 @@ goodreads_work_id: '78372462'
 image:
 - B08681GVNS.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08681GVNS.01._SCLZZZZZZZ.jpg
+isbn: '9780756415327'
 layout: book
+microblog_id: 220696
 num_pages: '416'
 review_rating: '5'
 started_at: '2020-12-28T00:00:00-08:00'

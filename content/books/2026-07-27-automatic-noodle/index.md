@@ -9,7 +9,9 @@ goodreads_work_id: '223888211'
 image:
 - B0DDJCWQH8.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0DDJCWQH8.01._SCLZZZZZZZ.jpg
+isbn: '9781250357472'
 layout: book
+microblog_id: 38540600
 num_pages: null
 review_rating: '5'
 started_at: ''

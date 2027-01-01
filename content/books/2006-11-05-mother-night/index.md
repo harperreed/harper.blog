@@ -9,7 +9,9 @@ goodreads_work_id: '1222244'
 image:
 - B002KJA97I.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B002KJA97I.01._SCLZZZZZZZ.jpg
+isbn: '9780385334143'
 layout: book
+microblog_id: 220188
 num_pages: '282'
 review_rating: '0'
 started_at: ''

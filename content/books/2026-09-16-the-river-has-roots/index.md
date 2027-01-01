@@ -9,7 +9,9 @@ goodreads_work_id: '217233331'
 image:
 - B0D1P3DF58.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0D1P3DF58.01._SCLZZZZZZZ.jpg
+isbn: '9781250341099'
 layout: book
+microblog_id: 38540627
 num_pages: '130'
 review_rating: '5'
 started_at: '2026-09-11T00:00:00-07:00'

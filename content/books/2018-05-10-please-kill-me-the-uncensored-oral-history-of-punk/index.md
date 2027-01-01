@@ -9,7 +9,9 @@ goodreads_work_id: '1820137'
 image:
 - B00F21WW6W.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00F21WW6W.01._SCLZZZZZZZ.jpg
+isbn: '9780802192769'
 layout: book
+microblog_id: 220455
 num_pages: null
 review_rating: '5'
 started_at: '2018-03-12T00:00:00-07:00'

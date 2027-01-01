@@ -9,7 +9,9 @@ goodreads_work_id: '69038023'
 image:
 - B07YKWVJ2H.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07YKWVJ2H.01._SCLZZZZZZZ.jpg
+isbn: '9781635573459'
 layout: book
+microblog_id: 220873
 num_pages: null
 review_rating: '5'
 started_at: '2022-11-18T00:00:00-08:00'

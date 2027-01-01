@@ -9,7 +9,9 @@ goodreads_work_id: '1263322'
 image:
 - B009QJMUAY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B009QJMUAY.01._SCLZZZZZZZ.jpg
+isbn: '9780553281743'
 layout: book
+microblog_id: 220187
 num_pages: '312'
 review_rating: '0'
 started_at: ''

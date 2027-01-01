@@ -9,7 +9,9 @@ goodreads_work_id: '85876196'
 image:
 - B08GZW6KF3.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08GZW6KF3.01._SCLZZZZZZZ.jpg
+isbn: '9781250301123'
 layout: book
+microblog_id: 220850
 num_pages: '155'
 review_rating: '5'
 started_at: '2022-09-06T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '21366542'
 image:
 - B00VZZ085G.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00VZZ085G.01._SCLZZZZZZZ.jpg
+isbn: '9780449818411'
 layout: book
+microblog_id: 220516
 num_pages: '420'
 review_rating: '5'
 started_at: '2019-02-26T00:00:00-08:00'

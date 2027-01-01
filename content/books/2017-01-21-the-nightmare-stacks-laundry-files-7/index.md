@@ -9,7 +9,9 @@ goodreads_work_id: '44666642'
 image:
 - B016JPTNZW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B016JPTNZW.01._SCLZZZZZZZ.jpg
+isbn: '9780698195271'
 layout: book
+microblog_id: 220404
 num_pages: '400'
 review_rating: '5'
 started_at: ''

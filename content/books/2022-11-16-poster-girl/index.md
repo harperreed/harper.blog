@@ -9,7 +9,9 @@ goodreads_work_id: '94603039'
 image:
 - B09PGBKSG4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09PGBKSG4.01._SCLZZZZZZZ.jpg
+isbn: '9780358168485'
 layout: book
+microblog_id: 220869
 num_pages: '288'
 review_rating: '5'
 started_at: '2022-11-13T00:00:00-08:00'

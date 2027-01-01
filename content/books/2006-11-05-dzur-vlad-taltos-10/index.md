@@ -9,7 +9,9 @@ goodreads_work_id: '1915001'
 image:
 - B000UZJRUY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000UZJRUY.01._SCLZZZZZZZ.jpg
+isbn: '9780765301482'
 layout: book
+microblog_id: 220156
 num_pages: '285'
 review_rating: '0'
 started_at: ''

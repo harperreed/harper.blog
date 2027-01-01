@@ -9,7 +9,9 @@ goodreads_work_id: '438581'
 image:
 - B001334J0U.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B001334J0U.01._SCLZZZZZZZ.jpg
+isbn: '9780385333504'
 layout: book
+microblog_id: 220259
 num_pages: '331'
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '72729696'
 image:
 - B07Z2L6VP4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07Z2L6VP4.01._SCLZZZZZZZ.jpg
+isbn: '9781250256744'
 layout: book
+microblog_id: 220702
 num_pages: '371'
 review_rating: '5'
 started_at: '2021-01-10T00:00:00-08:00'

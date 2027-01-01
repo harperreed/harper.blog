@@ -9,7 +9,9 @@ goodreads_work_id: '25384114'
 image:
 - B00GET18P2.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00GET18P2.01._SCLZZZZZZZ.jpg
+isbn: '9780374710781'
 layout: book
+microblog_id: 220345
 num_pages: '353'
 review_rating: '5'
 started_at: ''

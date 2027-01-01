@@ -9,7 +9,9 @@ goodreads_work_id: '55572831'
 image:
 - 0399587357.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/0399587357.01._SCLZZZZZZZ.jpg
+isbn: '9780399587351'
 layout: book
+microblog_id: 220541
 num_pages: '320'
 review_rating: '5'
 started_at: ''

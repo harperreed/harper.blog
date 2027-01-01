@@ -9,7 +9,9 @@ goodreads_work_id: '2063986'
 image:
 - B082T2DBT3.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B082T2DBT3.01._SCLZZZZZZZ.jpg
+isbn: '9780060929787'
 layout: book
+microblog_id: 220139
 num_pages: '419'
 review_rating: '0'
 started_at: ''

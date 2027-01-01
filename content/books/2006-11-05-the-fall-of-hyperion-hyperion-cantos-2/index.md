@@ -9,7 +9,9 @@ goodreads_work_id: '1882596'
 image:
 - B004G60FWM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004G60FWM.01._SCLZZZZZZZ.jpg
+isbn: '9780553288209'
 layout: book
+microblog_id: 220220
 num_pages: '517'
 related_reads:
 - 2026-12-26-the-fall-of-hyperion

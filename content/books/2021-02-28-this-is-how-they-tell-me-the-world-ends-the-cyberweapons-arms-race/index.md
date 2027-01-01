@@ -9,7 +9,9 @@ goodreads_work_id: '74693396'
 image:
 - B0877D6H28.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0877D6H28.01._SCLZZZZZZZ.jpg
+isbn: '9781635576061'
 layout: book
+microblog_id: 220714
 num_pages: '505'
 review_rating: '5'
 started_at: '2021-02-14T00:00:00-08:00'

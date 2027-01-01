@@ -9,7 +9,9 @@ goodreads_work_id: '26624894'
 image:
 - B00N6PBGRM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00N6PBGRM.01._SCLZZZZZZZ.jpg
+isbn: '9781612194332'
 layout: book
+microblog_id: 220330
 num_pages: '256'
 review_rating: '5'
 started_at: ''

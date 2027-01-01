@@ -9,7 +9,9 @@ goodreads_work_id: '71397598'
 image:
 - B07X7S4NTP.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07X7S4NTP.01._SCLZZZZZZZ.jpg
+isbn: '9780756415129'
 layout: book
+microblog_id: 220705
 num_pages: '432'
 review_rating: '5'
 started_at: '2021-01-19T00:00:00-08:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '45899481'
 image:
 - B083G6VR9S.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B083G6VR9S.01._SCLZZZZZZZ.jpg
+isbn: '9781616962166'
 layout: book
+microblog_id: 220875
 num_pages: '272'
 review_rating: '5'
 started_at: '2022-11-24T00:00:00-08:00'

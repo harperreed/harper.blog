@@ -9,7 +9,9 @@ goodreads_work_id: '81174615'
 image:
 - 1644453169.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/1644453169.01._SCLZZZZZZZ.jpg
+isbn: '9781644453162'
 layout: book
+microblog_id: 38540584
 num_pages: '320'
 review_rating: '5'
 started_at: '2026-06-09T00:00:00-07:00'

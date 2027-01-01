@@ -9,7 +9,9 @@ goodreads_work_id: '19042585'
 image:
 - B0081BU42O.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0081BU42O.01._SCLZZZZZZZ.jpg
+isbn: '9780316212380'
 layout: book
+microblog_id: 38542648
 num_pages: '518'
 review_rating: '5'
 started_at: '2026-04-19T00:00:00-07:00'

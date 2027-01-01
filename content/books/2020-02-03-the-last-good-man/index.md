@@ -9,7 +9,9 @@ goodreads_work_id: '56026785'
 image:
 - B0722LWS24.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0722LWS24.01._SCLZZZZZZZ.jpg
+isbn: '9781937197230'
 layout: book
+microblog_id: 220617
 num_pages: null
 review_rating: '5'
 started_at: '2020-02-01T00:00:00-08:00'

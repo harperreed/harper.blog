@@ -9,7 +9,9 @@ goodreads_work_id: '88729204'
 image:
 - B08X8V2V7Y.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08X8V2V7Y.01._SCLZZZZZZZ.jpg
+isbn: '9780393881059'
 layout: book
+microblog_id: 220857
 num_pages: null
 review_rating: '5'
 started_at: '2022-09-29T00:00:00-07:00'

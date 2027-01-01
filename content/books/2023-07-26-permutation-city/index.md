@@ -9,7 +9,9 @@ goodreads_work_id: '1270567'
 image:
 - B00FDWCPV2.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00FDWCPV2.01._SCLZZZZZZZ.jpg
+isbn: '9781922240088'
 layout: book
+microblog_id: 220930
 num_pages: '293'
 review_rating: '5'
 started_at: '2023-07-21T00:00:00-07:00'

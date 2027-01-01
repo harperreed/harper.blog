@@ -9,7 +9,9 @@ goodreads_work_id: '98826696'
 image:
 - B0BGQ5ZCMD.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BGQ5ZCMD.01._SCLZZZZZZZ.jpg
+isbn: '9781662509452'
 layout: book
+microblog_id: 220872
 num_pages: '59'
 review_rating: '5'
 started_at: '2022-11-18T00:00:00-08:00'

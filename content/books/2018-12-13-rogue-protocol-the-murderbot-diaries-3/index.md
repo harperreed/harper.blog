@@ -9,7 +9,9 @@ goodreads_work_id: '56934596'
 image:
 - B0756JSWGL.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0756JSWGL.01._SCLZZZZZZZ.jpg
+isbn: '9781250185433'
 layout: book
+microblog_id: 220501
 num_pages: '150'
 review_rating: '5'
 started_at: '2018-12-13T00:00:00-08:00'

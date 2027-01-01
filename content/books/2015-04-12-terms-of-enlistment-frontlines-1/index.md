@@ -9,7 +9,9 @@ goodreads_work_id: '24585130'
 image:
 - B00CIXX144.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00CIXX144.01._SCLZZZZZZZ.jpg
+isbn: '9781477859780'
 layout: book
+microblog_id: 220333
 num_pages: null
 review_rating: '5'
 started_at: ''

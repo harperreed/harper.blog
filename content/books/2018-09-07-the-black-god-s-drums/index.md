@@ -9,7 +9,9 @@ goodreads_work_id: '58277606'
 image:
 - B0791JV58Z.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0791JV58Z.01._SCLZZZZZZZ.jpg
+isbn: '9781250294708'
 layout: book
+microblog_id: 220481
 num_pages: '112'
 review_rating: '0'
 started_at: '2018-09-07T00:00:00-07:00'

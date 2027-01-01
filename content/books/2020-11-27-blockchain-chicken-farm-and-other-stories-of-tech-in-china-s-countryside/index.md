@@ -9,7 +9,9 @@ goodreads_work_id: '75365897'
 image:
 - B084M1SVMC.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B084M1SVMC.01._SCLZZZZZZZ.jpg
+isbn: '9780374721251'
 layout: book
+microblog_id: 220686
 num_pages: '243'
 review_rating: '5'
 started_at: '2020-11-20T00:00:00-08:00'

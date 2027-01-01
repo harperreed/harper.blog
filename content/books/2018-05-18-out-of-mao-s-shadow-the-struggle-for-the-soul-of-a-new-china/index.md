@@ -9,7 +9,9 @@ goodreads_work_id: '2425710'
 image:
 - B001B8NWGY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B001B8NWGY.01._SCLZZZZZZZ.jpg
+isbn: '9781416579892'
 layout: book
+microblog_id: 220457
 num_pages: null
 review_rating: '5'
 started_at: '2018-05-12T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '210659078'
 image:
 - B0CY1D8G7K.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CY1D8G7K.01._SCLZZZZZZZ.jpg
+isbn: '9780593818756'
 layout: book
+microblog_id: 221036
 num_pages: '301'
 review_rating: '5'
 started_at: '2025-01-02T00:00:00-08:00'

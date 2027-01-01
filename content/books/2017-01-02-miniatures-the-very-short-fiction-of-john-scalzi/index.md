@@ -9,7 +9,9 @@ goodreads_work_id: '51914336'
 image:
 - B01NCF8YH6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01NCF8YH6.01._SCLZZZZZZZ.jpg
+isbn: '9781596068131'
 layout: book
+microblog_id: 220401
 num_pages: '104'
 review_rating: '4'
 started_at: '2016-12-30T00:00:00-08:00'

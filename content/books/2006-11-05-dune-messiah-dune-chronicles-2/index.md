@@ -9,7 +9,9 @@ goodreads_work_id: '3634570'
 image:
 - B0011UGNDG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0011UGNDG.01._SCLZZZZZZZ.jpg
+isbn: '9780441172696'
 layout: book
+microblog_id: 220153
 num_pages: '331'
 review_rating: '0'
 started_at: ''

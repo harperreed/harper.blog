@@ -9,7 +9,9 @@ goodreads_work_id: '50442846'
 image:
 - 0765393107.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/0765393107.01._SCLZZZZZZZ.jpg
+isbn: '9780765393104'
 layout: book
+microblog_id: 220444
 num_pages: '176'
 review_rating: '5'
 started_at: '2018-02-17T00:00:00-08:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '98736142'
 image:
 - B0BHTN6TL6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BHTN6TL6.01._SCLZZZZZZZ.jpg
+isbn: '9781982155315'
 layout: book
+microblog_id: 220962
 num_pages: '352'
 review_rating: '5'
 started_at: ''

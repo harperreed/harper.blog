@@ -9,7 +9,9 @@ goodreads_work_id: '256181652'
 image:
 - 075642013X.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/075642013X.01._SCLZZZZZZZ.jpg
+isbn: '9780756420130'
 layout: book
+microblog_id: 38540587
 num_pages: null
 review_rating: '5'
 started_at: '2026-06-29T00:00:00-07:00'

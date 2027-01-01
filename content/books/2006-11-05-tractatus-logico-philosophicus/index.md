@@ -9,7 +9,9 @@ goodreads_work_id: '3157863'
 image:
 - 0203010345.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/0203010345.01._SCLZZZZZZZ.jpg
+isbn: '9780415028257'
 layout: book
+microblog_id: 220253
 num_pages: '89'
 review_rating: '0'
 started_at: ''

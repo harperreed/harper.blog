@@ -9,7 +9,9 @@ goodreads_work_id: '31461483'
 image:
 - B0176PDIHS.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0176PDIHS.01._SCLZZZZZZZ.jpg
+isbn: '9781466889859'
 layout: book
+microblog_id: 220388
 num_pages: '241'
 review_rating: '5'
 started_at: '2016-07-07T00:00:00-07:00'

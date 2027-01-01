@@ -9,7 +9,9 @@ goodreads_work_id: '94200038'
 image:
 - B09NTKJLDQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09NTKJLDQ.01._SCLZZZZZZZ.jpg
+isbn: '9780374603311'
 layout: book
+microblog_id: 220999
 num_pages: null
 review_rating: '5'
 started_at: ''

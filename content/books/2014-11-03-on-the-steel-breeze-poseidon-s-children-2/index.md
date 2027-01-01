@@ -9,7 +9,9 @@ goodreads_work_id: '21759781'
 image:
 - B00H2V6IN8.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00H2V6IN8.01._SCLZZZZZZZ.jpg
+isbn: '9780698146624'
 layout: book
+microblog_id: 220305
 num_pages: '519'
 review_rating: '5'
 started_at: ''

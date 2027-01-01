@@ -9,7 +9,9 @@ goodreads_work_id: '1994708'
 image:
 - B00BH0VSM6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00BH0VSM6.01._SCLZZZZZZZ.jpg
+isbn: '9780345807106'
 layout: book
+microblog_id: 220449
 num_pages: '331'
 review_rating: '5'
 started_at: '2018-03-21T00:00:00-07:00'

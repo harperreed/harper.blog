@@ -9,7 +9,9 @@ goodreads_work_id: '78466518'
 image:
 - B08681BNKV.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08681BNKV.01._SCLZZZZZZZ.jpg
+isbn: '9780735224667'
 layout: book
+microblog_id: 220679
 num_pages: '464'
 review_rating: '5'
 started_at: '2020-11-03T00:00:00-08:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '1774510'
 image:
 - B000FC1GJW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000FC1GJW.01._SCLZZZZZZZ.jpg
+isbn: '9780440238157'
 layout: book
+microblog_id: 220214
 num_pages: '465'
 review_rating: '0'
 started_at: ''

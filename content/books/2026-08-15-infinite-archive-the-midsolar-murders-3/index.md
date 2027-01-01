@@ -9,7 +9,9 @@ goodreads_work_id: '215645240'
 image:
 - B0CW1HHVD5.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CW1HHVD5.01._SCLZZZZZZZ.jpg
+isbn: '9780593098165'
 layout: book
+microblog_id: 38540623
 num_pages: '346'
 review_rating: '5'
 started_at: '2026-08-10T00:00:00-07:00'

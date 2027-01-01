@@ -9,7 +9,9 @@ goodreads_work_id: '1813695'
 image:
 - B000FC1KIY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000FC1KIY.01._SCLZZZZZZZ.jpg
+isbn: '9780375726057'
 layout: book
+microblog_id: 220212
 num_pages: '210'
 review_rating: '0'
 started_at: ''

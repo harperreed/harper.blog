@@ -9,7 +9,9 @@ goodreads_work_id: '939142'
 image:
 - B004ZWNQP0.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004ZWNQP0.01._SCLZZZZZZZ.jpg
+isbn: '9780140265729'
 layout: book
+microblog_id: 220184
 num_pages: '268'
 review_rating: '0'
 started_at: ''

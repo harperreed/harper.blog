@@ -9,7 +9,9 @@ goodreads_work_id: '197724652'
 image:
 - B0CGRZ97VZ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CGRZ97VZ.01._SCLZZZZZZZ.jpg
+isbn: '9780374610616'
 layout: book
+microblog_id: 220989
 num_pages: '432'
 review_rating: '5'
 started_at: ''

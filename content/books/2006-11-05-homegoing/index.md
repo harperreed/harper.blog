@@ -9,7 +9,9 @@ goodreads_work_id: '973999'
 image:
 - B084KHSCVZ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B084KHSCVZ.01._SCLZZZZZZZ.jpg
+isbn: '9780345365507'
 layout: book
+microblog_id: 220170
 num_pages: '283'
 review_rating: '0'
 started_at: ''

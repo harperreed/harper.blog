@@ -9,7 +9,9 @@ goodreads_work_id: '14366'
 image:
 - B0013TX6FI.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0013TX6FI.01._SCLZZZZZZZ.jpg
+isbn: '9780316095839'
 layout: book
+microblog_id: 38542646
 num_pages: '545'
 review_rating: '5'
 started_at: '2026-02-23T00:00:00-08:00'

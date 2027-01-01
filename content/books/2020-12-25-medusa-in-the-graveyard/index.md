@@ -9,7 +9,9 @@ goodreads_work_id: '64836417'
 image:
 - B07GVBYHX8.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07GVBYHX8.01._SCLZZZZZZZ.jpg
+isbn: '9781250169358'
 layout: book
+microblog_id: 220691
 num_pages: '288'
 review_rating: '5'
 started_at: '2020-12-23T00:00:00-08:00'

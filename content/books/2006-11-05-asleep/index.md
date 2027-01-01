@@ -9,7 +9,9 @@ goodreads_work_id: '49020'
 image:
 - B01I8S3YS0.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01I8S3YS0.01._SCLZZZZZZZ.jpg
+isbn: '9780802116697'
 layout: book
+microblog_id: 220136
 num_pages: '177'
 review_rating: '0'
 started_at: ''

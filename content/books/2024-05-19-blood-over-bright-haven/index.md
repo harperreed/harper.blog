@@ -9,7 +9,9 @@ goodreads_work_id: '90736001'
 image:
 - B0CVLFJMV2.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CVLFJMV2.01._SCLZZZZZZZ.jpg
+isbn: '9780593873366'
 layout: book
+microblog_id: 220981
 num_pages: null
 review_rating: '5'
 started_at: ''

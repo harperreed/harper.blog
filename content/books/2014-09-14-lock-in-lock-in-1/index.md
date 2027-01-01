@@ -9,7 +9,9 @@ goodreads_work_id: '26115712'
 image:
 - B00IHCBE1C.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00IHCBE1C.01._SCLZZZZZZZ.jpg
+isbn: '9780765375865'
 layout: book
+microblog_id: 220295
 num_pages: '336'
 review_rating: '5'
 started_at: ''

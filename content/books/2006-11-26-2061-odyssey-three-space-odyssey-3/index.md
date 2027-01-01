@@ -9,7 +9,9 @@ goodreads_work_id: '1426854'
 image:
 - B07XF9ZZWG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07XF9ZZWG.01._SCLZZZZZZZ.jpg
+isbn: '9780345358790'
 layout: book
+microblog_id: 220262
 num_pages: '273'
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '55458316'
 image:
 - B06W9N6F5R.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B06W9N6F5R.01._SCLZZZZZZZ.jpg
+isbn: '9781101871560'
 layout: book
+microblog_id: 220897
 num_pages: null
 review_rating: '5'
 started_at: '2023-03-10T00:00:00-08:00'

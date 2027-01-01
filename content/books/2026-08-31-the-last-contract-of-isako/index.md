@@ -9,7 +9,9 @@ goodreads_work_id: '144449826'
 image:
 - B0FPCBH5NG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0FPCBH5NG.01._SCLZZZZZZZ.jpg
+isbn: '9780316568661'
 layout: book
+microblog_id: 38542652
 num_pages: null
 review_rating: '5'
 started_at: '2026-08-24T00:00:00-07:00'

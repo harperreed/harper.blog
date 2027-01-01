@@ -9,7 +9,9 @@ goodreads_work_id: '95223708'
 image:
 - B0B6YZQ2WC.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0B6YZQ2WC.01._SCLZZZZZZZ.jpg
+isbn: '9780756416621'
 layout: book
+microblog_id: 220975
 num_pages: null
 review_rating: '5'
 started_at: ''

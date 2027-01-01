@@ -9,7 +9,9 @@ goodreads_work_id: '69182405'
 image:
 - B07PZ2B85Y.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07PZ2B85Y.01._SCLZZZZZZZ.jpg
+isbn: '9780393652253'
 layout: book
+microblog_id: 220593
 num_pages: '410'
 review_rating: '5'
 started_at: '2019-11-05T00:00:00-08:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '281214'
 image:
 - B00XAQ1N2K.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00XAQ1N2K.01._SCLZZZZZZZ.jpg
+isbn: '9780571212156'
 layout: book
+microblog_id: 220183
 num_pages: '180'
 review_rating: '0'
 started_at: ''

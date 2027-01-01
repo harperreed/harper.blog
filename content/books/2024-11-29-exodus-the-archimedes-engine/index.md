@@ -9,7 +9,9 @@ goodreads_work_id: '211692605'
 image:
 - B0CSW9BK5C.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CSW9BK5C.01._SCLZZZZZZZ.jpg
+isbn: '9780593357675'
 layout: book
+microblog_id: 221026
 num_pages: '912'
 review_rating: '4'
 started_at: '2024-10-18T00:00:00-07:00'

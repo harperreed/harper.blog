@@ -9,7 +9,9 @@ goodreads_work_id: '2057170'
 image:
 - B0041D8UKE.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0041D8UKE.01._SCLZZZZZZZ.jpg
+isbn: '9780375718946'
 layout: book
+microblog_id: 220129
 num_pages: '353'
 review_rating: '0'
 started_at: ''

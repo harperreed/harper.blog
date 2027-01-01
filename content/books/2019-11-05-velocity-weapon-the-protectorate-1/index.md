@@ -9,7 +9,9 @@ goodreads_work_id: '64190668'
 image:
 - B07G73ZJTB.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07G73ZJTB.01._SCLZZZZZZZ.jpg
+isbn: '9780316419604'
 layout: book
+microblog_id: 220591
 num_pages: '544'
 review_rating: '5'
 started_at: '2019-10-30T00:00:00-07:00'

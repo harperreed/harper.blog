@@ -9,7 +9,9 @@ goodreads_work_id: '2234422'
 image:
 - 0671720988.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/0671720988.01._SCLZZZZZZZ.jpg
+isbn: '9780671720988'
 layout: book
+microblog_id: 220130
 num_pages: '545'
 review_rating: '0'
 started_at: ''

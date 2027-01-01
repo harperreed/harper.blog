@@ -9,7 +9,9 @@ goodreads_work_id: '45466455'
 image:
 - B013CANCLI.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B013CANCLI.01._SCLZZZZZZZ.jpg
+isbn: '9780062356062'
 layout: book
+microblog_id: 220378
 num_pages: '368'
 review_rating: '4'
 started_at: ''

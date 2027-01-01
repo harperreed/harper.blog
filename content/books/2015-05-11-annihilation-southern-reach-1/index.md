@@ -9,7 +9,9 @@ goodreads_work_id: '24946895'
 image:
 - B00EGJ32A6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00EGJ32A6.01._SCLZZZZZZZ.jpg
+isbn: '9780374710774'
 layout: book
+microblog_id: 220344
 num_pages: '210'
 review_rating: '5'
 started_at: ''

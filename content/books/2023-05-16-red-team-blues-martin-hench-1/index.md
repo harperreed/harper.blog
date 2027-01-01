@@ -9,7 +9,9 @@ goodreads_work_id: '95090910'
 image:
 - B09XL7Y7BQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09XL7Y7BQ.01._SCLZZZZZZZ.jpg
+isbn: '9781250865861'
 layout: book
+microblog_id: 220914
 num_pages: null
 review_rating: '5'
 started_at: ''

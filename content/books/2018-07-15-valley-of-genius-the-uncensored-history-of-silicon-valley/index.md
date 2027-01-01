@@ -9,7 +9,9 @@ goodreads_work_id: '58071511'
 image:
 - B0769XXGXX.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0769XXGXX.01._SCLZZZZZZZ.jpg
+isbn: '9781455559015'
 layout: book
+microblog_id: 220467
 num_pages: null
 review_rating: '5'
 started_at: '2018-07-11T00:00:00-07:00'

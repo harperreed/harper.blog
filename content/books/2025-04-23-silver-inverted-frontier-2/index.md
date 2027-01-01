@@ -9,7 +9,9 @@ goodreads_work_id: '73805045'
 image:
 - B07Z5FXGNL.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07Z5FXGNL.01._SCLZZZZZZZ.jpg
+isbn: '9781937197292'
 layout: book
+microblog_id: 221213
 num_pages: null
 review_rating: '5'
 started_at: ''

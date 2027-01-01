@@ -9,7 +9,9 @@ goodreads_work_id: '49898123'
 image:
 - B01KT7YTO6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01KT7YTO6.01._SCLZZZZZZZ.jpg
+isbn: '9780316262347'
 layout: book
+microblog_id: 220407
 num_pages: '624'
 review_rating: '5'
 started_at: '2017-04-08T00:00:00-07:00'

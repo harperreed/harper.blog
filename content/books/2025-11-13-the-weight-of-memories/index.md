@@ -9,7 +9,9 @@ goodreads_work_id: '50829916'
 image:
 - B01HW6R2Y6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01HW6R2Y6.01._SCLZZZZZZZ.jpg
+isbn: '9780765394033'
 layout: book
+microblog_id: 221241
 num_pages: '17'
 review_rating: '5'
 started_at: '2025-11-13T00:00:00-08:00'

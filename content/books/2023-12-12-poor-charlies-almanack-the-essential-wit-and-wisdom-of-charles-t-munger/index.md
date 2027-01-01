@@ -9,7 +9,9 @@ goodreads_work_id: '3406894'
 image:
 - B0C5TCGPPS.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0C5TCGPPS.01._SCLZZZZZZZ.jpg
+isbn: '9781953953247'
 layout: book
+microblog_id: 220954
 num_pages: null
 review_rating: '5'
 started_at: ''

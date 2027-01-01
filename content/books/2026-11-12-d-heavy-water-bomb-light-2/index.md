@@ -9,7 +9,9 @@ goodreads_work_id: '269745418'
 image:
 - B0GG5L3SZ7.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0GG5L3SZ7.01._SCLZZZZZZZ.jpg
+isbn: '9780062839756'
 layout: book
+microblog_id: 38542654
 num_pages: null
 review_rating: '5'
 started_at: '2026-10-21T00:00:00-07:00'

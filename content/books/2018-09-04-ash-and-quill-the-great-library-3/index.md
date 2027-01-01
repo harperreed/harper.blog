@@ -9,7 +9,9 @@ goodreads_work_id: '51572469'
 image:
 - B01M5CRY9P.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01M5CRY9P.01._SCLZZZZZZZ.jpg
+isbn: '9780698180833'
 layout: book
+microblog_id: 220476
 num_pages: '274'
 review_rating: '5'
 started_at: '2018-09-03T00:00:00-07:00'

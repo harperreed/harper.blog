@@ -9,7 +9,9 @@ goodreads_work_id: '95320019'
 image:
 - B0CN6NCV7P.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CN6NCV7P.01._SCLZZZZZZZ.jpg
+isbn: '9780316525558'
 layout: book
+microblog_id: 221008
 num_pages: null
 review_rating: '5'
 started_at: ''

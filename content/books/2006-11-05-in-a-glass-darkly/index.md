@@ -9,7 +9,9 @@ goodreads_work_id: '1142157'
 image:
 - B076B1C5WV.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B076B1C5WV.01._SCLZZZZZZZ.jpg
+isbn: '9780192839473'
 layout: book
+microblog_id: 220175
 num_pages: '384'
 review_rating: '0'
 started_at: ''

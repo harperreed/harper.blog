@@ -9,7 +9,9 @@ goodreads_work_id: '44534204'
 image:
 - B00TBKUXES.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00TBKUXES.01._SCLZZZZZZZ.jpg
+isbn: '9781481440981'
 layout: book
+microblog_id: 220573
 num_pages: null
 review_rating: '4'
 started_at: '2019-08-26T00:00:00-07:00'

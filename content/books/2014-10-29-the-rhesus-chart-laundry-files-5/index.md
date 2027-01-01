@@ -9,7 +9,9 @@ goodreads_work_id: '25632880'
 image:
 - B00G3L7YT0.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00G3L7YT0.01._SCLZZZZZZZ.jpg
+isbn: '9780698140288'
 layout: book
+microblog_id: 220303
 num_pages: '368'
 review_rating: '5'
 started_at: ''

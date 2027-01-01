@@ -9,7 +9,9 @@ goodreads_work_id: '155375386'
 image:
 - B0C3C886FY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0C3C886FY.01._SCLZZZZZZZ.jpg
+isbn: '9780593537626'
 layout: book
+microblog_id: 221041
 num_pages: '352'
 review_rating: '5'
 started_at: '2025-01-20T00:00:00-08:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '729410'
 image:
 - B0056QYSKG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0056QYSKG.01._SCLZZZZZZZ.jpg
+isbn: '9780385265560'
 layout: book
+microblog_id: 220269
 num_pages: '323'
 review_rating: '0'
 started_at: ''

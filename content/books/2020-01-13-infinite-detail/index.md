@@ -9,7 +9,9 @@ goodreads_work_id: '62223063'
 image:
 - B07GD9WB59.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07GD9WB59.01._SCLZZZZZZZ.jpg
+isbn: '9780374718602'
 layout: book
+microblog_id: 220614
 num_pages: '386'
 review_rating: '5'
 started_at: ''

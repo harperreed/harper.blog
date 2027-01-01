@@ -9,7 +9,9 @@ goodreads_work_id: '42710963'
 image:
 - B00NDTS7NC.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00NDTS7NC.01._SCLZZZZZZZ.jpg
+isbn: '9780553418309'
 layout: book
+microblog_id: 220362
 num_pages: null
 review_rating: '5'
 started_at: '2015-09-08T00:00:00-07:00'

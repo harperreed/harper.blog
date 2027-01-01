@@ -9,7 +9,9 @@ goodreads_work_id: '1882772'
 image:
 - B07XD75HGV.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07XD75HGV.01._SCLZZZZZZZ.jpg
+isbn: '9780553287899'
 layout: book
+microblog_id: 220638
 num_pages: '245'
 review_rating: '5'
 started_at: '2020-06-13T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '513838'
 image:
 - B000O76ONG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000O76ONG.01._SCLZZZZZZZ.jpg
+isbn: '9780441007554'
 layout: book
+microblog_id: 220131
 num_pages: '278'
 review_rating: '0'
 started_at: ''

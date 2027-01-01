@@ -9,7 +9,9 @@ goodreads_work_id: '164040243'
 image:
 - B0C5DNW987.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0C5DNW987.01._SCLZZZZZZZ.jpg
+isbn: '9781324074342'
 layout: book
+microblog_id: 220939
 num_pages: null
 review_rating: '4'
 started_at: '2023-10-07T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '50830817'
 image:
 - B01GI6S7EK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01GI6S7EK.01._SCLZZZZZZZ.jpg
+isbn: '9780393254600'
 layout: book
+microblog_id: 220399
 num_pages: null
 review_rating: '5'
 started_at: '2016-12-15T00:00:00-08:00'

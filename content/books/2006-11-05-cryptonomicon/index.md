@@ -9,7 +9,9 @@ goodreads_work_id: '1166797'
 image:
 - B000FC11A6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000FC11A6.01._SCLZZZZZZZ.jpg
+isbn: '9780380973460'
 layout: book
+microblog_id: 220148
 num_pages: '918'
 review_rating: '0'
 started_at: ''

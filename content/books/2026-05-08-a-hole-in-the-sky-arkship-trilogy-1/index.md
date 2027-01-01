@@ -9,7 +9,9 @@ goodreads_work_id: '88993947'
 image:
 - B0F5PJ7F2M.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0F5PJ7F2M.01._SCLZZZZZZZ.jpg
+isbn: '9781836730101'
 layout: book
+microblog_id: 38540580
 num_pages: null
 review_rating: '5'
 started_at: '2026-05-06T00:00:00-07:00'

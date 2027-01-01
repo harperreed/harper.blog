@@ -9,7 +9,9 @@ goodreads_work_id: '43969681'
 image:
 - B00TIZFO2W.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00TIZFO2W.01._SCLZZZZZZZ.jpg
+isbn: '9780393241938'
 layout: book
+microblog_id: 220374
 num_pages: '352'
 review_rating: '5'
 started_at: '2016-03-26T00:00:00-07:00'

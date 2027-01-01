@@ -9,7 +9,9 @@ goodreads_work_id: '94147021'
 image:
 - B09N6T2C56.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09N6T2C56.01._SCLZZZZZZZ.jpg
+isbn: '9780593183649'
 layout: book
+microblog_id: 220893
 num_pages: null
 review_rating: '5'
 started_at: '2023-02-01T00:00:00-08:00'

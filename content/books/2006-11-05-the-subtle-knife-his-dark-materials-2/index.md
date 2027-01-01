@@ -9,7 +9,9 @@ goodreads_work_id: '1570229'
 image:
 - 0440418615.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/0440418615.01._SCLZZZZZZZ.jpg
+isbn: '9780440238140'
 layout: book
+microblog_id: 220243
 num_pages: '288'
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '58029884'
 image:
 - B078X1KJ28.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B078X1KJ28.01._SCLZZZZZZZ.jpg
+isbn: '9780374717117'
 layout: book
+microblog_id: 220576
 num_pages: '267'
 review_rating: '5'
 started_at: '2019-09-19T00:00:00-07:00'

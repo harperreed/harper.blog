@@ -9,7 +9,9 @@ goodreads_work_id: '45673821'
 image:
 - B00NLLVAY0.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00NLLVAY0.01._SCLZZZZZZZ.jpg
+isbn: '9780062233127'
 layout: book
+microblog_id: 220446
 num_pages: null
 review_rating: '5'
 started_at: '2018-02-26T00:00:00-08:00'

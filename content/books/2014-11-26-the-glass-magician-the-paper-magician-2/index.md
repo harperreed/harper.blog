@@ -9,7 +9,9 @@ goodreads_work_id: '41739586'
 image:
 - B00K89FZLW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00K89FZLW.01._SCLZZZZZZZ.jpg
+isbn: '9781477875933'
 layout: book
+microblog_id: 220317
 num_pages: '224'
 review_rating: '5'
 started_at: ''

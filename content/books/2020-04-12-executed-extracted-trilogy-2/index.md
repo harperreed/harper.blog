@@ -9,7 +9,9 @@ goodreads_work_id: '54831121'
 image:
 - B01N0QQWCL.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01N0QQWCL.01._SCLZZZZZZZ.jpg
+isbn: '9781477828816'
 layout: book
+microblog_id: 220635
 num_pages: '398'
 review_rating: '5'
 started_at: '2020-04-07T00:00:00-07:00'

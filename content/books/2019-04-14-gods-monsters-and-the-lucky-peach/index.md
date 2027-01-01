@@ -9,7 +9,9 @@ goodreads_work_id: '57810004'
 image:
 - B0756JDSZM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0756JDSZM.01._SCLZZZZZZZ.jpg
+isbn: '9781250163844'
 layout: book
+microblog_id: 220529
 num_pages: '233'
 review_rating: '5'
 started_at: '2019-04-06T00:00:00-07:00'

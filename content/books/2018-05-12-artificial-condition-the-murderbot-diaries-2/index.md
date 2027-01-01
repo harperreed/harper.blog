@@ -9,7 +9,9 @@ goodreads_work_id: '56357518'
 image:
 - B075DGHHQL.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B075DGHHQL.01._SCLZZZZZZZ.jpg
+isbn: '9781250186935'
 layout: book
+microblog_id: 220456
 num_pages: '149'
 review_rating: '5'
 started_at: '2018-05-11T00:00:00-07:00'

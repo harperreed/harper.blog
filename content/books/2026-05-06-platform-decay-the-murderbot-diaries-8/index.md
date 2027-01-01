@@ -9,7 +9,9 @@ goodreads_work_id: '252979352'
 image:
 - B0FMSC5S4W.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0FMSC5S4W.01._SCLZZZZZZZ.jpg
+isbn: '9781250827012'
 layout: book
+microblog_id: 38540579
 num_pages: '243'
 review_rating: '5'
 started_at: '2026-05-05T00:00:00-07:00'

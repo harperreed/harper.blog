@@ -9,7 +9,9 @@ goodreads_work_id: '209357558'
 image:
 - B0CQHL1XV7.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CQHL1XV7.01._SCLZZZZZZZ.jpg
+isbn: '9781250285713'
 layout: book
+microblog_id: 221228
 num_pages: null
 review_rating: '5'
 started_at: '2025-07-16T00:00:00-07:00'

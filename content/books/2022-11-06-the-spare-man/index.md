@@ -9,7 +9,9 @@ goodreads_work_id: '65396105'
 image:
 - B09CNDXYW3.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09CNDXYW3.01._SCLZZZZZZZ.jpg
+isbn: '9781250829160'
 layout: book
+microblog_id: 220865
 num_pages: '384'
 review_rating: '5'
 started_at: '2022-11-03T00:00:00-07:00'

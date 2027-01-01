@@ -9,7 +9,9 @@ goodreads_work_id: '15748041'
 image:
 - B009QJMFFE.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B009QJMFFE.01._SCLZZZZZZZ.jpg
+isbn: '9781935654957'
 layout: book
+microblog_id: 220859
 num_pages: null
 review_rating: '5'
 started_at: '2022-10-07T00:00:00-07:00'

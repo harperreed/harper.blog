@@ -9,7 +9,9 @@ goodreads_work_id: '2605977'
 image:
 - B00VPX20KE.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00VPX20KE.01._SCLZZZZZZZ.jpg
+isbn: '9780312862077'
 layout: book
+microblog_id: 220254
 num_pages: '352'
 review_rating: '0'
 started_at: ''

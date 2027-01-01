@@ -9,7 +9,9 @@ goodreads_work_id: '50700'
 image:
 - B000SEIK2S.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000SEIK2S.01._SCLZZZZZZZ.jpg
+isbn: '9780765315243'
 layout: book
+microblog_id: 220264
 num_pages: '320'
 review_rating: '0'
 started_at: ''

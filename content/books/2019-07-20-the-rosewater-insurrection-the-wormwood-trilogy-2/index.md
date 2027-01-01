@@ -9,7 +9,9 @@ goodreads_work_id: '63294872'
 image:
 - B07F67PVJ7.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07F67PVJ7.01._SCLZZZZZZZ.jpg
+isbn: '9780316449069'
 layout: book
+microblog_id: 220562
 num_pages: null
 review_rating: '5'
 started_at: '2019-07-20T00:00:00-07:00'

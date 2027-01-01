@@ -9,7 +9,9 @@ goodreads_work_id: '56883331'
 image:
 - B078X294FQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B078X294FQ.01._SCLZZZZZZZ.jpg
+isbn: '9781466875135'
 layout: book
+microblog_id: 220494
 num_pages: '464'
 review_rating: '5'
 started_at: '2018-11-02T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '929009'
 image:
 - B00TOT9LDK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00TOT9LDK.01._SCLZZZZZZZ.jpg
+isbn: '9780316387330'
 layout: book
+microblog_id: 220917
 num_pages: null
 review_rating: '5'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '65396089'
 image:
 - B07X17XSPS.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07X17XSPS.01._SCLZZZZZZZ.jpg
+isbn: '9781250236487'
 layout: book
+microblog_id: 220659
 num_pages: '538'
 review_rating: '5'
 started_at: '2020-07-20T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '51434778'
 image:
 - B01HIKCA52.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01HIKCA52.01._SCLZZZZZZZ.jpg
+isbn: '9781503996861'
 layout: book
+microblog_id: 220634
 num_pages: '400'
 review_rating: '5'
 started_at: ''

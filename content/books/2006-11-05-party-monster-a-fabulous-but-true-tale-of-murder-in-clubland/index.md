@@ -9,7 +9,9 @@ goodreads_work_id: '262036'
 image:
 - B00ADSBYTK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00ADSBYTK.01._SCLZZZZZZZ.jpg
+isbn: '9780743259828'
 layout: book
+microblog_id: 220194
 num_pages: '287'
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '1977713'
 image:
 - B09WWMB1FQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09WWMB1FQ.01._SCLZZZZZZZ.jpg
+isbn: '9780895267153'
 layout: book
+microblog_id: 220182
 num_pages: null
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '211948288'
 image:
 - B0CT82PWJX.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CT82PWJX.01._SCLZZZZZZZ.jpg
+isbn: '9780593833506'
 layout: book
+microblog_id: 221047
 num_pages: null
 review_rating: '5'
 started_at: '2024-12-10T00:00:00-08:00'

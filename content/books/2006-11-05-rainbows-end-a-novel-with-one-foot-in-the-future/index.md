@@ -9,7 +9,9 @@ goodreads_work_id: '3101132'
 image:
 - B004M8SR2O.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004M8SR2O.01._SCLZZZZZZZ.jpg
+isbn: '9780312856847'
 layout: book
+microblog_id: 220201
 num_pages: null
 review_rating: '4'
 started_at: ''

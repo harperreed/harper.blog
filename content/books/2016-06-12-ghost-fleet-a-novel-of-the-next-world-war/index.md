@@ -9,7 +9,9 @@ goodreads_work_id: '42295119'
 image:
 - B00LZ7GOI4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00LZ7GOI4.01._SCLZZZZZZZ.jpg
+isbn: '9780544142848'
 layout: book
+microblog_id: 220385
 num_pages: '404'
 review_rating: '5'
 started_at: ''

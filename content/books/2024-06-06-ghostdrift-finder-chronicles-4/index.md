@@ -9,7 +9,9 @@ goodreads_work_id: '200934092'
 image:
 - B0CGTH4CLX.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CGTH4CLX.01._SCLZZZZZZZ.jpg
+isbn: '9780756418885'
 layout: book
+microblog_id: 220986
 num_pages: '384'
 review_rating: '5'
 started_at: ''

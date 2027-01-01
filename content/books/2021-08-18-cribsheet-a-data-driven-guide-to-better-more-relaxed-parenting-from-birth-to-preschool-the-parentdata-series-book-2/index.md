@@ -9,7 +9,9 @@ goodreads_work_id: '62221619'
 image:
 - B07FZPTDJ3.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07FZPTDJ3.01._SCLZZZZZZZ.jpg
+isbn: '9780525559269'
 layout: book
+microblog_id: 220769
 num_pages: null
 review_rating: '5'
 started_at: '2021-08-15T00:00:00-07:00'

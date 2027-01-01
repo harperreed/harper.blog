@@ -9,7 +9,9 @@ goodreads_work_id: '87575713'
 image:
 - B08YMGW2T8.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08YMGW2T8.01._SCLZZZZZZZ.jpg
+isbn: '9781597806602'
 layout: book
+microblog_id: 220820
 num_pages: '444'
 review_rating: '5'
 started_at: '2022-05-01T00:00:00-07:00'

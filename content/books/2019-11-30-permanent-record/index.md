@@ -9,7 +9,9 @@ goodreads_work_id: '71198843'
 image:
 - B07STQPGH6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07STQPGH6.01._SCLZZZZZZZ.jpg
+isbn: '9781250237248'
 layout: book
+microblog_id: 220600
 num_pages: '306'
 review_rating: '5'
 started_at: '2019-11-25T00:00:00-08:00'

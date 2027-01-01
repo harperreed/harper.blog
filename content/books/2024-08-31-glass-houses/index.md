@@ -9,7 +9,9 @@ goodreads_work_id: '197724518'
 image:
 - B0CJBKR6CJ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CJBKR6CJ.01._SCLZZZZZZZ.jpg
+isbn: '9781466889866'
 layout: book
+microblog_id: 221009
 num_pages: '288'
 review_rating: '5'
 started_at: '2024-08-28T00:00:00-07:00'

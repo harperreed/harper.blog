@@ -9,7 +9,9 @@ goodreads_work_id: '5672'
 image:
 - B000FCK9OK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000FCK9OK.01._SCLZZZZZZZ.jpg
+isbn: '9780452011670'
 layout: book
+microblog_id: 220232
 num_pages: null
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '97797743'
 image:
 - B0BBC8LG9P.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BBC8LG9P.01._SCLZZZZZZZ.jpg
+isbn: '9780374601188'
 layout: book
+microblog_id: 221001
 num_pages: null
 review_rating: '4'
 started_at: ''

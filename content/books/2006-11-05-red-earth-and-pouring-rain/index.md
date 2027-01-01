@@ -9,7 +9,9 @@ goodreads_work_id: '159892'
 image:
 - B004ZGZDCU.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B004ZGZDCU.01._SCLZZZZZZZ.jpg
+isbn: '9780316132930'
 layout: book
+microblog_id: 220202
 num_pages: '542'
 review_rating: '0'
 started_at: ''

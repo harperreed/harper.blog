@@ -9,7 +9,9 @@ goodreads_work_id: '56816428'
 image:
 - B07MNH9RMW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07MNH9RMW.01._SCLZZZZZZZ.jpg
+isbn: '9781534437432'
 layout: book
+microblog_id: 220581
 num_pages: null
 review_rating: '5'
 started_at: '2019-10-12T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '61659708'
 image:
 - B07D2BHVW6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07D2BHVW6.01._SCLZZZZZZZ.jpg
+isbn: '9781250301154'
 layout: book
+microblog_id: 220795
 num_pages: null
 review_rating: '5'
 started_at: ''

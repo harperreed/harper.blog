@@ -9,7 +9,9 @@ goodreads_work_id: '55477512'
 image:
 - B06WPBWQMM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B06WPBWQMM.01._SCLZZZZZZZ.jpg
+isbn: '9780765393135'
 layout: book
+microblog_id: 220445
 num_pages: '208'
 review_rating: '5'
 started_at: '2018-02-17T00:00:00-08:00'

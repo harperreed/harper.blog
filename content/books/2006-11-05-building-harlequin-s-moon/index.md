@@ -9,7 +9,9 @@ goodreads_work_id: '906153'
 image:
 - B003GY0KNY.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B003GY0KNY.01._SCLZZZZZZZ.jpg
+isbn: '9780765351296'
 layout: book
+microblog_id: 220141
 num_pages: '501'
 review_rating: '0'
 started_at: ''

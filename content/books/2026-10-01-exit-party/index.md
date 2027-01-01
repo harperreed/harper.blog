@@ -9,7 +9,9 @@ goodreads_work_id: '260919389'
 image:
 - B0G777JLNG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0G777JLNG.01._SCLZZZZZZZ.jpg
+isbn: '9780593321478'
 layout: book
+microblog_id: 38540629
 num_pages: null
 review_rating: '5'
 started_at: '2026-09-29T00:00:00-07:00'

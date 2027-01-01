@@ -9,7 +9,9 @@ goodreads_work_id: '120178902'
 image:
 - B0BZ5Y513V.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BZ5Y513V.01._SCLZZZZZZZ.jpg
+isbn: '9780802161550'
 layout: book
+microblog_id: 221042
 num_pages: null
 review_rating: '5'
 started_at: '2025-01-19T00:00:00-08:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '522872'
 image:
 - B016VCHZP8.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B016VCHZP8.01._SCLZZZZZZZ.jpg
+isbn: '9780765389992'
 layout: book
+microblog_id: 220844
 num_pages: '408'
 review_rating: '5'
 started_at: ''

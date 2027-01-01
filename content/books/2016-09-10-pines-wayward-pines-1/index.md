@@ -9,7 +9,9 @@ goodreads_work_id: '20688937'
 image:
 - B09T8YRT3Z.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09T8YRT3Z.01._SCLZZZZZZZ.jpg
+isbn: '9781612183954'
 layout: book
+microblog_id: 220391
 num_pages: '307'
 review_rating: '5'
 started_at: '2016-09-10T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '208879156'
 image:
 - B0CP7FXC4V.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0CP7FXC4V.01._SCLZZZZZZZ.jpg
+isbn: '9780593446614'
 layout: book
+microblog_id: 221000
 num_pages: null
 review_rating: '5'
 started_at: '2024-07-27T00:00:00-07:00'

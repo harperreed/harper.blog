@@ -9,7 +9,9 @@ goodreads_work_id: '1028204'
 image:
 - B07J44W78R.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07J44W78R.01._SCLZZZZZZZ.jpg
+isbn: '9780345366764'
 layout: book
+microblog_id: 220250
 num_pages: '609'
 review_rating: '0'
 started_at: ''

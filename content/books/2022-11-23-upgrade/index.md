@@ -9,7 +9,9 @@ goodreads_work_id: '93626491'
 image:
 - B09JV9NXXW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09JV9NXXW.01._SCLZZZZZZZ.jpg
+isbn: '9780593157510'
 layout: book
+microblog_id: 220874
 num_pages: '352'
 review_rating: '5'
 started_at: '2022-11-21T00:00:00-08:00'

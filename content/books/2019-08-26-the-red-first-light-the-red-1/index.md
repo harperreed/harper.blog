@@ -9,7 +9,9 @@ goodreads_work_id: '24561453'
 image:
 - B00O65X7ZU.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00O65X7ZU.01._SCLZZZZZZZ.jpg
+isbn: '9781481440943'
 layout: book
+microblog_id: 220571
 num_pages: null
 review_rating: '5'
 started_at: '2019-08-25T00:00:00-07:00'

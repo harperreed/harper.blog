@@ -9,7 +9,9 @@ goodreads_work_id: '140376'
 image:
 - 0553293400.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/0553293400.01._SCLZZZZZZZ.jpg
+isbn: '9780553293401'
 layout: book
+microblog_id: 220267
 num_pages: '272'
 review_rating: '0'
 started_at: ''

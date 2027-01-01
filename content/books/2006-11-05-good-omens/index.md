@@ -9,7 +9,9 @@ goodreads_work_id: '4110990'
 image:
 - B0054LJGWS.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0054LJGWS.01._SCLZZZZZZZ.jpg
+isbn: '9780441003259'
 layout: book
+microblog_id: 220166
 num_pages: '367'
 review_rating: '0'
 started_at: ''

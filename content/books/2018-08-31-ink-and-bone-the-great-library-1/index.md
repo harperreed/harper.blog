@@ -9,7 +9,9 @@ goodreads_work_id: '39934787'
 image:
 - B00OQS4BQQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00OQS4BQQ.01._SCLZZZZZZZ.jpg
+isbn: '9780698180819'
 layout: book
+microblog_id: 220474
 num_pages: '362'
 review_rating: '5'
 started_at: '2018-08-30T00:00:00-07:00'

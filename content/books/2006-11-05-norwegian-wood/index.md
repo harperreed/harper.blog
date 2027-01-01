@@ -9,7 +9,9 @@ goodreads_work_id: '2956680'
 image:
 - B003XT603Q.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B003XT603Q.01._SCLZZZZZZZ.jpg
+isbn: '9780375704024'
 layout: book
+microblog_id: 220192
 num_pages: '296'
 review_rating: '0'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '1148404'
 image:
 - B0C1RYPPZZ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0C1RYPPZZ.01._SCLZZZZZZZ.jpg
+isbn: '9780671638702'
 layout: book
+microblog_id: 220601
 num_pages: '352'
 review_rating: '5'
 started_at: '2019-12-04T00:00:00-08:00'

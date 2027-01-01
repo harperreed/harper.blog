@@ -9,7 +9,9 @@ goodreads_work_id: '90712113'
 image:
 - B0BQGJHG3Q.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BQGJHG3Q.01._SCLZZZZZZZ.jpg
+isbn: '9781250826985'
 layout: book
+microblog_id: 220943
 num_pages: '248'
 review_rating: '5'
 started_at: ''

@@ -9,7 +9,9 @@ goodreads_work_id: '40714614'
 image:
 - B00L4FSVZ6.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00L4FSVZ6.01._SCLZZZZZZZ.jpg
+isbn: '9781610394567'
 layout: book
+microblog_id: 220586
 num_pages: null
 review_rating: '5'
 started_at: '2019-10-18T00:00:00-07:00'

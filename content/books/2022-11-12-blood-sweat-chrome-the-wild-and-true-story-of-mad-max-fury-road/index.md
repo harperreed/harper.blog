@@ -9,7 +9,9 @@ goodreads_work_id: '86555110'
 image:
 - B09292G4MX.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09292G4MX.01._SCLZZZZZZZ.jpg
+isbn: '9780063084360'
 layout: book
+microblog_id: 220866
 num_pages: null
 review_rating: '5'
 started_at: '2022-11-06T00:00:00-07:00'

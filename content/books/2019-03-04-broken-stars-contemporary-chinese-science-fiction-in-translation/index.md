@@ -9,7 +9,9 @@ goodreads_work_id: '61659555'
 image:
 - B07C75GLGK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07C75GLGK.01._SCLZZZZZZZ.jpg
+isbn: '9781250297679'
 layout: book
+microblog_id: 220518
 num_pages: '480'
 review_rating: '5'
 started_at: '2019-03-04T00:00:00-08:00'

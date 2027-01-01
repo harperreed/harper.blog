@@ -9,7 +9,9 @@ goodreads_work_id: '73727860'
 image:
 - B07Z44RNY7.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07Z44RNY7.01._SCLZZZZZZZ.jpg
+isbn: '9781501188541'
 layout: book
+microblog_id: 220796
 num_pages: '352'
 review_rating: '5'
 started_at: '2022-01-17T00:00:00-08:00'

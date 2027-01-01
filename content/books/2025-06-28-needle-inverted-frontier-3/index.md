@@ -9,7 +9,9 @@ goodreads_work_id: '96351605'
 image:
 - B0B17PBD1R.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0B17PBD1R.01._SCLZZZZZZZ.jpg
+isbn: '9781937197414'
 layout: book
+microblog_id: 221224
 num_pages: null
 review_rating: '5'
 started_at: '2025-06-24T00:00:00-07:00'

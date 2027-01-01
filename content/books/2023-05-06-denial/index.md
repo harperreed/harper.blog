@@ -9,7 +9,9 @@ goodreads_work_id: '93537100'
 image:
 - B09JPJF5B1.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09JPJF5B1.01._SCLZZZZZZZ.jpg
+isbn: '9781982181857'
 layout: book
+microblog_id: 220911
 num_pages: null
 review_rating: '5'
 started_at: '2023-05-03T00:00:00-07:00'

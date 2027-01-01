@@ -9,7 +9,9 @@ goodreads_work_id: '74518589'
 image:
 - B086JHKVVR.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B086JHKVVR.01._SCLZZZZZZZ.jpg
+isbn: '9780062980984'
 layout: book
+microblog_id: 220697
 num_pages: null
 review_rating: '5'
 started_at: '2020-12-31T00:00:00-08:00'

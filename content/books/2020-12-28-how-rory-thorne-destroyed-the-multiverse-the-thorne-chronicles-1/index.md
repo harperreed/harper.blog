@@ -9,7 +9,9 @@ goodreads_work_id: '60123788'
 image:
 - B07MMKKF6W.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07MMKKF6W.01._SCLZZZZZZZ.jpg
+isbn: '9780756415303'
 layout: book
+microblog_id: 220695
 num_pages: '416'
 review_rating: '5'
 started_at: '2020-12-27T00:00:00-08:00'

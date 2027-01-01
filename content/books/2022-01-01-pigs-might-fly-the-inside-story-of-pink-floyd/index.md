@@ -9,7 +9,9 @@ goodreads_work_id: '1965162'
 image:
 - B0077FAXCQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0077FAXCQ.01._SCLZZZZZZZ.jpg
+isbn: '9781845137489'
 layout: book
+microblog_id: 220790
 num_pages: '411'
 review_rating: '5'
 started_at: '2021-12-23T00:00:00-08:00'

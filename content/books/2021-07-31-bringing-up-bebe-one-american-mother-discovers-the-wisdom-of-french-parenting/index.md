@@ -9,7 +9,9 @@ goodreads_work_id: '17885255'
 image:
 - B00MNNAODK.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00MNNAODK.01._SCLZZZZZZZ.jpg
+isbn: '9780698197213'
 layout: book
+microblog_id: 220763
 num_pages: null
 review_rating: '5'
 started_at: '2021-07-28T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '45970777'
 image:
 - B0180SQC32.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0180SQC32.01._SCLZZZZZZZ.jpg
+isbn: '9780345543998'
 layout: book
+microblog_id: 220403
 num_pages: '205'
 review_rating: '5'
 started_at: '2017-01-13T00:00:00-08:00'

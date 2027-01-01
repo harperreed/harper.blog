@@ -9,7 +9,9 @@ goodreads_work_id: '4219'
 image:
 - B002UM5BXW.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B002UM5BXW.01._SCLZZZZZZZ.jpg
+isbn: '9781596917248'
 layout: book
+microblog_id: 220464
 num_pages: '321'
 review_rating: '5'
 started_at: '2018-06-08T00:00:00-07:00'

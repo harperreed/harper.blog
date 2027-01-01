@@ -9,7 +9,9 @@ goodreads_work_id: '44507'
 image:
 - B000FCKPJ4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000FCKPJ4.01._SCLZZZZZZZ.jpg
+isbn: '9780345461667'
 layout: book
+microblog_id: 220179
 num_pages: '827'
 review_rating: '5'
 started_at: ''

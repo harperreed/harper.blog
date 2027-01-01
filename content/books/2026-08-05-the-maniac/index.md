@@ -9,7 +9,9 @@ goodreads_work_id: '101033256'
 image:
 - B0BRMK6615.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BRMK6615.01._SCLZZZZZZZ.jpg
+isbn: '9780593654484'
 layout: book
+microblog_id: 38540620
 num_pages: '368'
 review_rating: '5'
 started_at: '2024-10-13T00:00:00-07:00'

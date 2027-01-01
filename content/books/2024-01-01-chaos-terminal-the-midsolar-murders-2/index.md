@@ -9,7 +9,9 @@ goodreads_work_id: '97957323'
 image:
 - B0BV63WM8S.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0BV63WM8S.01._SCLZZZZZZZ.jpg
+isbn: '9780593098141'
 layout: book
+microblog_id: 220958
 num_pages: '384'
 review_rating: '5'
 started_at: ''

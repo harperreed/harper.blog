@@ -9,7 +9,9 @@ goodreads_work_id: '18279845'
 image:
 - B001QS9TSE.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B001QS9TSE.01._SCLZZZZZZZ.jpg
+isbn: '9780765315021'
 layout: book
+microblog_id: 220224
 num_pages: '314'
 review_rating: '0'
 started_at: ''

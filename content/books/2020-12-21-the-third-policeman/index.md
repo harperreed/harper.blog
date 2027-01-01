@@ -9,7 +9,9 @@ goodreads_work_id: '3359269'
 image:
 - B07Y6746DT.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07Y6746DT.01._SCLZZZZZZZ.jpg
+isbn: '9781504059640'
 layout: book
+microblog_id: 220689
 num_pages: null
 review_rating: '4'
 started_at: '2020-12-19T00:00:00-08:00'

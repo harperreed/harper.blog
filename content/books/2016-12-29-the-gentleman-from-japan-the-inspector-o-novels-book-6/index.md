@@ -9,7 +9,9 @@ goodreads_work_id: '48249325'
 image:
 - B01FQQML72.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01FQQML72.01._SCLZZZZZZZ.jpg
+isbn: '9781250023018'
 layout: book
+microblog_id: 220400
 num_pages: null
 review_rating: '5'
 started_at: '2016-12-23T00:00:00-08:00'

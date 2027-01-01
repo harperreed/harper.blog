@@ -9,7 +9,9 @@ goodreads_work_id: '48321130'
 image:
 - B01COJUFIQ.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01COJUFIQ.01._SCLZZZZZZZ.jpg
+isbn: '9780735221093'
 layout: book
+microblog_id: 220394
 num_pages: '464'
 review_rating: '5'
 started_at: ''

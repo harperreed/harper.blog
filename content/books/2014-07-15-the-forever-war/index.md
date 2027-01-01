@@ -9,7 +9,9 @@ goodreads_work_id: '423'
 image:
 - B00PI184XG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B00PI184XG.01._SCLZZZZZZZ.jpg
+isbn: '9781937475208'
 layout: book
+microblog_id: 220287
 num_pages: '292'
 review_rating: '5'
 started_at: ''

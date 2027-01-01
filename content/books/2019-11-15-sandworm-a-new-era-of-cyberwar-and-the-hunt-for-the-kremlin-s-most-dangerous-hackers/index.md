@@ -9,7 +9,9 @@ goodreads_work_id: '64664488'
 image:
 - B07GD4MFW2.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07GD4MFW2.01._SCLZZZZZZZ.jpg
+isbn: '9780385544412'
 layout: book
+microblog_id: 220592
 num_pages: '368'
 review_rating: '5'
 started_at: '2019-11-15T00:00:00-08:00'

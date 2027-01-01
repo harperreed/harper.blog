@@ -9,7 +9,9 @@ goodreads_work_id: '55243407'
 image:
 - B01MUG3DLM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01MUG3DLM.01._SCLZZZZZZZ.jpg
+isbn: '9780765397478'
 layout: book
+microblog_id: 220482
 num_pages: null
 review_rating: '5'
 started_at: '2018-09-07T00:00:00-07:00'

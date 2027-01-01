@@ -9,7 +9,9 @@ goodreads_work_id: '54491289'
 image:
 - B01NAMVJTI.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01NAMVJTI.01._SCLZZZZZZZ.jpg
+isbn: '9780062568458'
 layout: book
+microblog_id: 220420
 num_pages: '310'
 review_rating: '5'
 started_at: '2017-09-22T00:00:00-07:00'

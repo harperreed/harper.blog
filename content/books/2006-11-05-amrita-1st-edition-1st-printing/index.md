@@ -9,7 +9,9 @@ goodreads_work_id: '2056'
 image:
 - B01I8S4O84.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01I8S4O84.01._SCLZZZZZZZ.jpg
+isbn: '9780571192793'
 layout: book
+microblog_id: 220134
 num_pages: null
 review_rating: '0'
 started_at: ''

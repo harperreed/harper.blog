@@ -9,7 +9,9 @@ goodreads_work_id: '3101473'
 image:
 - B003WUYRJA.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B003WUYRJA.01._SCLZZZZZZZ.jpg
+isbn: '9780449911822'
 layout: book
+microblog_id: 220199
 num_pages: null
 review_rating: '0'
 started_at: ''

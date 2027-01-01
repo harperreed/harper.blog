@@ -9,7 +9,9 @@ goodreads_work_id: '52573415'
 image:
 - B01L8C4WBG.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01L8C4WBG.01._SCLZZZZZZZ.jpg
+isbn: '9780698405738'
 layout: book
+microblog_id: 220432
 num_pages: '343'
 review_rating: '5'
 started_at: '2017-10-22T00:00:00-07:00'

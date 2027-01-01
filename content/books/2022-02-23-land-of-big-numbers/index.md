@@ -9,7 +9,9 @@ goodreads_work_id: '69841368'
 image:
 - B081TVNPKS.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B081TVNPKS.01._SCLZZZZZZZ.jpg
+isbn: '9780358275039'
 layout: book
+microblog_id: 220801
 num_pages: '256'
 review_rating: '5'
 started_at: '2022-02-05T00:00:00-08:00'

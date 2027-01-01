@@ -9,7 +9,9 @@ goodreads_work_id: '62219511'
 image:
 - B07QWH8DV1.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07QWH8DV1.01._SCLZZZZZZZ.jpg
+isbn: '9781984801210'
 layout: book
+microblog_id: 221016
 num_pages: null
 review_rating: '5'
 started_at: ''

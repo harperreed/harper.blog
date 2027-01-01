@@ -9,7 +9,9 @@ goodreads_work_id: '59457173'
 image:
 - B07C7BCB88.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07C7BCB88.01._SCLZZZZZZZ.jpg
+isbn: '9781250186454'
 layout: book
+microblog_id: 220715
 num_pages: '472'
 review_rating: '5'
 started_at: '2021-02-28T00:00:00-08:00'

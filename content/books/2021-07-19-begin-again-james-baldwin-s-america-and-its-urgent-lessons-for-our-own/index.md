@@ -9,7 +9,9 @@ goodreads_work_id: '70560547'
 image:
 - B07RFVCB11.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07RFVCB11.01._SCLZZZZZZZ.jpg
+isbn: '9780525575344'
 layout: book
+microblog_id: 220761
 num_pages: '207'
 review_rating: '5'
 started_at: ''

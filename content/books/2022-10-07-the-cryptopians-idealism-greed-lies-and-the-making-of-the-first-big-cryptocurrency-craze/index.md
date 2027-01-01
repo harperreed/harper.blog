@@ -9,7 +9,9 @@ goodreads_work_id: '89768165'
 image:
 - B08Y8MQ66Z.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B08Y8MQ66Z.01._SCLZZZZZZZ.jpg
+isbn: '9781541763005'
 layout: book
+microblog_id: 220858
 num_pages: null
 review_rating: '5'
 started_at: '2022-10-04T00:00:00-07:00'

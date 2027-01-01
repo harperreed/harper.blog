@@ -9,7 +9,9 @@ goodreads_work_id: '90802000'
 image:
 - B09QT3Y69V.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B09QT3Y69V.01._SCLZZZZZZZ.jpg
+isbn: '9781787635043'
 layout: book
+microblog_id: 220833
 num_pages: '352'
 review_rating: '0'
 started_at: '2022-06-20T00:00:00-07:00'

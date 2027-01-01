@@ -9,7 +9,9 @@ goodreads_work_id: '615175'
 image:
 - B07XG1S8LM.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07XG1S8LM.01._SCLZZZZZZZ.jpg
+isbn: '9780345303066'
 layout: book
+microblog_id: 220261
 num_pages: '335'
 review_rating: '0'
 started_at: ''

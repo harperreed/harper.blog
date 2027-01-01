@@ -9,7 +9,9 @@ goodreads_work_id: '21430204'
 image:
 - B009FKTKIE.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B009FKTKIE.01._SCLZZZZZZZ.jpg
+isbn: '9780307959935'
 layout: book
+microblog_id: 221012
 num_pages: '322'
 review_rating: '5'
 started_at: '2024-09-09T00:00:00-07:00'

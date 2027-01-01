@@ -9,7 +9,9 @@ goodreads_work_id: '67627795'
 image:
 - B07MBR4X9B.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B07MBR4X9B.01._SCLZZZZZZZ.jpg
+isbn: '9781937197278'
 layout: book
+microblog_id: 220840
 num_pages: '406'
 review_rating: '5'
 started_at: ''

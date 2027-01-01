@@ -9,7 +9,9 @@ goodreads_work_id: '45663192'
 image:
 - B010EO3A3K.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B010EO3A3K.01._SCLZZZZZZZ.jpg
+isbn: '9780473327248'
 layout: book
+microblog_id: 220524
 num_pages: '120'
 review_rating: '5'
 started_at: ''

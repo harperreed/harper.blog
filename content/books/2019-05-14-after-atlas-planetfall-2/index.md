@@ -9,7 +9,9 @@ goodreads_work_id: '48430277'
 image:
 - B01BS7N834.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B01BS7N834.01._SCLZZZZZZZ.jpg
+isbn: '9780698404335'
 layout: book
+microblog_id: 220539
 num_pages: '384'
 review_rating: '5'
 started_at: '2019-05-12T00:00:00-07:00'

@@ -9,7 +9,9 @@ goodreads_work_id: '59194390'
 image:
 - B0782RHNV4.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B0782RHNV4.01._SCLZZZZZZZ.jpg
+isbn: '9780399588020'
 layout: book
+microblog_id: 220512
 num_pages: null
 review_rating: '5'
 started_at: '2019-02-09T00:00:00-08:00'

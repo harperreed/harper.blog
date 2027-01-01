@@ -9,7 +9,9 @@ goodreads_work_id: '987015'
 image:
 - B000FC1AFC.jpg
 image_url: https://images-na.ssl-images-amazon.com/images/P/B000FC1AFC.01._SCLZZZZZZZ.jpg
+isbn: '9780345479211'
 layout: book
+microblog_id: 220193
 num_pages: '988'
 review_rating: '5'
 started_at: ''
