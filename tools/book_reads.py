@@ -84,16 +84,24 @@ class BookReads:
         for entries in self.works.values():
             if len(entries) < 2:
                 continue
+            posts = {
+                slug: frontmatter.load(self.content / slug / "index.md")
+                for slug in entries
+            }
+            linked = {other for post in posts.values() for other in post.get("related_reads", [])}
             finishes = {}
             for slug, date in entries.items():
+                # An unlinked legacy page can lack a review. Never erase existing links on missing data.
+                if slug not in linked and not posts[slug].get("related_reads"):
+                    if not (self.data / f"{slug}.yaml").exists():
+                        continue
                 # Some legacy page dates came from date_added or started_at.
                 if self.review(slug, date)["read_at"]:
                     finishes.setdefault(date, slug)
 
             confirmed = set(finishes.values())
-            for slug in entries:
+            for slug, post in posts.items():
                 path = self.content / slug / "index.md"
-                post = frontmatter.load(path)
                 links = sorted(confirmed - {slug}) if slug in confirmed else []
                 if post.get("related_reads", []) == links:
                     continue

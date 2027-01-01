@@ -194,6 +194,12 @@ def archive_records(root):
         yield slug, frontmatter.load(path), data
 
 
+def bind_finish(path, post, book):
+    post["microblog_id"] = book.book_id
+    post["isbn"] = book.isbn
+    write_frontmatter_file(post, path)
+
+
 def publish(
     root: Path,
     books: list[Book],
@@ -230,10 +236,7 @@ def publish(
         match = legacy.pop((book.isbn, book.finished), None)
         if match and book.book_id is not None and book.book_id not in by_id:
             path = content / match / "index.md"
-            post = frontmatter.load(path)
-            post["microblog_id"] = book.book_id
-            post["isbn"] = book.isbn
-            write_frontmatter_file(post, path)
+            bind_finish(path, frontmatter.load(path), book)
             continue
         review = (reviews or {}).get(book.isbn)
         work = archive_ids.get(book.isbn) or work_id(review or {})
@@ -283,7 +286,14 @@ def publish(
             ):
                 sidecar = data / f"{slug}.yaml"
                 if not sidecar.exists() and day(existing["date"]) == book.finished:
+                    if existing.get("microblog_id") not in (None, book.book_id):
+                        continue
+                    if existing.get("isbn") not in (None, book.isbn):
+                        continue
                     write_text_file(yaml.safe_dump(record), sidecar)
+                    if book.book_id is not None:
+                        bind_finish(path, existing, book)
+                        reads.record(slug, existing)
                 continue
             slug += "-" + book.isbn
             path = content / slug / "index.md"

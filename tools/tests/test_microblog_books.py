@@ -781,3 +781,27 @@ def test_recover_renamed_shelf_archive_at_original_url(tmp_path):
     assert yaml.safe_load(source.read_bytes())["isbn13"] == book.isbn
     assert frontmatter.load(path).content == "Keep"
     assert list(path.parents[1].glob("*/index.md")) == [path]
+    corrected = Book(book.isbn, book.title, book.author, date(2027, 1, 1), 79)
+    assert publish(tmp_path, [corrected]) == 0
+    post = frontmatter.load(path)
+    assert post["microblog_id"] == 79 and post["isbn"] == book.isbn
+    assert post.content == "Keep" and post["date"].startswith("2027-01-01")
+    assert yaml.safe_load(source.read_bytes())["read_at"] == post["date"]
+    assert list(path.parents[1].glob("*/index.md")) == [path]
+
+
+def test_unconfirmed_isbn_only_post_does_not_block_confirmed_links(tmp_path):
+    path = tmp_path / "content/books/unconfirmed/index.md"
+    path.parent.mkdir(parents=True)
+    first = Book("9780553283686", "Hyperion", "Dan Simmons", date(2026, 12, 31), 79)
+    later = Book("9780307781888", "Hyperion", "Dan Simmons", date(2027, 1, 10), 80)
+    path.write_text(
+        frontmatter.dumps(frontmatter.Post("Keep", date="2006-11-05", isbn=first.isbn))
+    )
+    original = path.read_bytes()
+    reviews = {b.isbn: {"work": {"id": "1383900"}} for b in (first, later)}
+    assert publish(tmp_path, [first, later], reviews=reviews) == 2
+    assert path.read_bytes() == original
+    pages = sorted(path.parents[1].glob("20*/index.md"))
+    for page, other in (pages, pages[::-1]):
+        assert frontmatter.load(page)["related_reads"] == [other.parent.name]
