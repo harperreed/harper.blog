@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   inspect:
-    if: github.event.before == 'fb4fff83716e934731b27789204fe2e1920de88d' && github.actor == 'harperreed' && github.run_attempt == 1
+    if: github.event.before == '91e7f3ce6095892373d6ad14d0d88f1176139613' && github.actor == 'harperreed' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -23,10 +23,11 @@ jobs:
           enable-cache: false
       - run: uv sync --locked
         working-directory: tools
-      - run: .venv/bin/python verified_books.py backup
+      - run: .venv/bin/python verified_books.py probe
         working-directory: tools
         env:
           MICROBLOG_TOKEN: ${{ secrets.MICROBLOG_TOKEN }}
+          BASELINE: 'c822333af324822f22ddd9500aa2031727e5be084a57bb9dce19cf88d5d098b4'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
