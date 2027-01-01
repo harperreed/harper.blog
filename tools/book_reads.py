@@ -14,10 +14,6 @@ def work_id(book):
     return str((book.get("work") or {}).get("id") or "")
 
 
-def reading_key(work, isbn):
-    return str(work) if work else (f"isbn:{isbn}" if isbn else "")
-
-
 def day(value):
     try:
         return datetime.fromisoformat(str(value)).date()
@@ -30,13 +26,27 @@ class BookReads:
         self.content = Path(content_dir)
         self.data = Path(data_dir)
         self.works = defaultdict(dict)
+        self.work_by_isbn = {}
         for path in sorted(self.content.glob("*/index.md")):
             self.record(path.parent.name, frontmatter.load(path))
 
+    def reading_key(self, work, isbn):
+        if not isbn or not isinstance(isbn, str):
+            return str(work or "")
+        fallback = f"isbn:{isbn}"
+        if work:
+            # A later Goodreads lookup can identify an earlier ISBN-only read.
+            self.work_by_isbn[isbn] = str(work)
+            if fallback in self.works:
+                self.works[str(work)].update(self.works.pop(fallback))
+        return self.work_by_isbn.get(isbn, fallback)
+
     def record(self, slug, post):
-        work = reading_key(post.get("goodreads_work_id"), post.get("isbn"))
-        if work and post.get("build", {}).get("list") != "never":
-            self.works[str(work)][slug] = day(post.get("date"))
+        if post.get("build", {}).get("list") == "never":
+            return
+        work = self.reading_key(post.get("goodreads_work_id"), post.get("isbn"))
+        if work:
+            self.works[work][slug] = day(post.get("date"))
 
     def review(self, slug, date):
         path = self.data / f"{slug}.yaml"
@@ -49,7 +59,7 @@ class BookReads:
 
     def reconcile(self, book, slug):
         """Confirm legacy dates before skipping renamed copies of an existing read."""
-        entries = self.works.get(reading_key(work_id(book), book.get("isbn13")))
+        entries = self.works.get(self.reading_key(work_id(book), book.get("isbn13")))
         if not entries:
             return slug
         finish = day(book.get("read_at"))
@@ -59,8 +69,8 @@ class BookReads:
             if date != finish:
                 continue
             path = self.data / f"{existing}.yaml"
-            if existing == slug and not path.exists():
-                return slug  # Let the importer restore a missing archive file.
+            if not path.exists():
+                return existing  # Restore the archive under the original URL.
             review = self.review(existing, date)
             if not review["read_at"]:
                 # A matching work and day can confirm a former date_added fallback.

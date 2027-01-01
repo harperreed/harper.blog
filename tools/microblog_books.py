@@ -235,24 +235,6 @@ def publish(
             post["isbn"] = book.isbn
             write_frontmatter_file(post, path)
             continue
-        if book.book_id in by_id:
-            # An edit to one Micro.blog record is a correction, not a new read.
-            slug = by_id[book.book_id]
-            path = content / slug / "index.md"
-            sidecar = data / f"{slug}.yaml"
-            post = frontmatter.load(path)
-            previous = yaml.safe_load(sidecar.read_bytes())
-            if post.get("isbn") != book.isbn or edition(previous) != book.isbn:
-                raise ValueError("ISBN changed for existing Micro.blog book")
-            if day(post["date"]) != book.finished:
-                post["date"] = previous["read_at"] = stamp
-                write_text_file(yaml.safe_dump(previous), sidecar)
-                write_frontmatter_file(post, path)
-                reads.record(slug, post)
-            continue
-        # A shelf import must not turn unverified history into new public pages.
-        if book.finished < new_since:
-            continue
         review = (reviews or {}).get(book.isbn)
         work = archive_ids.get(book.isbn) or work_id(review or {})
         record = {
@@ -264,8 +246,34 @@ def publish(
         }
         if work:
             record["work"] = {"id": work}
-        slug = slugify(f"{book.finished} {book.title}")
-        if not reads.reconcile(record, slug):
+        if book.book_id in by_id:
+            # An edit to one Micro.blog record is a correction, not a new read.
+            slug = by_id[book.book_id]
+            path = content / slug / "index.md"
+            sidecar = data / f"{slug}.yaml"
+            post = frontmatter.load(path)
+            missing = not sidecar.exists()
+            previous = record if missing else yaml.safe_load(sidecar.read_bytes())
+            if post.get("isbn") != book.isbn or edition(previous) != book.isbn:
+                raise ValueError("ISBN changed for existing Micro.blog book")
+            actual_work = post.get("goodreads_work_id") or work_id(previous) or work
+            identified = actual_work and not post.get("goodreads_work_id")
+            if missing or identified or day(post["date"]) != book.finished:
+                if actual_work:
+                    post["goodreads_work_id"] = actual_work
+                    if not work_id(previous):
+                        previous["work"] = {"id": actual_work}
+                if day(post["date"]) != book.finished:
+                    post["date"] = previous["read_at"] = stamp
+                write_text_file(yaml.safe_dump(previous), sidecar)
+                write_frontmatter_file(post, path)
+                reads.record(slug, post)
+            continue
+        # A shelf import must not turn unverified history into new public pages.
+        if book.finished < new_since:
+            continue
+        slug = reads.reconcile(record, slugify(f"{book.finished} {book.title}"))
+        if not slug:
             continue
         path = content / slug / "index.md"
         if path.is_file():
@@ -273,6 +281,9 @@ def publish(
             if existing.get("isbn") == book.isbn or (
                 work and existing.get("goodreads_work_id") == work
             ):
+                sidecar = data / f"{slug}.yaml"
+                if not sidecar.exists() and day(existing["date"]) == book.finished:
+                    write_text_file(yaml.safe_dump(record), sidecar)
                 continue
             slug += "-" + book.isbn
             path = content / slug / "index.md"
@@ -281,8 +292,19 @@ def publish(
                     raise ValueError("Ambiguous book slug")
                 continue
         sidecar = data / f"{slug}.yaml"
-        if sidecar.exists() and yaml.safe_load(sidecar.read_bytes()) != record:
-            raise ValueError("Refusing to replace unrelated book data")
+        if sidecar.exists():
+            # A previous attempt may have saved enrichment before writing Markdown.
+            saved = yaml.safe_load(sidecar.read_bytes())
+            if (
+                not isinstance(saved, dict)
+                or saved.get("microblog_id") != book.book_id
+                or edition(saved) != book.isbn
+                or day(saved.get("read_at")) != book.finished
+                or (work and work_id(saved) and work_id(saved) != work)
+            ):
+                raise ValueError("Refusing to replace unrelated book data")
+            work = work or work_id(saved)
+            record = {**saved, **record}
         post = frontmatter.Post(
             "",
             title=book.title,

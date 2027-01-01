@@ -287,12 +287,17 @@ def test_blog_import_uses_only_finished_shelf_even_when_goodreads_fails(
     shelf = shelf_books({"items": [entry()]}, 1)
     monkeypatch.setattr("microblog_books.Microblog.finished", lambda client: shelf)
 
+    attempts = []
+    monkeypatch.setenv("GOODREADS_KEY", "test")
+
     def inaccessible(*args, **kwargs):
+        attempts.append(kwargs["limit"])
         raise RuntimeError("Goodreads offline")
 
     monkeypatch.setattr(grab_read_books, "get_goodreads_books", inaccessible)
     monkeypatch.setattr(grab_read_books, "downloadAmazonImage", lambda *args: None)
     assert grab_read_books.main(new_since=date(2006, 1, 1)) == 0
+    assert attempts == [15]
     (path,) = (tmp_path / "content/books").glob("*/index.md")
     post = frontmatter.load(path)
     assert post["microblog_id"] == 79
@@ -684,3 +689,95 @@ def test_verified_alternate_binds_a_kindle_read_without_changing_its_source(tmp_
     assert frontmatter.load(path)["microblog_id"] == 83
     assert publish(tmp_path, [entry]) == 0
     assert source.read_bytes() == original
+
+
+def test_renamed_finish_can_restore_missing_archive(tmp_path):
+    from book_reads import BookReads
+
+    path = tmp_path / "content/books/original/index.md"
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        frontmatter.dumps(
+            frontmatter.Post("Keep", date="2026-12-31", goodreads_work_id="123")
+        )
+    )
+    reads = BookReads(path.parents[1], tmp_path / "data/books")
+    assert (
+        reads.reconcile({"work": {"id": "123"}, "read_at": "2026-12-31"}, "renamed")
+        == "original"
+    )
+
+
+def test_work_metadata_joins_earlier_isbn_only_reads(tmp_path):
+    from dataclasses import replace
+
+    first = Book("9780553283686", "Hyperion", "Dan Simmons", date(2026, 12, 31), 1)
+    assert publish(tmp_path, [first]) == 1
+    renamed = replace(first, book_id=2, title="Renamed Hyperion")
+    later = replace(renamed, book_id=3, finished=date(2027, 1, 10))
+    reviews = {first.isbn: {"work": {"id": "1383900"}}}
+    assert publish(tmp_path, [renamed, later], reviews=reviews) == 1
+    assert publish(tmp_path, [first, later]) == 0
+    pages = sorted((tmp_path / "content/books").glob("*/index.md"))
+    assert len(pages) == 2
+    for path, other in (pages, pages[::-1]):
+        assert frontmatter.load(path)["related_reads"] == [other.parent.name]
+
+
+def test_interrupted_enrichment_reuses_the_matching_archive(tmp_path):
+    book = Book("9780553283686", "Hyperion", "Dan Simmons", date(2026, 12, 31), 1)
+    sidecar = tmp_path / "data/books/2026-12-31-hyperion.yaml"
+    sidecar.parent.mkdir(parents=True)
+    data = dict(
+        isbn13=book.isbn,
+        read_at="2026-12-31T00:00:00-06:00",
+        microblog_id=1,
+        title=book.title,
+        author=book.author,
+        work={"id": "1383900"},
+        review_rating=5,
+    )
+    for changed in (
+        {"microblog_id": 2},
+        {"read_at": "2026-12-30"},
+        {"isbn13": "9780553288209"},
+    ):
+        sidecar.write_text(yaml.safe_dump(dict(data, **changed)))
+        with pytest.raises(ValueError, match="unrelated"):
+            publish(tmp_path, [book])
+    sidecar.write_text(yaml.safe_dump(data))
+    assert publish(tmp_path, [book]) == 1
+    assert yaml.safe_load(sidecar.read_bytes()) == data
+    post = frontmatter.load(tmp_path / "content/books/2026-12-31-hyperion/index.md")
+    assert post["goodreads_work_id"] == "1383900"
+
+
+def test_known_record_gains_a_work_id_before_another_edition_arrives(tmp_path):
+    first = Book("9780553283686", "Hyperion", "Dan Simmons", date(2026, 12, 31), 79)
+    later = Book("9780307781888", "Hyperion", "Dan Simmons", date(2027, 1, 10), 80)
+    assert publish(tmp_path, [first]) == 1
+    reviews = {b.isbn: {"work": {"id": "1383900"}} for b in (first, later)}
+    assert publish(tmp_path, [first, later], reviews=reviews) == 1
+    assert publish(tmp_path, [first, later]) == 0
+    pages = sorted((tmp_path / "content/books").glob("*/index.md"))
+    for path, other in (pages, pages[::-1]):
+        post = frontmatter.load(path)
+        assert post["goodreads_work_id"] == "1383900"
+        assert post["related_reads"] == [other.parent.name]
+
+
+def test_recover_renamed_shelf_archive_at_original_url(tmp_path):
+    path = tmp_path / "content/books/original/index.md"
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        frontmatter.dumps(
+            frontmatter.Post("Keep", date="2026-12-31", goodreads_work_id="1383900")
+        )
+    )
+    book = Book("9780553283686", "Hyperion", "Dan Simmons", date(2026, 12, 31), 79)
+    reviews = {book.isbn: {"work": {"id": "1383900"}}}
+    assert publish(tmp_path, [book], reviews=reviews) == 0
+    source = tmp_path / "data/books/original.yaml"
+    assert yaml.safe_load(source.read_bytes())["isbn13"] == book.isbn
+    assert frontmatter.load(path).content == "Keep"
+    assert list(path.parents[1].glob("*/index.md")) == [path]
