@@ -231,3 +231,27 @@ def test_bad_review_data_never_clears_links(tmp_path, bad_data):
         BookReads(tmp_path, tmp_path).link()
     assert fm.load(tmp_path / "a/index.md")["related_reads"] == ["b"]
     assert fm.load(tmp_path / "b/index.md")["related_reads"] == ["a"]
+
+
+@pytest.mark.parametrize(("seconds", "limit"), [(2, 15), (20, 200)])
+def test_goodreads_list_waits_for_a_slow_full_page(monkeypatch, seconds, limit):
+    """Goodreads needs about 10 seconds to build a 200-review page."""
+
+    def slow_get(*, timeout, **kwargs):
+        if timeout < seconds:
+            raise grab_read_books.requests.exceptions.ReadTimeout
+        response = grab_read_books.requests.Response()
+        response.status_code = 200
+        response._content = (
+            b"<GoodreadsResponse><reviews><review>"
+            b"<book><id type='integer'>77566</id><title>Hyperion</title></book>"
+            b"<rating>5</rating><owned>0</owned><url>https://www.goodreads.com/review/show/1</url>"
+            b"<started_at/><read_at>Sun Nov 05 00:00:00 -0800 2006</read_at>"
+            b"</review></reviews></GoodreadsResponse>"
+        )
+        return response
+
+    monkeypatch.setenv("GOODREADS_KEY", "test")
+    monkeypatch.setattr(grab_read_books.requests, "get", slow_get)
+    (book,) = grab_read_books.get_goodreads_books(limit=limit)
+    assert book["id"] == "77566"
