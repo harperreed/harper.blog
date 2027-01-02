@@ -330,7 +330,8 @@ def get_goodreads_books(limit: int = 200) -> list:
             url=url,
             params=params,
             headers={"User-Agent": "Harper Books 1.0"},
-            timeout=10,
+            # Goodreads needs about 10 seconds to build a 200-review page.
+            timeout=60,
         )
         resp.raise_for_status()
 
